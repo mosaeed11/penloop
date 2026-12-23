@@ -1,0 +1,12 @@
+.bar, .foot { background: var(--surface); font-family: var(--font-body); color: var(--text-primary); padding-inline: max(16px, calc((100% - 1180px) / 2)); }
+.bar a, .foot a { color: inherit; text-decoration: none; }
+.bar { height: var(--navbar-height); display: flex; align-items: center; gap: 48px; border-bottom: 1px solid var(--border); }
+.logo { font: 700 22px var(--font-display); }
+.logo i { display: inline-block; width: 8px; height: 8px; margin-left: 6px; border-radius: 50%; background: var(--primary-hover); }
+.bar-links, .bar-actions, .foot nav { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
+.bar-actions { margin-left: auto; }
+.bar a.bar-cta { background: var(--primary-hover); color: var(--on-primary); padding: 11px 18px; border-radius: var(--radius-control); }
+.foot { border-top: 1px solid var(--border); padding-block: 48px 24px; }
+.foot-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 24px; padding-bottom: 32px; border-bottom: 1px solid var(--border); }
+.foot p { color: var(--text-secondary); margin: 24px 0 0; }
+@media (max-width: 760px) { .bar-links { display: none; } }

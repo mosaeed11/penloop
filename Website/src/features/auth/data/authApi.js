@@ -1,10 +1,7 @@
-// ==============================================================================
-// Feature: auth | Layer: data
-// الملف: authApi.js
-//
-// ماذا يُكتب في هذا الملف؟
-// دوال الاتصال بـ POST /auth/register, /auth/login, /auth/refresh, /auth/logout.
-//
-// قاعدة العمل الجماعي:
-// - اجعل كل كود هذه الفيتشر معزولاً هنا ولا تعدّل ملفات فيتشر أخرى.
-// ==============================================================================
+import axios from 'axios';
+
+// لما core/api/apiClient.js يتكتب، استخدمه بدل الـ instance ده
+const api = axios.create({ baseURL: import.meta.env.VITE_API_URL || '/api/v1' });
+
+export const register = (body) => api.post('/auth/register', body).then((r) => r.data);
+export const login = (body) => api.post('/auth/login', body).then((r) => r.data);
