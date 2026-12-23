@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PenLoop - Mobile 05 Verify Domain Ownership</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "error": "#ba1a1a",
+            "on-primary-container": "#f4fffc",
+            "on-tertiary-fixed": "#131b2e",
+            "secondary": "#006a63",
+            "surface-variant": "#e0e3e5",
+            "inverse-primary": "#6bd8cb",
+            "on-background": "#191c1e",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-fixed-variant": "#3f465c",
+            "inverse-surface": "#2d3133",
+            "on-error-container": "#93000a",
+            "surface-dim": "#d8dadc",
+            "on-secondary": "#ffffff",
+            "primary-container": "#008378",
+            "secondary-fixed": "#9cf2e8",
+            "on-primary": "#ffffff",
+            "surface-container-low": "#f2f4f6",
+            "surface-bright": "#f7f9fb",
+            "on-secondary-container": "#006f67",
+            "tertiary-container": "#6c748b",
+            "surface-tint": "#006a61",
+            "error-container": "#ffdad6",
+            "on-surface": "#191c1e",
+            "on-error": "#ffffff",
+            "on-primary-fixed": "#00201d",
+            "on-secondary-fixed-variant": "#00504a",
+            "outline-variant": "#bcc9c6",
+            "inverse-on-surface": "#eff1f3",
+            "on-secondary-fixed": "#00201d",
+            "background": "#f7f9fb",
+            "secondary-fixed-dim": "#80d5cb",
+            "on-surface-variant": "#3d4947",
+            "primary-fixed": "#89f5e7",
+            "tertiary": "#545c72",
+            "on-tertiary": "#ffffff",
+            "outline": "#6d7a77",
+            "on-tertiary-container": "#fefcff",
+            "surface-container-highest": "#e0e3e5",
+            "tertiary-fixed": "#dae2fd",
+            "on-primary-fixed-variant": "#005049",
+            "surface": "#f7f9fb",
+            "surface-container-high": "#e6e8ea",
+            "primary-fixed-dim": "#6bd8cb",
+            "tertiary-fixed-dim": "#bec6e0",
+            "surface-container": "#eceef0",
+            "primary": "#00685f",
+            "secondary-container": "#99efe5"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "margin": "2.5rem",
+            "space-xl": "2.5rem",
+            "gutter-mobile": "1rem",
+            "margin-mobile": "1rem",
+            "space-2xl": "4rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "code-md": ["JetBrains Mono"],
+            "code-sm": ["JetBrains Mono"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-caps": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-sm": ["1.125rem", { "lineHeight": "1.625rem", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-lg": ["3rem", { "lineHeight": "3.5rem", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+            "body-lg": ["1.125rem", { "lineHeight": "1.75rem", "letterSpacing": "0em", "fontWeight": "400" }],
+            "code-md": ["0.875rem", { "lineHeight": "1.375rem", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "code-sm": ["0.75rem", { "lineHeight": "1.125rem", "letterSpacing": "0em", "fontWeight": "500" }],
+            "headline-lg": ["2rem", { "lineHeight": "2.5rem", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-sm": ["0.8125rem", { "lineHeight": "1.25rem", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "body-md": ["0.9375rem", { "lineHeight": "1.5rem", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-md": ["1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "label-caps": ["0.6875rem", { "lineHeight": "1rem", "letterSpacing": "0.05em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.015em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      vertical-align: middle;
+    }
+    @keyframes pulse-soft {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.15); }
+    }
+    .animate-pulse-soft {
+      animation: pulse-soft 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased min-h-screen flex flex-col items-center">
+<!-- Mobile Viewport Container (390px) -->
+<div class="w-full max-w-[390px] min-h-screen bg-surface flex flex-col">
+<!-- 1. Slim Top App Bar (56px) -->
+<header class="sticky top-0 z-30 flex justify-between items-center w-full min-h-14 h-auto py-1 px-margin-mobile bg-surface-container-lowest shadow-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<button aria-label="Go back" class="flex items-center justify-center w-11 h-11 -ml-1 rounded-lg text-on-surface-variant hover:bg-surface-container-low active:scale-95 transition-all duration-200 shrink-0" type="button">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+</button>
+<div class="flex flex-wrap items-center gap-x-1.5 leading-tight min-w-0 font-body-sm text-body-sm text-on-surface-variant">
+<span>My Websites</span>
+<span class="text-outline-variant">/</span>
+<span class="font-code-sm text-code-sm text-on-surface">app.acme.com</span>
+</div>
+</div>
+<div class="flex items-center gap-1.5 shrink-0 pl-2">
+<span class="font-headline-sm text-headline-sm font-bold tracking-tight text-on-surface">PenLoop</span>
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+</div>
+</header>
+<!-- Main Content Column -->
+<main class="flex-1 flex flex-col gap-space-lg px-margin-mobile pt-space-lg pb-space-xl">
+<!-- 2. Page Heading Block -->
+<section class="flex flex-col gap-space-sm">
+<span class="font-code-sm text-code-sm uppercase tracking-wider text-primary">Target Scope: Authorization</span>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface">Verify Domain Ownership</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          We require DNS TXT verification before any testing begins to guarantee you own or operate this domain.
+        </p>
+</section>
+<!-- 3. Status Card -->
+<section class="bg-surface-container-lowest rounded-xl border border-surface-variant p-space-md shadow-sm flex flex-col gap-3">
+<div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="w-2.5 h-2.5 rounded-full bg-error-container ring-4 ring-error-container/50 flex items-center justify-center shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-error animate-pulse-soft"></span>
+</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface leading-snug">Waiting for DNS propagation</h2>
+</div>
+<span class="shrink-0 px-2 py-0.5 rounded-lg bg-surface-container-low border border-surface-variant font-label-caps text-label-caps text-on-surface-variant">
+            In Queue
+          </span>
+</div>
+<p aria-live="polite" class="font-body-sm text-body-sm text-on-surface-variant" id="last-checked-text">
+          Last queried across authoritative nameservers 42 seconds ago
+        </p>
+<div class="flex items-center gap-1.5 pt-1 border-t border-surface-variant/60 font-code-sm text-code-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-primary">sync</span>
+<span>Polling every 60s</span>
+</div>
+</section>
+<!-- 4. Verification Procedure Card -->
+<section class="bg-surface-container-lowest rounded-xl border border-surface-variant p-space-md shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-primary">assignment_turned_in</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Verification Procedure</h2>
+</div>
+<span class="px-2 py-0.5 rounded-lg bg-secondary-container/40 font-code-sm text-code-sm text-on-secondary-container">
+            3 Steps
+          </span>
+</div>
+<ol class="flex flex-col gap-space-md">
+<li class="flex items-start gap-3">
+<span class="w-6 h-6 rounded-full bg-primary text-on-primary font-code-sm text-code-sm flex items-center justify-center shrink-0 mt-0.5">1</span>
+<div class="flex flex-col gap-0.5">
+<span class="font-body-md text-body-md font-semibold text-on-surface">Access DNS Panel</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Log in to your DNS provider (e.g., Cloudflare, Route53, Namecheap, or Google Cloud DNS).</span>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<span class="w-6 h-6 rounded-full bg-primary text-on-primary font-code-sm text-code-sm flex items-center justify-center shrink-0 mt-0.5">2</span>
+<div class="flex flex-col gap-0.5">
+<span class="font-body-md text-body-md font-semibold text-on-surface">Publish TXT Record</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Add a TXT record with the exact host name and unique challenge token provided below.</span>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<span class="w-6 h-6 rounded-full bg-primary text-on-primary font-code-sm text-code-sm flex items-center justify-center shrink-0 mt-0.5">3</span>
+<div class="flex flex-col gap-0.5">
+<span class="font-body-md text-body-md font-semibold text-on-surface">Trigger Validation</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Wait a moment for global propagation, then click the Teal Verify now action below.</span>
+</div>
+</li>
+</ol>
+</section>
+<!-- 5. DNS TXT Record Specifications Card -->
+<section class="bg-surface-container-lowest rounded-xl border border-surface-variant p-space-md shadow-sm flex flex-col gap-space-md">
+<div class="flex items-start justify-between gap-2">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-primary">dns</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">DNS TXT Record Specifications</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Configure this exact record within the authoritative zone for acme.com
+            </p>
+</div>
+<span class="shrink-0 px-2 py-0.5 rounded-lg bg-surface-container-low border border-surface-variant font-code-sm text-code-sm text-on-surface-variant">
+            Standard TXT
+          </span>
+</div>
+<!-- Four stacked spec blocks -->
+<div class="flex flex-col divide-y divide-surface-variant border-t border-b border-surface-variant">
+<!-- Block 1: Record Type -->
+<div class="py-3 flex flex-col gap-1">
+<span class="font-code-sm text-code-sm uppercase text-on-surface-variant">Record Type</span>
+<div class="flex items-baseline justify-between gap-2">
+<span class="font-code-md text-code-md text-on-surface">TXT</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Text resource record</span>
+</div>
+</div>
+<!-- Block 2: Record Name / Host -->
+<div class="py-3 flex flex-col gap-1.5">
+<span class="font-code-sm text-code-sm uppercase text-on-surface-variant">Record Name / Host</span>
+<div class="flex items-start justify-between gap-2">
+<code class="font-code-md text-code-md text-on-surface break-all">penloop-challenge.app.acme.com</code>
+<button class="shrink-0 inline-flex items-center justify-center gap-1 min-h-[44px] px-3 rounded-lg bg-surface-container-low border border-surface-variant font-body-sm text-body-sm text-on-surface hover:bg-surface-container active:scale-95 transition-all duration-200" data-copy="penloop-challenge.app.acme.com" id="copy-host-btn" type="button">
+<span class="material-symbols-outlined text-[15px] text-primary">content_copy</span>
+<span>Copy</span>
+</button>
+</div>
+</div>
+<!-- Block 3: Record Value -->
+<div class="py-3 flex flex-col gap-1.5">
+<span class="font-code-sm text-code-sm uppercase text-on-surface-variant">Record Value</span>
+<div class="flex items-start justify-between gap-2">
+<code class="font-code-md text-code-md text-on-surface break-all">penloop-verify-a89f42d1e0894e77b</code>
+<button class="shrink-0 inline-flex items-center justify-center gap-1 min-h-[44px] px-3 rounded-lg bg-surface-container-low border border-surface-variant font-body-sm text-body-sm text-on-surface hover:bg-surface-container active:scale-95 transition-all duration-200" data-copy="penloop-verify-a89f42d1e0894e77b" id="copy-value-btn" type="button">
+<span class="material-symbols-outlined text-[15px] text-primary">content_copy</span>
+<span>Copy</span>
+</button>
+</div>
+</div>
+<!-- Block 4: TTL -->
+<div class="py-3 flex flex-col gap-1">
+<span class="font-code-sm text-code-sm uppercase text-on-surface-variant">TTL (Time to Live)</span>
+<div class="flex items-baseline justify-between gap-2 flex-wrap">
+<span class="font-code-md text-code-md text-on-surface">300 seconds</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">(or Automatic / Lowest available)</span>
+</div>
+</div>
+</div>
+<!-- Info row at bottom of card -->
+<div class="flex items-start gap-2.5 bg-surface-container-low rounded-lg p-3">
+<span class="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5">info</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+<strong class="font-semibold text-on-surface">Why we require this verification:</strong>
+            PenLoop continuously executes offensive payloads and vulnerability probes against authorized targets. Cryptographic DNS assertion guarantees no non-owned host is ever tested without verified legal consent.
+          </p>
+</div>
+</section>
+<!-- 6. Action Area -->
+<section class="flex flex-col items-center gap-3">
+<button class="w-full min-h-[48px] py-3 px-5 rounded-lg bg-primary text-on-primary font-body-md text-body-md font-medium flex items-center justify-center gap-2 hover:bg-primary-container active:scale-95 transition-all duration-200 shadow-sm" id="verify-btn" type="button">
+<span class="material-symbols-outlined text-[20px]">verified</span>
+<span>Verify now</span>
+</button>
+<div class="flex items-center justify-center flex-wrap gap-2 font-body-sm text-body-sm text-on-surface-variant">
+<a class="inline-flex items-center gap-1 min-h-[44px] px-1 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+<span>Back to website settings</span>
+</a>
+<span class="text-outline-variant">•</span>
+<a class="inline-flex items-center gap-1 min-h-[44px] px-1 hover:text-primary transition-colors" href="#">Check status again later</a>
+</div>
+</section>
+</main>
+<!-- 8. Compact Stacked Footer -->
+<footer class="w-full bg-surface-container-low px-margin-mobile py-space-xl flex flex-col gap-space-md">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">PenLoop</span>
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+</div>
+<nav class="flex flex-wrap gap-x-4 gap-y-0 font-body-sm text-body-sm text-on-surface-variant">
+<a class="inline-flex items-center min-h-[44px] hover:text-primary transition-colors" href="#">How it Works</a>
+<a class="inline-flex items-center min-h-[44px] hover:text-primary transition-colors" href="#">Rules of Engagement</a>
+<a class="inline-flex items-center min-h-[44px] hover:text-primary transition-colors" href="#">Privacy &amp; Security</a>
+<a class="inline-flex items-center min-h-[44px] hover:text-primary transition-colors" href="#">Documentation</a>
+</nav>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+        © 2025 PenLoop Security Inc. Continuous verification without noise.
+      </p>
+<div class="flex items-center gap-2 font-code-sm text-code-sm text-on-surface">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse-soft"></span>
+<span>Engine v2.4 Operational</span>
+</div>
+</footer>
+<div aria-atomic="true" aria-live="polite" class="fixed inset-x-0 bottom-6 z-50 flex justify-center px-margin-mobile pointer-events-none" id="toast-region">
+<div class="inline-flex items-center gap-2 max-w-full px-3.5 py-2.5 rounded-2xl bg-inverse-surface text-inverse-on-surface font-body-sm text-body-sm shadow-xl transition-all duration-200 translate-y-12 opacity-0" id="toast-chip">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-inverse-primary shrink-0">check_circle</span>
+<span class="min-w-0 break-words" id="toast-msg">Copied to clipboard</span>
+</div>
+</div>
+</div>
+<script>
+    (function () {
+      var toastHideTimer = null;
+
+      function showToast(message) {
+        var toastChip = document.getElementById('toast-chip');
+        var toastMsg = document.getElementById('toast-msg');
+        if (!toastChip || !toastMsg) return;
+
+        toastMsg.textContent = message;
+        toastChip.classList.remove('translate-y-12', 'opacity-0');
+        toastChip.classList.add('translate-y-0', 'opacity-100');
+
+        if (toastHideTimer) {
+          clearTimeout(toastHideTimer);
+        }
+        toastHideTimer = setTimeout(function () {
+          toastChip.classList.add('translate-y-12', 'opacity-0');
+          toastChip.classList.remove('translate-y-0', 'opacity-100');
+        }, 2500);
+      }
+
+      function copyTextWithFallback(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).catch(function () {
+            fallbackCopy(text);
+          });
+        }
+        fallbackCopy(text);
+        return Promise.resolve();
+      }
+
+      function fallbackCopy(text) {
+        var textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+        } catch (e) {}
+        document.body.removeChild(textarea);
+      }
+
+      var copyButtons = [
+        document.getElementById('copy-host-btn'),
+        document.getElementById('copy-value-btn')
+      ];
+
+      copyButtons.forEach(function (btn) {
+        if (!btn) return;
+        var originalHTML = btn.innerHTML;
+        var resetTimer = null;
+
+        btn.addEventListener('click', function () {
+          var text = btn.getAttribute('data-copy') || '';
+          copyTextWithFallback(text);
+          showToast('Copied to clipboard: ' + text.slice(0, 18) + '...');
+
+          btn.innerHTML = '<span class="material-symbols-outlined text-[16px] text-secondary">done</span><span class="text-secondary">Copied</span>';
+          if (resetTimer) {
+            clearTimeout(resetTimer);
+          }
+          resetTimer = setTimeout(function () {
+            btn.innerHTML = originalHTML;
+            resetTimer = null;
+          }, 1800);
+        });
+      });
+
+      var verifyBtn = document.getElementById('verify-btn');
+      var lastCheckedText = document.getElementById('last-checked-text');
+      if (verifyBtn) {
+        var originalVerifyHTML = verifyBtn.innerHTML;
+        verifyBtn.addEventListener('click', function () {
+          verifyBtn.disabled = true;
+          verifyBtn.classList.add('opacity-80', 'cursor-not-allowed');
+          verifyBtn.innerHTML = '<span class="material-symbols-outlined text-[20px] animate-spin">refresh</span><span>Querying nameservers...</span>';
+
+          setTimeout(function () {
+            verifyBtn.disabled = false;
+            verifyBtn.classList.remove('opacity-80', 'cursor-not-allowed');
+            verifyBtn.innerHTML = originalVerifyHTML;
+            if (lastCheckedText) {
+              lastCheckedText.textContent = 'Last queried across authoritative nameservers just now';
+            }
+            showToast('Record not found yet. DNS may take a few minutes to propagate.');
+          }, 1600);
+        });
+      }
+    })();
+  </script>
+</body></html>

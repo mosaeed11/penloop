@@ -1,0 +1,68 @@
+// ==============================================================================
+// ألوان نظام التصميم (Calm Security Architecture - من ملف DESIGN.md)
+// يمكن لأي مطور استدعاء الألوان مباشرة مثل: AppColors.primaryTeal
+// ==============================================================================
+import 'package:flutter/material.dart';
+
+class AppColors {
+  AppColors._();
+
+  // Foundations & Canvas
+  static const Color background = Color(0xFFF8FAFC);
+  static const Color surface = Color(0xFFFFFFFF);
+  static const Color surfaceLow = Color(0xFFF2F4F6);
+  static const Color surfaceContainer = Color(0xFFECEEF0);
+  static const Color surfaceContainerHigh = Color(0xFFE6E8EA);
+  static const Color surfaceDim = Color(0xFFD8DADC);
+  static const Color border = Color(0xFFE2E8F0);
+  static const Color borderHover = Color(0xFFCBD5E1);
+  static const Color outline = Color(0xFF6D7A77);
+
+  // Text
+  static const Color textPrimary = Color(0xFF0F172A);
+  static const Color textSecondary = Color(0xFF64748B);
+  static const Color textOnSurfaceVariant = Color(0xFF3D4947);
+
+  // Accent & Primary (Teal)
+  static const Color primaryTeal = Color(0xFF0D9488);
+  static const Color primaryHover = Color(0xFF0B655E);
+  static const Color primaryActive = Color(0xFF0F766E);
+  static const Color primaryContainer = Color(0xFF008378);
+  static const Color primaryWash = Color(0xFFF0FDFA);
+  static const Color onPrimary = Color(0xFFFFFFFF);
+
+  // Secondary & Tertiary
+  static const Color secondary = Color(0xFF006A63);
+  static const Color secondaryContainer = Color(0xFF99EFE5);
+  static const Color tertiary = Color(0xFF545C72);
+  static const Color tertiaryFixed = Color(0xFFDAE2FD);
+
+  // Vulnerability Severity & State Tokens
+  static const Color critical = Color(0xFFE11D48);
+  static const Color criticalSoft = Color(0xFFFFF1F2);
+  static const Color criticalBorder = Color(0xFFFFE4E6);
+
+  static const Color high = Color(0xFFEA580C);
+  static const Color highSoft = Color(0xFFFFF7ED);
+  static const Color highBorder = Color(0xFFFFEDD5);
+
+  static const Color medium = Color(0xFFD97706);
+  static const Color mediumSoft = Color(0xFFFFFBEB);
+  static const Color mediumBorder = Color(0xFFFEF3C7);
+
+  static const Color low = Color(0xFF2563EB);
+  static const Color lowSoft = Color(0xFFEFF6FF);
+  static const Color lowBorder = Color(0xFFDBEAFE);
+
+  static const Color verifiedClean = Color(0xFF059669);
+  static const Color verifiedCleanSoft = Color(0xFFECFDF5);
+  static const Color verifiedCleanBorder = Color(0xFFD1FAE5);
+
+  static const Color regression = Color(0xFF9333EA);
+  static const Color regressionSoft = Color(0xFFFAF5FF);
+  static const Color regressionBorder = Color(0xFFF3E8FF);
+
+  // Error
+  static const Color error = Color(0xFFBA1A1A);
+  static const Color errorContainer = Color(0xFFFFDAD6);
+}

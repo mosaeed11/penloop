@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PenLoop - Website Details</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface": "#f7f9fb",
+            "surface-bright": "#f7f9fb",
+            "surface-container-low": "#f2f4f6",
+            "inverse-on-surface": "#eff1f3",
+            "on-surface-variant": "#3d4947",
+            "on-tertiary-fixed-variant": "#3f465c",
+            "surface-container": "#eceef0",
+            "on-secondary-container": "#006f67",
+            "secondary-container": "#99efe5",
+            "on-background": "#191c1e",
+            "inverse-primary": "#6bd8cb",
+            "on-secondary-fixed": "#00201d",
+            "primary-fixed-dim": "#6bd8cb",
+            "on-tertiary-fixed": "#131b2e",
+            "tertiary": "#545c72",
+            "on-tertiary-container": "#fefcff",
+            "tertiary-container": "#6c748b",
+            "on-primary": "#ffffff",
+            "surface-container-high": "#e6e8ea",
+            "on-error": "#ffffff",
+            "surface-container-lowest": "#ffffff",
+            "background": "#f7f9fb",
+            "error-container": "#ffdad6",
+            "surface-container-highest": "#e0e3e5",
+            "on-primary-container": "#f4fffc",
+            "on-tertiary": "#ffffff",
+            "inverse-surface": "#2d3133",
+            "secondary-fixed": "#9cf2e8",
+            "error": "#ba1a1a",
+            "secondary": "#006a63",
+            "surface-dim": "#d8dadc",
+            "on-secondary": "#ffffff",
+            "primary": "#00685f",
+            "on-primary-fixed": "#00201d",
+            "on-primary-fixed-variant": "#005049",
+            "on-error-container": "#93000a",
+            "secondary-fixed-dim": "#80d5cb",
+            "on-secondary-fixed-variant": "#00504a",
+            "on-surface": "#191c1e",
+            "surface-tint": "#006a61",
+            "outline-variant": "#bcc9c6",
+            "surface-variant": "#e0e3e5",
+            "tertiary-fixed-dim": "#bec6e0",
+            "outline": "#6d7a77",
+            "primary-container": "#008378",
+            "primary-fixed": "#89f5e7",
+            "tertiary-fixed": "#dae2fd"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-2xl": "4rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "margin": "2.5rem",
+            "space-lg": "1.5rem",
+            "gutter": "1.5rem",
+            "margin-mobile": "1rem",
+            "space-xl": "2.5rem",
+            "space-md": "1rem",
+            "gutter-mobile": "1rem"
+          },
+          "fontFamily": {
+            "headline-lg-mobile": [
+              "Plus Jakarta Sans"
+            ],
+            "body-md": [
+              "Inter"
+            ],
+            "code-md": [
+              "JetBrains Mono"
+            ],
+            "label-caps": [
+              "Inter"
+            ],
+            "headline-md": [
+              "Plus Jakarta Sans"
+            ],
+            "display-lg": [
+              "Plus Jakarta Sans"
+            ],
+            "body-sm": [
+              "Inter"
+            ],
+            "code-sm": [
+              "JetBrains Mono"
+            ],
+            "body-lg": [
+              "Inter"
+            ],
+            "headline-sm": [
+              "Plus Jakarta Sans"
+            ],
+            "headline-lg": [
+              "Plus Jakarta Sans"
+            ]
+          },
+          "fontSize": {
+            "headline-lg-mobile": [
+              "1.5rem",
+              {
+                "lineHeight": "2rem",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "600"
+              }
+            ],
+            "body-md": [
+              "0.9375rem",
+              {
+                "lineHeight": "1.5rem",
+                "letterSpacing": "0em",
+                "fontWeight": "400"
+              }
+            ],
+            "code-md": [
+              "0.875rem",
+              {
+                "lineHeight": "1.375rem",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "500"
+              }
+            ],
+            "label-caps": [
+              "0.6875rem",
+              {
+                "lineHeight": "1rem",
+                "letterSpacing": "0.05em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-md": [
+              "1.5rem",
+              {
+                "lineHeight": "2rem",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "600"
+              }
+            ],
+            "display-lg": [
+              "3rem",
+              {
+                "lineHeight": "3.5rem",
+                "letterSpacing": "-0.025em",
+                "fontWeight": "700"
+              }
+            ],
+            "body-sm": [
+              "0.8125rem",
+              {
+                "lineHeight": "1.25rem",
+                "letterSpacing": "0.01em",
+                "fontWeight": "400"
+              }
+            ],
+            "code-sm": [
+              "0.75rem",
+              {
+                "lineHeight": "1.125rem",
+                "letterSpacing": "0em",
+                "fontWeight": "500"
+              }
+            ],
+            "body-lg": [
+              "1.125rem",
+              {
+                "lineHeight": "1.75rem",
+                "letterSpacing": "0em",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-sm": [
+              "1.125rem",
+              {
+                "lineHeight": "1.625rem",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-lg": [
+              "2rem",
+              {
+                "lineHeight": "2.5rem",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "600"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      vertical-align: middle;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<div class="w-full max-w-[390px] mx-auto min-h-screen flex flex-col bg-surface">
+<!-- 1. Slim Top App Bar (56px) -->
+<header class="sticky top-0 z-30 flex justify-between items-center w-full min-h-14 h-auto py-1 px-margin-mobile bg-surface-container-lowest shadow-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<a aria-label="Back to My Websites" class="flex items-center justify-center w-11 h-11 -ml-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low active:scale-95 transition-all duration-200 shrink-0" href="#">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+</a>
+<nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-x-1.5 leading-tight min-w-0 font-body-sm text-body-sm text-on-surface-variant">
+<span>My Websites</span>
+<span class="text-outline-variant">/</span>
+<span class="font-medium text-on-surface">app.acme.com</span>
+</nav>
+</div>
+<div class="shrink-0 pl-2">
+<span class="font-headline-sm text-headline-sm font-bold tracking-tight text-on-surface">PenLoop</span>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col gap-space-lg px-margin-mobile py-space-lg">
+<!-- 2. Page Heading Block -->
+<section class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between gap-2">
+<span class="font-code-sm text-code-sm uppercase tracking-wider text-on-surface-variant">app.acme.com</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-secondary-container/60 text-on-secondary-container font-code-sm text-code-sm">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+            Verified (DNS TXT)
+          </span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold tracking-tight text-on-surface">Website Details</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Target status, authorization validity, and testing controls for app.acme.com.</p>
+<div class="pt-1">
+<button class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-lg bg-secondary-container text-on-secondary-container font-body-sm text-body-sm font-medium hover:bg-primary-fixed active:scale-95 transition-all duration-200" id="toggle-health-telemetry" type="button">
+<span class="material-symbols-outlined text-[18px]">sync_alt</span>
+            Check Propagation
+          </button>
+</div>
+</section>
+<!-- 3. Target Governance & Scope Card -->
+<section class="bg-surface-container-lowest rounded-2xl border border-surface-variant p-space-md flex flex-col gap-space-md shadow-sm">
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between gap-2 flex-wrap">
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">Target Governance &amp; Scope</h2>
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container-low border border-surface-variant font-code-sm text-code-sm text-on-surface-variant">Scope ID: scp_98412_acme</span>
+</div>
+</div>
+<!-- Sub-card a) Domain Ownership -->
+<div class="rounded-xl border border-surface-variant bg-surface p-3.5 flex flex-col gap-2.5">
+<div class="flex flex-wrap items-start justify-between gap-x-2 gap-y-1.5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">verified_user</span>
+<div class="flex flex-col">
+<span class="font-code-sm text-code-sm uppercase tracking-wider text-on-surface-variant">Ownership &amp; Verification</span>
+<h3 class="font-body-md text-body-md font-semibold text-on-surface">Domain Ownership</h3>
+</div>
+</div>
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-secondary-container/60 text-on-secondary-container font-code-sm text-code-sm shrink-0">Verified</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Cryptographic validation active via root DNS TXT signature on challenge host:</p>
+<div class="flex flex-col gap-1 rounded-lg bg-surface-container-lowest border border-surface-variant px-3 py-2">
+<span class="font-code-sm text-code-sm uppercase tracking-wider text-on-surface-variant">Record Host</span>
+<span class="font-code-sm text-code-sm text-on-surface break-all">penloop-challenge.app.acme.com</span>
+</div>
+<button aria-haspopup="dialog" class="inline-flex items-center justify-between gap-2 self-start min-h-[44px] pt-1 font-body-sm text-body-sm font-medium text-primary hover:text-primary-container transition-colors" id="view-dns-btn" type="button"><span>View DNS records</span><span aria-hidden="true" class="material-symbols-outlined text-[16px]">arrow_forward</span></button>
+</div>
+<!-- Sub-card b) Legal Boundary -->
+<div class="rounded-xl border border-surface-variant bg-surface p-3.5 flex flex-col gap-2.5">
+<div class="flex flex-wrap items-start justify-between gap-x-2 gap-y-1.5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">dns</span>
+<div class="flex flex-col">
+<span class="font-code-sm text-code-sm uppercase tracking-wider text-on-surface-variant">Current Authorization</span>
+<h3 class="font-body-md text-body-md font-semibold text-on-surface">Legal Boundary</h3>
+</div>
+</div>
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-secondary-container/60 text-on-secondary-container font-code-sm text-code-sm shrink-0">Active &amp; Enforced</span>
+</div>
+<div class="flex flex-col gap-1.5 rounded-lg bg-surface-container-lowest border border-surface-variant px-3 py-2.5">
+<div class="flex items-center justify-between gap-2">
+<span class="font-code-sm text-code-sm text-on-surface-variant">Expires:</span>
+<span class="font-code-sm text-code-sm text-on-surface font-medium">April 15, 2026</span>
+</div>
+<div class="flex items-center justify-between gap-2">
+<span class="font-code-sm text-code-sm text-on-surface-variant">Remaining:</span>
+<span class="font-code-sm text-code-sm text-primary font-medium">365 days</span>
+</div>
+<div class="flex items-center justify-between gap-2 pt-1 border-t border-surface-variant">
+<span class="font-code-sm text-code-sm text-on-surface-variant">Rules of Engagement:</span>
+<span class="font-code-sm text-code-sm text-on-surface">Non-destructive</span>
+</div>
+</div>
+<div class="flex items-center gap-1.5 font-body-sm text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-primary">verified_user</span>
+<span>Throttle: adaptive concurrency</span>
+</div>
+<a class="inline-flex items-center gap-2 min-h-[44px] self-start pt-1 font-body-sm text-body-sm font-medium text-primary hover:text-primary-container transition-colors" href="#">
+<span>Review authorization</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+<!-- Sub-card c) Target Perimeter -->
+<div class="rounded-xl border border-surface-variant bg-surface p-3.5 flex flex-col gap-2.5">
+<div class="flex flex-wrap items-start justify-between gap-x-2 gap-y-1.5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">policy</span>
+<div class="flex flex-col">
+<span class="font-code-sm text-code-sm uppercase tracking-wider text-on-surface-variant">Scope Summary</span>
+<h3 class="font-body-md text-body-md font-semibold text-on-surface">Target Perimeter</h3>
+</div>
+</div>
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container-low border border-surface-variant font-code-sm text-code-sm text-on-surface-variant shrink-0">4 Masks</span>
+</div>
+<div class="flex flex-col gap-1.5">
+<span class="font-code-sm text-code-sm uppercase tracking-wider text-on-surface-variant">Permitted Targets (2)</span>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-1 rounded bg-surface-container-lowest border border-surface-variant font-code-sm text-code-sm text-on-surface break-all">https://app.acme.com/*</span>
+<span class="px-2 py-1 rounded bg-surface-container-lowest border border-surface-variant font-code-sm text-code-sm text-on-surface break-all">https://api.acme.com/v1/*</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<span class="font-code-sm text-code-sm uppercase tracking-wider text-on-surface-variant">Hard Exclusions (2)</span>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-1 rounded bg-error-container/40 border border-error-container font-code-sm text-code-sm text-on-error-container">/billing/*</span>
+<span class="px-2 py-1 rounded bg-error-container/40 border border-error-container font-code-sm text-code-sm text-on-error-container">/auth/reset-password</span>
+</div>
+</div>
+<a class="inline-flex items-center gap-2 min-h-[44px] self-start pt-1 font-body-sm text-body-sm font-medium text-primary hover:text-primary-container transition-colors" href="#">
+<span>Edit scope</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</section>
+<!-- 4. Validation History & Observations Card -->
+<section class="bg-surface-container-lowest rounded-2xl border border-surface-variant p-space-md flex flex-col gap-space-md shadow-sm">
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-primary">filter_center_focus</span>
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">Validation History &amp; Observations</h2>
+</div>
+<div>
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container-low border border-surface-variant font-code-sm text-code-sm text-on-surface-variant">Audit Run: #PL-2025-0415</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between gap-2">
+<h3 class="font-body-md text-body-md font-semibold text-on-surface">Latest Test (Cycle #15)</h3>
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-secondary-container/60 text-on-secondary-container font-code-sm text-code-sm">Concluded</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Executed and verified on April 15, 2025 at 14:22 UTC • Full test duration: 18m 42s</p>
+</div>
+<!-- Severity Count Row -->
+<div class="grid grid-cols-2 gap-2">
+<div class="rounded-lg border border-error-container bg-error-container/30 px-3 py-2 flex items-center justify-between">
+<span class="font-code-sm text-code-sm font-semibold text-on-error-container">1 Critical</span>
+</div>
+<div class="rounded-lg border border-tertiary-fixed bg-tertiary-fixed/40 px-3 py-2 flex items-center justify-between">
+<span class="font-code-sm text-code-sm font-semibold text-on-tertiary-fixed-variant">1 High</span>
+</div>
+<div class="rounded-lg border border-outline-variant bg-surface-container-low px-3 py-2 flex items-center justify-between">
+<span class="font-code-sm text-code-sm font-semibold text-on-surface">2 Medium</span>
+</div>
+<div class="rounded-lg border border-secondary-fixed bg-secondary-fixed/40 px-3 py-2 flex items-center justify-between">
+<span class="font-code-sm text-code-sm font-semibold text-on-secondary-fixed-variant">1 Low</span>
+</div>
+</div>
+<!-- Regression Note Sub-card -->
+<div class="rounded-xl border border-outline-variant bg-surface-container-low p-3.5 flex flex-col gap-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-on-surface">history_toggle_off</span>
+<h4 class="font-body-md text-body-md font-semibold text-on-surface">Regression Detected</h4>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">1 previously fixed finding returned (Missing HSTS Max-Age Header).</p>
+<a class="inline-flex items-center gap-1 min-h-[44px] self-start font-body-sm text-body-sm font-medium text-primary hover:text-primary-container transition-colors" href="#">
+<span>View Diff Payload</span>
+</a>
+</div>
+</section>
+<!-- 5. Key Verified Disclosures Card -->
+<section class="bg-surface-container-lowest rounded-2xl border border-surface-variant p-space-md flex flex-col gap-space-md shadow-sm">
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">Key Verified Disclosures</h2>
+<div class="flex flex-col gap-3">
+<!-- Disclosure 1 -->
+<article class="rounded-xl border border-surface-variant bg-surface p-3.5 flex flex-col gap-2">
+<div>
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-error-container/50 border border-error-container font-code-sm text-code-sm font-semibold text-on-error-container">CRITICAL</span>
+</div>
+<h3 class="font-body-md text-body-md font-semibold text-on-surface">Stored Cross-Site Scripting (XSS) in User Profile Display Name</h3>
+<p class="font-code-sm text-code-sm text-on-surface-variant break-all">https://app.acme.com/settings/profile • Param: payload</p>
+<span class="font-code-sm text-code-sm text-outline">Disclosed Apr 15</span>
+</article>
+<!-- Disclosure 2 -->
+<article class="rounded-xl border border-surface-variant bg-surface p-3.5 flex flex-col gap-2">
+<div>
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-tertiary-fixed/60 border border-tertiary-fixed font-code-sm text-code-sm font-semibold text-on-tertiary-fixed-variant">HIGH</span>
+</div>
+<h3 class="font-body-md text-body-md font-semibold text-on-surface">Insecure Direct Object Reference on Organization Invoicing API</h3>
+<p class="font-code-sm text-code-sm text-on-surface-variant break-all">https://api.acme.com/v1/orgs/19482/invoices</p>
+<span class="font-code-sm text-code-sm text-outline">Disclosed Apr 15</span>
+</article>
+</div>
+</section>
+<!-- 6. Quick Links Card -->
+<section class="bg-surface-container-lowest rounded-2xl border border-surface-variant overflow-hidden shadow-sm">
+<div class="flex flex-col divide-y divide-surface-variant">
+<a class="flex items-center justify-between px-space-md py-3.5 font-body-md text-body-md font-medium text-on-surface hover:bg-surface-container-low transition-colors" href="#">
+<span>Open Results</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">arrow_forward</span>
+</a>
+<a class="flex items-center justify-between px-space-md py-3.5 font-body-md text-body-md font-medium text-on-surface hover:bg-surface-container-low transition-colors" href="#">
+<span>Compare with previous test</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">arrow_forward</span>
+</a>
+<a class="flex items-center justify-between px-space-md py-3.5 font-body-md text-body-md font-medium text-on-surface hover:bg-surface-container-low transition-colors" href="#">
+<span>View Report</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">arrow_forward</span>
+</a>
+<a class="flex items-center justify-between px-space-md py-3.5 font-body-md text-body-md font-medium text-on-surface hover:bg-surface-container-low transition-colors" href="#">
+<span>Test history</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">arrow_forward</span>
+</a>
+</div>
+</section>
+<!-- 7. Recommended Operation Card -->
+<section class="rounded-2xl border border-secondary-fixed bg-secondary-container/40 p-space-md flex flex-col gap-space-md">
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-[22px] text-primary mt-0.5">play_circle</span>
+<div class="flex flex-col">
+<span class="font-code-sm text-code-sm uppercase tracking-wider text-on-secondary-container">Recommended Operation</span>
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">Next Recommended Step</h2>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-body-md text-body-md font-semibold text-on-surface">Initiate Routine or Automated Recurrence</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Start a new test or schedule continuous runs. Your scope and authorization are verified and up to date.</p>
+</div>
+<div class="flex flex-col gap-2.5">
+<button class="w-full min-h-[48px] py-2.5 px-4 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-body-md text-body-md font-medium hover:bg-surface-container-low active:scale-95 transition-all duration-200" type="button">
+            Configure schedule
+          </button>
+<button class="w-full min-h-[48px] py-2.5 px-4 rounded-lg bg-primary text-on-primary font-body-md text-body-md font-medium inline-flex items-center justify-center gap-2 hover:bg-primary-container active:scale-95 transition-all duration-200" type="button">
+<span>Start a new test</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</section>
+</main>
+<!-- 8. Footer -->
+<footer class="bg-surface-container-low px-margin-mobile py-space-xl flex flex-col gap-space-md mt-auto">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">PenLoop</span>
+<nav class="flex flex-col gap-0 font-body-sm text-body-sm text-on-surface-variant">
+<a class="inline-flex items-center min-h-[44px] hover:text-primary transition-colors" href="#">How it Works</a>
+<a class="inline-flex items-center min-h-[44px] hover:text-primary transition-colors" href="#">Rules of Engagement</a>
+<a class="inline-flex items-center min-h-[44px] hover:text-primary transition-colors" href="#">Privacy &amp; Security</a>
+<a class="inline-flex items-center min-h-[44px] hover:text-primary transition-colors" href="#">Documentation</a>
+</nav>
+<p class="font-body-sm text-body-sm text-on-surface-variant">© 2025 PenLoop Security Inc. Continuous verification without noise.</p>
+<div class="flex items-center gap-2 font-code-sm text-code-sm text-on-surface">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span>Engine v2.4 Operational</span>
+</div>
+</footer>
+<div aria-hidden="true" class="hidden fixed inset-0 z-50 flex items-end justify-center bg-inverse-surface/40 backdrop-blur-sm p-margin-mobile" id="dns-drawer">
+<div aria-describedby="dns-dialog-desc" aria-labelledby="dns-dialog-title" aria-modal="true" class="w-full max-w-md max-h-[90vh] overflow-y-auto bg-surface-container-lowest rounded-2xl shadow-xl p-space-lg flex flex-col gap-space-md" id="dns-dialog" role="dialog">
+<div class="flex items-start justify-between gap-3">
+<div class="flex flex-col gap-1 min-w-0">
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface" id="dns-dialog-title">DNS TXT Verification Record</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant" id="dns-dialog-desc">Ownership token evaluated by autonomous resolver.</p>
+</div>
+<button aria-label="Close DNS records dialog" class="w-11 h-11 -mr-2 -mt-2 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface active:scale-95 transition-all shrink-0" id="dns-dialog-x" type="button"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">close</span></button>
+</div>
+<div class="flex flex-col gap-space-md">
+<div class="flex flex-col gap-1.5">
+<label class="font-code-sm text-code-sm uppercase tracking-wider text-on-surface-variant" for="dns-record-type">Record Type</label>
+<div class="px-3 py-2.5 rounded-lg bg-surface-container-low font-code-sm text-code-sm text-on-surface" id="dns-record-type">TXT</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<span class="font-code-sm text-code-sm uppercase tracking-wider text-on-surface-variant">Host / Subdomain</span>
+<div class="px-3 py-2 rounded-lg bg-surface-container-low flex items-center justify-between gap-2">
+<span class="font-code-sm text-code-sm text-on-surface break-all min-w-0">penloop-challenge.app.acme.com</span>
+<button class="shrink-0 min-h-[44px] px-2 -my-2 rounded-lg text-primary hover:bg-primary-fixed/30 font-body-sm text-body-sm font-semibold transition-colors" data-copy="penloop-challenge.app.acme.com" id="copy-host-btn" type="button">Copy</button>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<span class="font-code-sm text-code-sm uppercase tracking-wider text-on-surface-variant">Validation Token</span>
+<div class="px-3 py-2 rounded-lg bg-surface-container-low flex items-center justify-between gap-2">
+<span class="font-code-sm text-code-sm text-on-surface break-all min-w-0">pl_token_9f82d1c7e44a30bb9182</span>
+<button class="shrink-0 min-h-[44px] px-2 -my-2 rounded-lg text-primary hover:bg-primary-fixed/30 font-body-sm text-body-sm font-semibold transition-colors" data-copy="pl_token_9f82d1c7e44a30bb9182" id="copy-token-btn" type="button">Copy</button>
+</div>
+</div>
+</div>
+<button class="w-full min-h-[48px] px-4 py-3 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-body-md text-body-md font-medium transition-colors" id="dns-dialog-close" type="button">Close Dialog</button>
+</div>
+</div>
+</div>
+<script>
+  (function () {
+    const viewDnsBtn = document.getElementById('view-dns-btn');
+    const dnsDrawer = document.getElementById('dns-drawer');
+    const dnsDialogClose = document.getElementById('dns-dialog-close');
+    const dnsDialogX = document.getElementById('dns-dialog-x');
+    const copyHostBtn = document.getElementById('copy-host-btn');
+    const copyTokenBtn = document.getElementById('copy-token-btn');
+    const checkPropagationBtn = document.getElementById('toggle-health-telemetry');
+
+    function openDnsModal() {
+      if (!dnsDrawer) return;
+      dnsDrawer.classList.remove('hidden');
+      dnsDrawer.setAttribute('aria-hidden', 'false');
+      if (dnsDialogClose) {
+        dnsDialogClose.focus();
+      }
+    }
+
+    function closeDnsModal() {
+      if (!dnsDrawer) return;
+      dnsDrawer.classList.add('hidden');
+      dnsDrawer.setAttribute('aria-hidden', 'true');
+      if (viewDnsBtn) {
+        viewDnsBtn.focus();
+      }
+    }
+
+    if (viewDnsBtn) {
+      viewDnsBtn.addEventListener('click', openDnsModal);
+    }
+
+    if (dnsDialogClose) {
+      dnsDialogClose.addEventListener('click', closeDnsModal);
+    }
+
+    if (dnsDialogX) {
+      dnsDialogX.addEventListener('click', closeDnsModal);
+    }
+
+    if (dnsDrawer) {
+      dnsDrawer.addEventListener('click', function (event) {
+        if (event.target === dnsDrawer) {
+          closeDnsModal();
+        }
+      });
+    }
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && dnsDrawer && !dnsDrawer.classList.contains('hidden')) {
+        closeDnsModal();
+      }
+    });
+
+    function copyText(button) {
+      const text = button.getAttribute('data-copy');
+      if (!text) return;
+
+      const onSuccess = function () {
+        button.textContent = 'Copied!';
+        setTimeout(function () {
+          button.textContent = 'Copy';
+        }, 2000);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(onSuccess).catch(function () {
+          fallbackCopy(text, onSuccess);
+        });
+      } else {
+        fallbackCopy(text, onSuccess);
+      }
+    }
+
+    function fallbackCopy(text, onSuccess) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        if (document.execCommand('copy')) {
+          onSuccess();
+        }
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    if (copyHostBtn) {
+      copyHostBtn.addEventListener('click', function () {
+        copyText(copyHostBtn);
+      });
+    }
+
+    if (copyTokenBtn) {
+      copyTokenBtn.addEventListener('click', function () {
+        copyText(copyTokenBtn);
+      });
+    }
+
+    if (checkPropagationBtn) {
+      checkPropagationBtn.addEventListener('click', function () {
+        const icon = checkPropagationBtn.querySelector('.material-symbols-outlined');
+        if (!icon) return;
+        icon.classList.add('animate-spin');
+        setTimeout(function () {
+          icon.classList.remove('animate-spin');
+        }, 1200);
+      });
+    }
+  })();
+</script>
+</body></html>

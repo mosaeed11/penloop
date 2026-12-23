@@ -1,0 +1,94 @@
+/* ============================================================================
+ * متغيرات التصميم (Calm Security Architecture - من DESIGN.md)
+ * يمكن لأي مطور استدعاء الألوان والخطوط مباشرة في CSS عبر var(--...)
+ * ============================================================================ */
+
+:root {
+  /* Foundations & Canvas */
+  --bg-canvas: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-low: #F2F4F6;
+  --surface-container: #ECEEF0;
+  --surface-container-high: #E6E8EA;
+  --surface-dim: #D8DADC;
+  --border: #E2E8F0;
+  --border-hover: #CBD5E1;
+  --outline: #6D7A77;
+
+  /* Text */
+  --text-primary: #0F172A;
+  --text-secondary: #64748B;
+  --text-on-surface-variant: #3D4947;
+
+  /* Accent & Primary (Teal) */
+  --primary-teal: #0D9488;
+  --primary-hover: #0B655E;
+  --primary-active: #0F766E;
+  --primary-container: #008378;
+  --primary-wash: #F0FDFA;
+  --on-primary: #FFFFFF;
+
+  /* Secondary & Tertiary */
+  --secondary: #006A63;
+  --secondary-container: #99EFE5;
+  --tertiary: #545C72;
+  --tertiary-fixed: #DAE2FD;
+
+  /* Vulnerability Severity & State Tokens */
+  --critical: #E11D48;
+  --critical-soft: #FFF1F2;
+  --critical-border: #FFE4E6;
+
+  --high: #EA580C;
+  --high-soft: #FFF7ED;
+  --high-border: #FFEDD5;
+
+  --medium: #D97706;
+  --medium-soft: #FFFBEB;
+  --medium-border: #FEF3C7;
+
+  --low: #2563EB;
+  --low-soft: #EFF6FF;
+  --low-border: #DBEAFE;
+
+  --verified-clean: #059669;
+  --verified-clean-soft: #ECFDF5;
+  --verified-clean-border: #D1FAE5;
+
+  --regression: #9333EA;
+  --regression-soft: #FAF5FF;
+  --regression-border: #F3E8FF;
+
+  /* Error */
+  --error: #BA1A1A;
+  --error-container: #FFDAD6;
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-badge: 6px;
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Spacing & Layout */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --navbar-height: 64px;
+  --max-width-reading: 768px;
+  --max-width-roster: 1040px;
+
+  /* Shadows */
+  --shadow-card: 0 1px 3px 0 rgba(15, 23, 42, 0.03), 0 1px 2px -1px rgba(15, 23, 42, 0.02);
+  --shadow-card-hover: 0 4px 6px -1px rgba(15, 23, 42, 0.04), 0 2px 4px -2px rgba(15, 23, 42, 0.02);
+  --shadow-modal: 0 20px 25px -5px rgba(15, 23, 42, 0.05), 0 8px 10px -6px rgba(15, 23, 42, 0.03);
+}

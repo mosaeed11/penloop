@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PenLoop - Mobile 02 Sign Up &amp; Log In</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-bright": "#f7f9fb",
+            "background": "#f7f9fb",
+            "on-tertiary": "#ffffff",
+            "surface-container-lowest": "#ffffff",
+            "surface-variant": "#e0e3e5",
+            "primary-container": "#008378",
+            "on-error": "#ffffff",
+            "error-container": "#ffdad6",
+            "on-primary-fixed-variant": "#005049",
+            "primary-fixed": "#89f5e7",
+            "on-secondary-fixed-variant": "#00504a",
+            "on-tertiary-container": "#fefcff",
+            "on-primary": "#ffffff",
+            "on-tertiary-fixed-variant": "#3f465c",
+            "tertiary-container": "#6c748b",
+            "inverse-primary": "#6bd8cb",
+            "on-background": "#191c1e",
+            "tertiary-fixed": "#dae2fd",
+            "secondary-fixed": "#9cf2e8",
+            "tertiary-fixed-dim": "#bec6e0",
+            "surface-container-highest": "#e0e3e5",
+            "surface-container-low": "#f2f4f6",
+            "on-secondary-fixed": "#00201d",
+            "on-surface-variant": "#3d4947",
+            "surface-tint": "#006a61",
+            "inverse-on-surface": "#eff1f3",
+            "inverse-surface": "#2d3133",
+            "primary": "#00685f",
+            "error": "#ba1a1a",
+            "secondary-container": "#99efe5",
+            "on-error-container": "#93000a",
+            "outline": "#6d7a77",
+            "outline-variant": "#bcc9c6",
+            "surface-dim": "#d8dadc",
+            "on-secondary-container": "#006f67",
+            "surface-container-high": "#e6e8ea",
+            "on-primary-container": "#f4fffc",
+            "surface": "#f7f9fb",
+            "primary-fixed-dim": "#6bd8cb",
+            "on-surface": "#191c1e",
+            "secondary-fixed-dim": "#80d5cb",
+            "tertiary": "#545c72",
+            "on-primary-fixed": "#00201d",
+            "on-secondary": "#ffffff",
+            "surface-container": "#eceef0",
+            "on-tertiary-fixed": "#131b2e",
+            "secondary": "#006a63"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "gutter": "1.5rem",
+            "space-xl": "2.5rem",
+            "gutter-mobile": "1rem",
+            "margin-mobile": "1rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-2xl": "4rem",
+            "margin": "2.5rem"
+          },
+          "fontFamily": {
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "code-md": ["JetBrains Mono"],
+            "body-md": ["Inter"],
+            "label-caps": ["Inter"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "code-sm": ["JetBrains Mono"],
+            "headline-lg": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-lg-mobile": ["1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-lg": ["1.125rem", { "lineHeight": "1.75rem", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-sm": ["1.125rem", { "lineHeight": "1.625rem", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-md": ["1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-sm": ["0.8125rem", { "lineHeight": "1.25rem", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "code-md": ["0.875rem", { "lineHeight": "1.375rem", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "body-md": ["0.9375rem", { "lineHeight": "1.5rem", "letterSpacing": "0em", "fontWeight": "400" }],
+            "label-caps": ["0.6875rem", { "lineHeight": "1rem", "letterSpacing": "0.05em", "fontWeight": "600" }],
+            "display-lg": ["3rem", { "lineHeight": "3.5rem", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+            "code-sm": ["0.75rem", { "lineHeight": "1.125rem", "letterSpacing": "0em", "fontWeight": "500" }],
+            "headline-lg": ["2rem", { "lineHeight": "2.5rem", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      vertical-align: middle;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface antialiased min-h-screen flex justify-center overflow-x-hidden">
+<div class="w-full max-w-[390px] min-h-screen flex flex-col bg-background">
+<!-- 1. Slim Top App Bar (56px) -->
+<header class="sticky top-0 z-20 flex justify-between items-center w-full h-14 px-margin-mobile bg-surface-container-lowest shadow-sm">
+<a class="inline-flex items-center gap-1 min-h-[44px] text-on-surface-variant hover:text-primary transition-colors active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+<span class="font-body-sm text-body-sm font-medium">Home</span>
+</a>
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-headline-sm font-bold tracking-tight text-on-surface">PenLoop</span>
+<span class="w-2 h-2 rounded-full bg-primary inline-block"></span>
+</div>
+<button aria-label="Account" class="flex items-center justify-center w-11 h-11 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all active:scale-95" type="button">
+<span class="material-symbols-outlined text-[22px]">person</span>
+</button>
+</header>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col px-margin-mobile pt-space-lg pb-space-xl gap-space-lg">
+<!-- 2. Breadcrumb / Eyebrow Row -->
+<div class="flex items-center justify-between">
+<a class="inline-flex items-center gap-1.5 min-h-[44px] font-code-sm text-code-sm uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span>Auth Tier 1  /  Documentation</span>
+<span class="material-symbols-outlined text-[14px]">arrow_outward</span>
+</a>
+</div>
+<!-- 3. Identity Gateway Hero Block -->
+<section class="flex flex-col gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-primary-fixed text-on-primary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+</div>
+<span class="font-code-sm text-code-sm uppercase tracking-widest text-primary font-semibold">Verified Identity Gateway</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface break-words" id="hero-title">
+          Create your PenLoop account
+        </h1>
+<p class="font-body-md text-body-md text-on-surface-variant break-words" id="hero-subtitle">
+          Authorized security assessment requires explicit verified credentials.
+        </p>
+</section>
+<!-- 4. Auth Mode Segmented Control -->
+<div aria-label="Authentication Mode" class="w-full p-1 rounded-full bg-surface-container-low border border-surface-variant grid grid-cols-2 gap-1" role="tablist">
+<button aria-selected="true" class="min-h-[44px] py-2 px-4 rounded-full font-body-sm text-body-sm font-semibold bg-primary text-on-primary shadow-sm transition-all" id="tab-signup" role="tab" type="button">
+          Sign Up
+        </button>
+<button aria-selected="false" class="min-h-[44px] py-2 px-4 rounded-full font-body-sm text-body-sm font-medium text-on-surface-variant hover:text-on-surface transition-all" id="tab-login" role="tab" type="button">
+          Log In
+        </button>
+</div>
+<!-- 5. SIGN UP PANEL (default active) -->
+<div class="flex flex-col gap-space-lg" id="panel-signup">
+<form class="bg-surface-container-lowest rounded-2xl border border-surface-variant p-space-md shadow-sm flex flex-col gap-space-md" id="signup-form">
+<!-- Field 1: Full Name -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between gap-2 flex-wrap">
+<label class="font-body-sm text-body-sm font-medium text-on-surface" for="full-name">Full Name</label>
+<span class="font-code-sm text-code-sm uppercase tracking-wider text-outline">Legal / Audit</span>
+</div>
+<input class="w-full rounded-lg border border-surface-variant bg-surface-container-lowest px-3 py-2.5 font-body-md text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/15 focus:outline-none transition-all" id="full-name" placeholder="Sarah Jenkins" required="" type="text"/>
+</div>
+<!-- Field 2: Work Email -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between gap-2 flex-wrap">
+<label class="font-body-sm text-body-sm font-medium text-on-surface" for="work-email">Work Email</label>
+<span class="font-code-sm text-code-sm uppercase tracking-wider text-outline">Organization domain</span>
+</div>
+<input class="w-full rounded-lg border border-surface-variant bg-surface-container-lowest px-3 py-2.5 font-body-md text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/15 focus:outline-none transition-all" id="work-email" placeholder="sarah@acme-corp.com" required="" type="email"/>
+</div>
+<!-- Field 3: Organization Name -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between gap-2 flex-wrap">
+<label class="font-body-sm text-body-sm font-medium text-on-surface" for="org-name">Organization Name</label>
+<span class="font-code-sm text-code-sm uppercase tracking-wider text-outline">Scope Entity</span>
+</div>
+<input class="w-full rounded-lg border border-surface-variant bg-surface-container-lowest px-3 py-2.5 font-body-md text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/15 focus:outline-none transition-all" id="org-name" placeholder="Acme Corp, Inc." required="" type="text"/>
+</div>
+<!-- Field 4: Master Security Key -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between gap-2 flex-wrap">
+<label class="font-body-sm text-body-sm font-medium text-on-surface" for="security-key">Master Security Key</label>
+<span class="inline-flex items-center gap-1 font-code-sm text-code-sm uppercase tracking-wider text-outline">
+<span class="material-symbols-outlined text-[13px]">lock</span>
+<span>min. 12 chars</span>
+</span>
+</div>
+<div class="relative flex items-center">
+<input class="w-full rounded-lg border border-surface-variant bg-surface-container-lowest pl-3 pr-12 py-2.5 font-body-md text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/15 focus:outline-none transition-all" id="security-key" minlength="12" placeholder="••••••••••••••••" required="" type="password"/>
+<button aria-label="Toggle password visibility" class="absolute right-0.5 flex items-center justify-center w-11 h-11 text-outline hover:text-on-surface transition-colors" id="toggle-signup-password" type="button">
+<span class="material-symbols-outlined text-[20px]" id="signup-visibility-icon">visibility</span>
+</button>
+</div>
+<!-- 4-segment password strength meter -->
+<div aria-hidden="true" class="grid grid-cols-4 gap-1 pt-1">
+<div class="h-1 rounded-full bg-[#0D9488]"></div>
+<div class="h-1 rounded-full bg-[#0D9488]/40"></div>
+<div class="h-1 rounded-full bg-[#E2E8F0]"></div>
+<div class="h-1 rounded-full bg-[#E2E8F0]"></div>
+</div>
+</div>
+</form>
+<!-- Policy Checkbox Row (unchecked by default) -->
+<label class="flex items-start gap-3 cursor-pointer select-none min-h-[44px]">
+<input class="mt-0.5 h-6 w-6 shrink-0 rounded border-surface-variant text-primary focus:ring-primary/25" id="policy-checkbox" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed break-words">
+          I agree to the <a class="inline-flex items-center min-h-[44px] text-primary font-medium underline underline-offset-2 hover:text-secondary" href="#">Terms of Service</a> and <a class="inline-flex items-center min-h-[44px] text-primary font-medium underline underline-offset-2 hover:text-secondary" href="#">PenLoop Usage &amp; Authorization Policy</a>. I certify I have legal authority to request testing for registered domains.
+        </span>
+</label>
+<!-- Full-width Primary Button -->
+<button class="w-full min-h-[48px] flex items-center justify-center gap-2 py-3 px-5 rounded-lg bg-primary hover:bg-secondary text-on-primary font-body-md text-body-md font-medium shadow-sm transition-all active:scale-95" form="signup-form" type="submit">
+<span>Create Account &amp; Continue</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+<!-- Secondary Line Centered -->
+<p class="text-center font-body-sm text-body-sm text-on-surface-variant">
+        Already have an account? <a class="inline-flex items-center min-h-[44px] px-1 text-primary font-semibold hover:underline underline-offset-2" href="#" id="switch-to-login">Log In</a>
+</p>
+</div>
+<!-- 6. LOG IN PANEL (hidden by default) -->
+<div class="hidden flex-col gap-space-lg" id="panel-login">
+<form class="bg-surface-container-lowest rounded-2xl border border-surface-variant p-space-md shadow-sm flex flex-col gap-space-md" id="login-form">
+<!-- Field 1: Work Email -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between gap-2 flex-wrap">
+<label class="font-body-sm text-body-sm font-medium text-on-surface" for="login-email">Work Email</label>
+<span class="font-code-sm text-code-sm uppercase tracking-wider text-outline">SSO Ready</span>
+</div>
+<input class="w-full rounded-lg border border-surface-variant bg-surface-container-lowest px-3 py-2.5 font-body-md text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/15 focus:outline-none transition-all" id="login-email" placeholder="sarah@acme-corp.com" required="" type="email"/>
+</div>
+<!-- Field 2: Password -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between gap-2 flex-wrap">
+<label class="font-body-sm text-body-sm font-medium text-on-surface" for="login-password">Password</label>
+<a class="inline-flex items-center min-h-[44px] font-body-sm text-body-sm text-primary font-medium hover:underline underline-offset-2" href="#">Forgot password?</a>
+</div>
+<div class="relative flex items-center">
+<input class="w-full rounded-lg border border-surface-variant bg-surface-container-lowest pl-3 pr-12 py-2.5 font-body-md text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/15 focus:outline-none transition-all" id="login-password" placeholder="••••••••••••••••" required="" type="password"/>
+<button aria-label="Toggle password visibility" class="absolute right-0.5 flex items-center justify-center w-11 h-11 text-outline hover:text-on-surface transition-colors" id="toggle-login-password" type="button">
+<span class="material-symbols-outlined text-[20px]" id="login-visibility-icon">visibility</span>
+</button>
+</div>
+</div>
+</form>
+<!-- Remember 30 days checkbox row -->
+<label class="flex items-center gap-3 cursor-pointer select-none min-h-[44px]">
+<input class="h-6 w-6 shrink-0 rounded border-surface-variant text-primary focus:ring-primary/25" id="remember-checkbox" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface-variant">
+          Remember 30 days on this device
+        </span>
+</label>
+<!-- Full-width Primary Button -->
+<button class="w-full min-h-[48px] flex items-center justify-center gap-2 py-3 px-5 rounded-lg bg-primary hover:bg-secondary text-on-primary font-body-md text-body-md font-medium shadow-sm transition-all active:scale-95" form="login-form" type="submit">
+<span>Sign In to PenLoop</span>
+<span class="material-symbols-outlined text-[18px]">login</span>
+</button>
+<!-- Info Card: Hardware Token & SAML SSO -->
+<div class="flex items-start gap-2.5 px-3 py-3 rounded-xl bg-surface-container-low border border-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5">verified_user</span>
+<div class="flex flex-col gap-0.5">
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">Hardware Token &amp; SAML SSO</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant break-words">
+            Enterprise domains with Okta or Azure AD enforce mandatory single sign-on redirect.
+          </p>
+</div>
+</div>
+<!-- Centered line at the bottom -->
+<p class="text-center font-body-sm text-body-sm text-on-surface-variant">
+        Need a verified workspace? <a class="inline-flex items-center min-h-[44px] px-1 text-primary font-semibold hover:underline underline-offset-2" href="#" id="switch-to-signup">Sign Up</a>
+</p>
+</div>
+<!-- 9. Trust Note -->
+<div class="flex items-start gap-2.5 px-3 py-2.5 rounded-lg bg-surface-container-low border border-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5" style="font-variation-settings: 'FILL' 1;">verified</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant break-words">
+          Strict zero-unauthorized scanning guarantee. All requests are cryptographically audited and signed.
+        </p>
+</div>
+<!-- 10. Compliance Badge Strip -->
+<div class="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 py-2.5 px-3 rounded-lg bg-surface-container-lowest border border-surface-variant font-code-sm text-code-sm text-on-surface-variant">
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-primary">shield</span>
+<span>SOC 2 Type II Certified</span>
+</span>
+<span class="text-outline-variant">|</span>
+<span>Mutual TLS 1.3</span>
+<span class="text-outline-variant">|</span>
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-primary">dns</span>
+<span>DNSSEC Enforced</span>
+</span>
+</div>
+</main>
+<!-- 11. Footer (Compact, Stacked) -->
+<footer class="bg-surface-container-low w-full px-margin-mobile py-space-xl flex flex-col gap-space-md">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">PenLoop</span>
+<span class="w-2 h-2 rounded-full bg-primary inline-block"></span>
+</div>
+<nav class="flex flex-wrap gap-x-4 gap-y-1 font-body-sm text-body-sm text-on-surface-variant">
+<a class="inline-flex items-center min-h-[44px] hover:text-primary transition-colors" href="#">How it Works</a>
+<a class="inline-flex items-center min-h-[44px] hover:text-primary transition-colors" href="#">Rules of Engagement</a>
+<a class="inline-flex items-center min-h-[44px] hover:text-primary transition-colors" href="#">Privacy &amp; Security</a>
+<a class="inline-flex items-center min-h-[44px] hover:text-primary transition-colors" href="#">Documentation</a>
+</nav>
+<p class="font-body-sm text-body-sm text-outline">
+        © 2025 PenLoop Security Inc. Continuous verification without noise.
+      </p>
+<div class="flex items-center gap-2 font-code-sm text-code-sm text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span>Engine v2.4 Operational</span>
+</div>
+</footer>
+</div>
+<script>
+    (function () {
+      const tabSignup = document.getElementById('tab-signup');
+      const tabLogin = document.getElementById('tab-login');
+      const panelSignup = document.getElementById('panel-signup');
+      const panelLogin = document.getElementById('panel-login');
+      const heroTitle = document.getElementById('hero-title');
+      const heroSubtitle = document.getElementById('hero-subtitle');
+      const switchToLogin = document.getElementById('switch-to-login');
+      const switchToSignup = document.getElementById('switch-to-signup');
+      const signupForm = document.getElementById('signup-form');
+      const loginForm = document.getElementById('login-form');
+
+      function setActiveTab(mode) {
+        if (mode === 'signup') {
+          tabSignup.className = 'min-h-[44px] py-2 px-4 rounded-full font-body-sm text-body-sm font-semibold bg-primary text-on-primary shadow-sm transition-all';
+          tabLogin.className = 'min-h-[44px] py-2 px-4 rounded-full font-body-sm text-body-sm font-medium text-on-surface-variant hover:text-on-surface transition-all';
+          tabSignup.setAttribute('aria-selected', 'true');
+          tabLogin.setAttribute('aria-selected', 'false');
+          panelSignup.classList.remove('hidden');
+          panelSignup.classList.add('flex');
+          panelLogin.classList.add('hidden');
+          panelLogin.classList.remove('flex');
+          heroTitle.textContent = 'Create your PenLoop account';
+          heroSubtitle.textContent = 'Authorized security assessment requires explicit verified credentials.';
+        } else {
+          tabLogin.className = 'min-h-[44px] py-2 px-4 rounded-full font-body-sm text-body-sm font-semibold bg-primary text-on-primary shadow-sm transition-all';
+          tabSignup.className = 'min-h-[44px] py-2 px-4 rounded-full font-body-sm text-body-sm font-medium text-on-surface-variant hover:text-on-surface transition-all';
+          tabLogin.setAttribute('aria-selected', 'true');
+          tabSignup.setAttribute('aria-selected', 'false');
+          panelLogin.classList.remove('hidden');
+          panelLogin.classList.add('flex');
+          panelSignup.classList.add('hidden');
+          panelSignup.classList.remove('flex');
+          heroTitle.textContent = 'Sign in to PenLoop';
+          heroSubtitle.textContent = 'Access continuous vulnerability findings and real-time verification logs.';
+        }
+      }
+
+      if (tabSignup) {
+        tabSignup.addEventListener('click', function () {
+          setActiveTab('signup');
+        });
+      }
+      if (tabLogin) {
+        tabLogin.addEventListener('click', function () {
+          setActiveTab('login');
+        });
+      }
+      if (switchToLogin) {
+        switchToLogin.addEventListener('click', function (e) {
+          e.preventDefault();
+          setActiveTab('login');
+        });
+      }
+      if (switchToSignup) {
+        switchToSignup.addEventListener('click', function (e) {
+          e.preventDefault();
+          setActiveTab('signup');
+        });
+      }
+
+      function setupPasswordToggle(buttonId, inputId, iconId) {
+        const btn = document.getElementById(buttonId);
+        const input = document.getElementById(inputId);
+        const icon = document.getElementById(iconId);
+        if (btn && input && icon) {
+          btn.addEventListener('click', function () {
+            const isPassword = input.type === 'password';
+            input.type = isPassword ? 'text' : 'password';
+            icon.textContent = isPassword ? 'visibility_off' : 'visibility';
+          });
+        }
+      }
+
+      setupPasswordToggle('toggle-signup-password', 'security-key', 'signup-visibility-icon');
+      setupPasswordToggle('toggle-login-password', 'login-password', 'login-visibility-icon');
+
+      if (signupForm) {
+        signupForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+        });
+      }
+      if (loginForm) {
+        loginForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+        });
+      }
+    })();
+  </script>
+</body></html>

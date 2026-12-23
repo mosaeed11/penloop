@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>PenLoop — Continuous Web Penetration Testing</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-tertiary-fixed":"#131b2e","tertiary-fixed-dim":"#bec6e0","on-primary-fixed-variant":"#005049","secondary-container":"#99efe5","primary-fixed":"#89f5e7","secondary":"#006a63","surface-container-high":"#e6e8ea","on-surface-variant":"#3d4947","on-error":"#ffffff","on-tertiary-fixed-variant":"#3f465c","inverse-surface":"#2d3133","on-primary-container":"#f4fffc","surface-container":"#eceef0","surface-dim":"#d8dadc","background":"#f7f9fb","on-primary-fixed":"#00201d","tertiary-container":"#6c748b","on-secondary-container":"#006f67","surface-container-lowest":"#ffffff","on-secondary-fixed":"#00201d","on-background":"#191c1e","secondary-fixed-dim":"#80d5cb","on-primary":"#ffffff","primary":"#00685f","outline":"#6d7a77","surface-variant":"#e0e3e5","on-tertiary":"#ffffff","inverse-primary":"#6bd8cb","error":"#ba1a1a","tertiary-fixed":"#dae2fd","surface-container-highest":"#e0e3e5","on-surface":"#191c1e","surface":"#f7f9fb","primary-fixed-dim":"#6bd8cb","surface-container-low":"#f2f4f6","secondary-fixed":"#9cf2e8","on-secondary-fixed-variant":"#00504a","inverse-on-surface":"#eff1f3","primary-container":"#008378","tertiary":"#545c72","outline-variant":"#bcc9c6","surface-bright":"#f7f9fb","on-tertiary-container":"#fefcff","surface-tint":"#006a61","error-container":"#ffdad6","on-error-container":"#93000a","on-secondary":"#ffffff"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"gutter":"1.5rem","space-md":"1rem","space-sm":"0.5rem","space-2xl":"4rem","space-xl":"2.5rem","space-xs":"0.25rem","margin":"2.5rem","margin-mobile":"1rem","space-lg":"1.5rem","gutter-mobile":"1rem"},fontFamily:{"label-caps":["Inter"],"headline-sm":["Plus Jakarta Sans"],"code-md":["JetBrains Mono"],"headline-lg-mobile":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"display-lg":["Plus Jakarta Sans"],"code-sm":["JetBrains Mono"],"body-sm":["Inter"],"body-md":["Inter"],"headline-lg":["Plus Jakarta Sans"],"body-lg":["Inter"]},fontSize:{"label-caps":["0.6875rem",{"lineHeight":"1rem","letterSpacing":"0.05em","fontWeight":"600"}],"headline-sm":["1.125rem",{"lineHeight":"1.625rem","letterSpacing":"-0.01em","fontWeight":"600"}],"code-md":["0.875rem",{"lineHeight":"1.375rem","letterSpacing":"-0.01em","fontWeight":"500"}],"headline-lg-mobile":["1.5rem",{"lineHeight":"2rem","letterSpacing":"-0.015em","fontWeight":"600"}],"headline-md":["1.5rem",{"lineHeight":"2rem","letterSpacing":"-0.015em","fontWeight":"600"}],"display-lg":["3rem",{"lineHeight":"3.5rem","letterSpacing":"-0.025em","fontWeight":"700"}],"code-sm":["0.75rem",{"lineHeight":"1.125rem","letterSpacing":"0em","fontWeight":"500"}],"body-sm":["0.8125rem",{"lineHeight":"1.25rem","letterSpacing":"0.01em","fontWeight":"400"}],"body-md":["0.9375rem",{"lineHeight":"1.5rem","letterSpacing":"0em","fontWeight":"400"}],"headline-lg":["2rem",{"lineHeight":"2.5rem","letterSpacing":"-0.02em","fontWeight":"600"}],"body-lg":["1.125rem",{"lineHeight":"1.75rem","letterSpacing":"0em","fontWeight":"400"}]}}}};</script></head><body class="bg-background font-body-md text-body-md text-on-surface antialiased min-h-screen flex flex-col"><header class="fixed top-0 inset-x-0 z-50 bg-surface-container-lowest/90 backdrop-blur-md border-b border-surface-container shadow-[0_1px_3px_0_rgba(15,23,42,0.03)]"><div class="h-16 max-w-5xl mx-auto px-gutter flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-xl"><a class="flex items-center gap-1.5 focus:outline-none" data-path="home" href="#"><span class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">PenLoop</span><span class="w-2 h-2 rounded-full bg-primary inline-block"></span></a><nav class="hidden md:flex items-center gap-space-lg" data-active-classes="text-primary font-semibold"><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="how-it-works" href="#">How it works</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="features" href="#">Features</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="pricing" href="#">Pricing</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="documentation" href="#">Docs</a></nav></div><div class="flex items-center gap-space-md"><a class="hidden sm:inline-block font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface px-space-sm py-1.5 transition-colors" data-path="sign-in" href="#">Sign In</a><a class="inline-flex items-center justify-center font-body-sm text-body-sm bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container px-space-md py-2 rounded-lg transition-colors font-medium shadow-[0_1px_2px_rgba(0,0,0,0.05)]" data-path="target-onboarding" href="#">Get Started</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-space-xs"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 w-full pt-16 bg-background"><div class="flex flex-col w-full">
+<!-- Sub-navigation context indicator for Acme Corp scope -->
+<div class="w-full bg-surface-container-lowest border-b border-surface-container/60">
+<div class="max-w-5xl mx-auto px-gutter py-space-sm flex items-center justify-between">
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-low text-tertiary">
+<span class="material-symbols-outlined text-[16px] text-primary">domain</span>
+<span class="font-code-sm text-code-sm tracking-tight text-on-surface">acme-corp</span>
+<span class="text-tertiary-fixed-dim">/</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Production Scope</span>
+</div>
+<nav class="hidden sm:flex items-center gap-space-md font-body-sm text-body-sm">
+<a class="text-primary font-semibold flex items-center gap-1" href="#">
+            Websites
+            <span class="inline-flex items-center justify-center px-1.5 py-0.2 rounded-full bg-secondary-container text-on-secondary-container font-code-sm text-[11px] leading-4">3</span>
+</a>
+<a class="text-tertiary hover:text-on-surface transition-colors" href="#">Target Scopes</a>
+<a class="text-tertiary hover:text-on-surface transition-colors" href="#">Audit Logs</a>
+</nav>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container text-tertiary font-code-sm text-code-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+          Daemon v2.4 Active
+        </span>
+</div>
+</div>
+</div>
+<!-- Main Content Container: Strict Max Width 1040px with generous margins -->
+<div class="w-full max-w-5xl mx-auto px-gutter py-space-xl">
+<!-- Editorial Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-lg pb-space-lg">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-primary">Continuous Scope</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-tertiary">Authorized Assets</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">My Websites</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+          Authorized web applications registered for continuous periodic security testing. Targets undergo non-destructive validation within strict rules of engagement.
+        </p>
+</div>
+<!-- Action Button -->
+<div class="flex items-center gap-space-sm shrink-0">
+<button class="inline-flex items-center gap-2 bg-primary hover:bg-primary-container text-on-primary font-body-sm text-body-sm font-medium px-4 py-2.5 rounded-lg shadow-sm hover:shadow transition-all duration-150" id="addWebsiteBtn">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Add Website</span>
+</button>
+</div>
+</div>
+<!-- Search & Scope Meta Bar -->
+<div class="bg-surface-container-lowest rounded-xl p-2 shadow-sm mb-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-sm">
+<div class="relative w-full sm:w-96 flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-tertiary text-[18px]">search</span>
+<input class="w-full bg-transparent pl-9 pr-3 py-1.5 font-body-sm text-body-sm text-on-surface placeholder:text-tertiary focus:outline-none" id="websiteSearch" placeholder="Filter websites or domains..." type="text"/>
+</div>
+<div class="w-full sm:w-auto flex items-center justify-between sm:justify-end gap-space-md px-2 text-tertiary font-body-sm text-body-sm">
+<div class="flex items-center gap-1.5">
+<span class="font-code-sm text-code-sm text-on-surface font-semibold" id="visibleCounter">3</span>
+<span>monitored targets</span>
+</div>
+<div class="h-3 w-[1px] bg-surface-container-highest"></div>
+<div class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span class="font-body-sm text-body-sm font-medium">2 Verified Clean/Active</span>
+</div>
+</div>
+</div>
+<!-- Website Target Cards Roster -->
+<div class="flex flex-col gap-space-md" id="websiteList">
+<!-- CARD 1: Core Production API -->
+<div class="website-card group bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all duration-200">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div class="flex items-start gap-space-md min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-secondary-container/40 transition-colors">
+<span class="material-symbols-outlined text-primary text-[22px]">api</span>
+</div>
+<div class="space-y-1.5 min-w-0">
+<div class="flex flex-wrap items-center gap-2">
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate">Core Production API</h2>
+<span class="font-code-sm text-code-sm bg-surface-container text-on-surface-variant px-2 py-0.5 rounded font-medium">api.production-scope.net</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-secondary-container/60 text-secondary font-label-caps text-label-caps uppercase tracking-wider font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                  Verified
+                </span>
+</div>
+<div class="flex flex-wrap items-center gap-y-1 gap-x-space-md text-tertiary font-body-sm text-body-sm">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-tertiary">schedule</span>
+                  Last tested 3 days ago <span class="font-code-sm text-[12px] text-tertiary-container">(Cycle #14)</span>
+</span>
+<span class="text-surface-container-highest">•</span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-tertiary">repeat</span>
+                  Scheduled Weekly
+                </span>
+<span class="text-surface-container-highest">•</span>
+<span class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="text-on-surface font-medium">2 issues monitored</span>
+<span class="font-code-sm text-[11px] px-1.5 py-0.2 rounded bg-error-container text-on-error-container font-semibold">1 High</span>
+<span class="font-code-sm text-[11px] px-1.5 py-0.2 rounded bg-secondary-container text-on-secondary-container">1 Remediation verified</span>
+</span>
+</div>
+</div>
+</div>
+<!-- Action -->
+<div class="flex items-center justify-end shrink-0 pt-2 md:pt-0">
+<a class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-body-sm text-body-sm font-medium transition-colors" href="#">
+<span>Open</span>
+<span class="material-symbols-outlined text-[16px] text-tertiary group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+<!-- CARD 2: E-Commerce Checkout & Billing -->
+<div class="website-card group bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all duration-200">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div class="flex items-start gap-space-md min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-secondary-container/40 transition-colors">
+<span class="material-symbols-outlined text-primary text-[22px]">shopping_cart_checkout</span>
+</div>
+<div class="space-y-1.5 min-w-0">
+<div class="flex flex-wrap items-center gap-2">
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate">E-Commerce Checkout &amp; Billing</h2>
+<span class="font-code-sm text-code-sm bg-surface-container text-on-surface-variant px-2 py-0.5 rounded font-medium">checkout.acmestore.io</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-secondary-container/60 text-secondary font-label-caps text-label-caps uppercase tracking-wider font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                  Verified
+                </span>
+</div>
+<div class="flex flex-wrap items-center gap-y-1 gap-x-space-md text-tertiary font-body-sm text-body-sm">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-tertiary">schedule</span>
+                  Last tested yesterday <span class="font-code-sm text-[12px] text-tertiary-container">(Cycle #6)</span>
+</span>
+<span class="text-surface-container-highest">•</span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-tertiary">repeat</span>
+                  Scheduled Monthly
+                </span>
+<span class="text-surface-container-highest">•</span>
+<span class="flex items-center gap-1.5 text-secondary font-medium">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span>0 open vulnerabilities • Clean</span>
+</span>
+</div>
+</div>
+</div>
+<!-- Action -->
+<div class="flex items-center justify-end shrink-0 pt-2 md:pt-0">
+<a class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-body-sm text-body-sm font-medium transition-colors" href="#">
+<span>Open</span>
+<span class="material-symbols-outlined text-[16px] text-tertiary group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+<!-- CARD 3: Internal Staging Auth Gateway -->
+<div class="website-card group bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all duration-200">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div class="flex items-start gap-space-md min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-tertiary-container/20 transition-colors">
+<span class="material-symbols-outlined text-tertiary text-[22px]">dns</span>
+</div>
+<div class="space-y-1.5 min-w-0">
+<div class="flex flex-wrap items-center gap-2">
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate">Internal Staging Auth Gateway</h2>
+<span class="font-code-sm text-code-sm bg-surface-container text-on-surface-variant px-2 py-0.5 rounded font-medium">staging-auth.internal-corp.dev</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container-highest text-tertiary font-label-caps text-label-caps uppercase tracking-wider font-semibold">
+<span class="material-symbols-outlined text-[13px] text-tertiary">hourglass_top</span>
+                  Waiting for verification
+                </span>
+</div>
+<div class="flex flex-wrap items-center gap-y-1 gap-x-space-md text-tertiary font-body-sm text-body-sm">
+<span class="flex items-center gap-1.5 text-tertiary-fixed-variant">
+<span class="material-symbols-outlined text-[16px] text-tertiary">error_outline</span>
+                  Never tested • Pending DNS TXT record confirmation
+                </span>
+<span class="text-surface-container-highest">•</span>
+<span class="font-code-sm text-[12px] text-tertiary">TXT record: penloop-challenge=8fd7a2e...</span>
+</div>
+</div>
+</div>
+<!-- Action -->
+<div class="flex items-center justify-end shrink-0 pt-2 md:pt-0">
+<a class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-body-sm text-body-sm font-medium transition-colors shadow-sm" href="#">
+<span>Complete Verification</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Toggleable Preview / Clean Sub-Block: Friendly Empty State Simulation -->
+<div class="mt-space-2xl pt-space-xl border-t border-surface-container">
+<div class="flex items-center justify-between mb-space-md">
+<div class="flex items-center gap-2">
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-tertiary">Onboarding Pattern Reference</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-body-sm text-body-sm text-tertiary">Zero-state experience preview</span>
+</div>
+<button class="font-body-sm text-body-sm text-primary hover:underline flex items-center gap-1" id="toggleEmptyDemo">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span id="toggleText">Toggle empty view demo</span>
+</button>
+</div>
+<!-- Friendly Empty State Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-2xl text-center shadow-sm relative overflow-hidden transition-all duration-300" id="emptyStateContainer">
+<div class="max-w-md mx-auto flex flex-col items-center">
+<div class="w-12 h-12 rounded-full bg-secondary-container/40 flex items-center justify-center text-primary mb-space-md">
+<span class="material-symbols-outlined text-[26px]">shield</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">No websites added yet</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-lg leading-relaxed">
+            Add your first domain to prove ownership through DNS confirmation and schedule your first authorized continuous penetration test.
+          </p>
+<button class="inline-flex items-center gap-2 bg-primary hover:bg-primary-container text-on-primary font-body-sm text-body-sm font-medium px-4 py-2.5 rounded-lg transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Add your first website</span>
+</button>
+<div class="mt-space-lg pt-space-md border-t border-surface-container-low w-full flex items-center justify-center gap-space-lg text-tertiary font-body-sm text-body-sm">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-secondary">check</span>
+              Non-destructive
+            </span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-secondary">check</span>
+              DNS TXT Verified
+            </span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-secondary">check</span>
+              Audit-ready
+            </span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // Filter micro-interaction
+  const searchInput = document.getElementById('websiteSearch');
+  const cards = document.querySelectorAll('.website-card');
+  const counter = document.getElementById('visibleCounter');
+
+  if (searchInput) {
+    searchInput.addEventListener('input', (e) => {
+      const term = e.target.value.toLowerCase().trim();
+      let visibleCount = 0;
+      cards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        if (text.includes(term)) {
+          card.style.display = 'block';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+      if (counter) counter.textContent = visibleCount;
+    });
+  }
+
+  // Toggle demo empty state
+  const toggleBtn = document.getElementById('toggleEmptyDemo');
+  const emptyContainer = document.getElementById('emptyStateContainer');
+  const websiteList = document.getElementById('websiteList');
+  const toggleText = document.getElementById('toggleText');
+  let showingEmptyOnly = false;
+
+  if (toggleBtn && emptyContainer && websiteList) {
+    toggleBtn.addEventListener('click', () => {
+      showingEmptyOnly = !showingEmptyOnly;
+      if (showingEmptyOnly) {
+        websiteList.style.display = 'none';
+        emptyContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        toggleText.textContent = "Restore active website list";
+      } else {
+        websiteList.style.display = 'flex';
+        toggleText.textContent = "Toggle empty view demo";
+      }
+    });
+  }
+</script></main><footer class="w-full bg-surface-container-lowest border-t border-surface-container mt-auto"><div class="max-w-5xl mx-auto px-gutter py-space-xl"><div class="flex flex-col sm:flex-row items-center justify-between gap-space-md pb-space-lg border-b border-surface-container-low"><div class="flex items-center gap-1.5"><span class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">PenLoop</span><span class="w-1.5 h-1.5 rounded-full bg-primary inline-block"></span></div><nav class="flex flex-wrap items-center justify-center gap-space-lg" data-active-classes="text-primary font-semibold"><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="how-it-works" href="#">How it Works</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="rules-of-engagement" href="#">Rules of Engagement</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="privacy-and-security" href="#">Privacy &amp; Security</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="documentation" href="#">Documentation</a></nav></div><div class="pt-space-md flex flex-col sm:flex-row items-center justify-between gap-space-sm text-center sm:text-left"><p class="font-body-sm text-body-sm text-tertiary">© 2025 PenLoop Security Inc. Continuous verification without noise.</p><div class="flex items-center gap-space-md"><span class="font-code-sm text-code-sm text-tertiary flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-secondary inline-block"></span>Engine v2.4 Operational</span></div></div></div></footer></body></html>

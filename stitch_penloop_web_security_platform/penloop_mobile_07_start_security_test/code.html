@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PenLoop - Start Security Test</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "inverse-surface": "#2d3133",
+            "on-secondary": "#ffffff",
+            "on-surface": "#191c1e",
+            "on-secondary-container": "#006f67",
+            "primary-fixed-dim": "#6bd8cb",
+            "on-error": "#ffffff",
+            "on-secondary-fixed": "#00201d",
+            "on-tertiary-fixed": "#131b2e",
+            "on-error-container": "#93000a",
+            "secondary-fixed-dim": "#80d5cb",
+            "on-background": "#191c1e",
+            "on-tertiary-fixed-variant": "#3f465c",
+            "surface-dim": "#d8dadc",
+            "inverse-on-surface": "#eff1f3",
+            "tertiary-fixed-dim": "#bec6e0",
+            "error": "#ba1a1a",
+            "on-primary-fixed-variant": "#005049",
+            "primary": "#00685f",
+            "on-secondary-fixed-variant": "#00504a",
+            "surface-variant": "#e0e3e5",
+            "secondary-container": "#99efe5",
+            "surface-container-low": "#f2f4f6",
+            "tertiary-fixed": "#dae2fd",
+            "surface-bright": "#f7f9fb",
+            "outline-variant": "#bcc9c6",
+            "tertiary": "#545c72",
+            "background": "#f7f9fb",
+            "error-container": "#ffdad6",
+            "surface-container-high": "#e6e8ea",
+            "on-primary": "#ffffff",
+            "surface-container-highest": "#e0e3e5",
+            "primary-fixed": "#89f5e7",
+            "on-surface-variant": "#3d4947",
+            "on-primary-fixed": "#00201d",
+            "surface": "#f7f9fb",
+            "on-tertiary-container": "#fefcff",
+            "inverse-primary": "#6bd8cb",
+            "primary-container": "#008378",
+            "surface-tint": "#006a61",
+            "secondary": "#006a63",
+            "on-tertiary": "#ffffff",
+            "tertiary-container": "#6c748b",
+            "surface-container": "#eceef0",
+            "surface-container-lowest": "#ffffff",
+            "secondary-fixed": "#9cf2e8",
+            "on-primary-container": "#f4fffc",
+            "outline": "#6d7a77"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin": "2.5rem",
+            "space-xl": "2.5rem",
+            "margin-mobile": "1rem",
+            "gutter": "1.5rem",
+            "space-md": "1rem",
+            "space-2xl": "4rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "gutter-mobile": "1rem"
+          },
+          "fontFamily": {
+            "label-caps": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "code-sm": ["JetBrains Mono"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "code-md": ["JetBrains Mono"],
+            "headline-md": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "label-caps": ["0.6875rem", { "lineHeight": "1rem", "letterSpacing": "0.05em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-lg": ["2rem", { "lineHeight": "2.5rem", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-sm": ["0.8125rem", { "lineHeight": "1.25rem", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "code-sm": ["0.75rem", { "lineHeight": "1.125rem", "letterSpacing": "0em", "fontWeight": "500" }],
+            "headline-sm": ["1.125rem", { "lineHeight": "1.625rem", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-lg": ["3rem", { "lineHeight": "3.5rem", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+            "body-md": ["0.9375rem", { "lineHeight": "1.5rem", "letterSpacing": "0em", "fontWeight": "400" }],
+            "body-lg": ["1.125rem", { "lineHeight": "1.75rem", "letterSpacing": "0em", "fontWeight": "400" }],
+            "code-md": ["0.875rem", { "lineHeight": "1.375rem", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "headline-md": ["1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.015em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface-container text-on-surface antialiased min-h-screen flex justify-center">
+<div class="w-full max-w-[390px] bg-background min-h-screen flex flex-col shadow-sm">
+<!-- 1. Slim Top App Bar (56px) -->
+<header class="sticky top-0 z-30 bg-surface-container-lowest shadow-sm min-h-14 h-auto py-1 px-margin-mobile flex justify-between items-center w-full gap-2">
+<div class="flex items-center gap-space-xs min-w-0">
+<button aria-label="Back" class="w-11 h-11 -ml-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface active:scale-95 transition-all duration-200 flex items-center justify-center shrink-0" type="button">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+</button>
+<nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-x-1 leading-tight min-w-0 font-body-sm text-body-sm text-on-surface-variant">
+<span>My Websites</span>
+<span class="text-outline-variant">/</span>
+<span class="text-on-surface font-medium">app.acme.com</span>
+</nav>
+</div>
+<a class="inline-flex items-center gap-1.5 shrink-0 min-h-[44px] font-headline-sm text-headline-sm font-bold tracking-tight text-on-surface" href="#">
+<span>PenLoop</span>
+<span class="w-2 h-2 rounded-full bg-primary inline-block"></span>
+</a>
+</header>
+<!-- Main Content -->
+<main class="flex-1 px-margin-mobile py-space-lg flex flex-col gap-space-lg">
+<!-- 2. Page Heading Block -->
+<section class="flex flex-col gap-space-xs">
+<span class="font-code-sm text-code-sm uppercase tracking-wider text-primary">Test Execution</span>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface">Start Security Test</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+          Configure frequency and initiate an authorized periodic penetration test for <span class="font-code-md text-code-md text-on-surface">app.acme.com</span>.
+        </p>
+</section>
+<!-- 3. Compact 3-step Progress List -->
+<section aria-label="Setup Progress" class="bg-surface-container-lowest border border-surface-variant rounded-xl p-space-md flex flex-col gap-space-md shadow-sm">
+<!-- Step 1 -->
+<div class="flex items-start gap-space-sm">
+<div class="w-6 h-6 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-semibold text-on-surface">Target Verification</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">DNS TXT Confirmed</span>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="flex items-start gap-space-sm">
+<div class="w-6 h-6 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-semibold text-on-surface">Scope Definition</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Boundaries Applied</span>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="flex items-start gap-space-sm">
+<div class="w-6 h-6 rounded-full border-2 border-primary text-primary flex items-center justify-center shrink-0 mt-0.5 font-code-sm text-code-sm font-semibold">
+            3
+          </div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-semibold text-on-surface">Execution Cadence</span>
+<span class="font-body-sm text-body-sm text-primary font-medium">Pending Launch</span>
+</div>
+</div>
+</section>
+<!-- 4. Target Summary Card -->
+<section class="bg-surface-container-lowest border border-surface-variant rounded-xl p-space-md flex flex-col gap-space-md shadow-sm">
+<!-- Header Row -->
+<div class="flex items-center justify-between gap-space-sm pb-space-sm border-b border-surface-variant">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Target Summary</h2>
+</div>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-secondary-container text-on-secondary-container font-label-caps text-label-caps uppercase">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+            Authorized
+          </span>
+</div>
+<!-- Four Stacked Label/Value Blocks -->
+<div class="flex flex-col gap-space-md">
+<div class="flex flex-col gap-0.5">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Validated Host</span>
+<span class="font-code-md text-code-md text-on-surface">app.acme.com</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Verified via DNS TXT Record</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Bounded Rules</span>
+<span class="font-code-sm text-code-sm text-on-surface break-all">https://app.acme.com/*, https://api.acme.com/v1/*</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">2 Excluded endpoints defined</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Test Depth</span>
+<span class="font-body-md text-body-md font-semibold text-on-surface">Advanced</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Deep API logic &amp; fuzzing within bounded thresholds</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Authorization Valid Until</span>
+<span class="font-body-md text-body-md font-semibold text-on-surface">April 15, 2026</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">365 days remaining on certificate</span>
+</div>
+</div>
+<!-- Footer Row -->
+<div class="pt-space-sm border-t border-surface-variant flex items-center justify-between gap-space-sm flex-wrap">
+<button class="min-h-[44px] px-1 -mx-1 inline-flex items-center gap-1.5 font-body-sm text-body-sm font-medium text-primary hover:text-secondary active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[16px]">tune</span>
+<span>Edit scope &amp; rules</span>
+</button>
+<span class="font-code-sm text-code-sm text-on-surface-variant">Fingerprint: sha256:8f2a...c014</span>
+</div>
+</section>
+<!-- 5. Test Frequency Card -->
+<section class="bg-surface-container-lowest border border-surface-variant rounded-xl p-space-md flex flex-col gap-space-md shadow-sm">
+<div class="flex items-start gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-surface-container-low text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+</div>
+<div class="flex flex-col">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Test Frequency</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Continuous assurance mode</p>
+</div>
+</div>
+<div aria-label="Test Frequency" class="flex flex-col gap-space-sm" id="frequency-options" role="radiogroup">
+<!-- Option 1: Run once -->
+<button aria-checked="false" class="freq-option min-h-[44px] text-left w-full p-space-md rounded-xl border border-surface-variant bg-surface-container-lowest hover:bg-surface-container-low transition-all duration-200 flex flex-col gap-1.5" data-frequency="once" role="radio" type="button">
+<div class="flex items-center justify-between gap-2 w-full">
+<span class="font-body-md text-body-md font-semibold text-on-surface">Run once</span>
+<span class="px-2 py-0.5 rounded-lg bg-surface-container text-on-surface-variant font-code-sm text-code-sm">Single Pass</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Single comprehensive penetration test executed immediately. Concludes with a full verified finding report.
+            </p>
+</button>
+<!-- Option 2: Repeat weekly / monthly (Selected) -->
+<button aria-checked="true" class="freq-option min-h-[44px] text-left w-full p-space-md rounded-xl border-2 border-primary bg-primary-fixed/20 transition-all duration-200 flex flex-col gap-1.5" data-frequency="repeat" role="radio" type="button">
+<div class="flex items-center justify-between gap-2 w-full">
+<span class="font-body-md text-body-md font-semibold text-on-surface">Repeat weekly / monthly</span>
+<span class="px-2 py-0.5 rounded-lg bg-primary text-on-primary font-label-caps text-label-caps uppercase">Recommended</span>
+</div>
+<span class="font-body-sm text-body-sm font-medium text-primary">Automatic verification</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Periodic automated checks catch newly introduced security gaps and regressions before attackers do.
+            </p>
+</button>
+</div>
+</section>
+<!-- 6. Execution Slot Card -->
+<section class="bg-surface-container-lowest border border-surface-variant rounded-xl p-space-md flex flex-col gap-space-sm shadow-sm" id="execution-slot-section">
+<label class="font-label-caps text-label-caps uppercase text-on-surface-variant">Execution Slot</label>
+<!-- Dropdown Trigger -->
+<button aria-controls="slot-options-list" aria-expanded="false" aria-haspopup="listbox" class="w-full min-h-[44px] text-left flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg border border-surface-variant bg-surface-container-lowest text-on-surface font-body-sm text-body-sm font-medium hover:border-outline focus:outline-none focus:border-primary transition-colors" id="slot-dropdown-btn" type="button">
+<span class="whitespace-normal break-words leading-snug text-left" id="selected-slot-text">Every Monday at 02:00 UTC (Weekly)</span>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0 transition-transform" id="slot-dropdown-icon">expand_more</span>
+</button>
+<!-- Menu List of Other Options -->
+<div aria-label="Execution Slot options" class="hidden rounded-lg border border-surface-variant bg-surface-container-low divide-y divide-surface-variant overflow-hidden" id="slot-options-list" role="listbox">
+<button aria-selected="false" class="slot-item w-full min-h-[44px] text-left px-3 py-2.5 font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-slot="Every 1st of the month at 00:00 UTC (Monthly)" role="option" type="button">
+            Every 1st of the month at 00:00 UTC (Monthly)
+          </button>
+<button aria-selected="false" class="slot-item w-full min-h-[44px] text-left px-3 py-2.5 font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-slot="Every 2 weeks on Friday at 22:00 UTC (Bi-weekly)" role="option" type="button">
+            Every 2 weeks on Friday at 22:00 UTC (Bi-weekly)
+          </button>
+</div>
+<!-- Info Note -->
+<div class="flex items-start gap-2 pt-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] shrink-0 mt-0.5">schedule</span>
+<p class="font-body-sm text-body-sm">
+            Engine applies safe concurrency limits to prevent application downtime during low-traffic windows.
+          </p>
+</div>
+</section>
+<!-- 7. Ready Banner Card -->
+<section class="bg-secondary-container/40 border border-primary/20 rounded-xl p-space-md flex flex-col gap-space-md">
+<div class="flex flex-col gap-1">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Ready to queue engine</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            All authorization parameters and boundaries verified. Test starts according to chosen cadence.
+          </p>
+</div>
+<button aria-controls="execution-feedback" aria-expanded="false" class="w-full min-h-[48px] py-3 px-5 rounded-lg bg-primary text-on-primary font-body-md text-body-md font-medium flex items-center justify-center gap-2 hover:bg-primary-container active:scale-95 transition-all duration-200 shadow-sm" id="start-test-btn" type="button">
+<span>Start test</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</section>
+<!-- Confirmation Panel (Hidden by default) -->
+<section aria-live="polite" class="hidden bg-surface-container-lowest border border-primary/30 rounded-xl p-space-md shadow-md flex-col gap-space-md" id="execution-feedback">
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-2 min-w-0">
+<span class="relative flex h-2.5 w-2.5 shrink-0"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span><span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary"></span></span>
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">Test Queued Successfully</h2>
+</div>
+<button aria-label="Dismiss confirmation" class="w-11 h-11 -mr-2 -mt-1 shrink-0 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface active:scale-95 transition-all" id="close-feedback-btn" type="button"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">close</span></button>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Job ID <span class="font-code-sm text-code-sm text-on-surface">exec_89f02c4</span> has been added to the worker pool. Workers will initialize targeted scoping against <span class="font-code-sm text-code-sm text-on-surface break-all">app.acme.com</span> at scheduled interval.</p>
+<div class="flex flex-col sm:flex-row sm:items-center gap-2 pt-1">
+<a class="min-h-[44px] px-4 py-2.5 rounded-lg bg-surface-container text-on-surface font-body-sm text-body-sm font-medium hover:bg-surface-container-high transition-colors inline-flex items-center justify-center" href="#">View Live Progress</a>
+<a class="min-h-[44px] px-2 py-2.5 font-body-sm text-body-sm text-primary hover:underline font-medium inline-flex items-center justify-center" href="#">Return to Inventory</a>
+</div>
+</section>
+<!-- 8. Reference State Card (Condition Showcase) -->
+<section class="bg-surface-container-low border border-dashed border-outline-variant rounded-xl p-space-md flex flex-col gap-space-md">
+<!-- Header -->
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant mt-0.5">lock_reset</span>
+<div class="flex flex-col">
+<span class="font-code-sm text-code-sm uppercase tracking-wider text-on-surface-variant">Reference State: Unverified Target</span>
+<span class="font-body-sm text-body-sm text-outline">Condition Showcase</span>
+</div>
+</div>
+</div>
+<!-- Target Row -->
+<div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 bg-surface-container-lowest px-3 py-2 rounded-lg border border-surface-variant">
+<span class="font-code-sm text-code-sm text-on-surface break-all leading-snug min-w-0 text-left">stage.internal-acme.corp</span>
+<span class="px-2 py-0.5 rounded-lg bg-error-container text-on-error-container font-label-caps text-label-caps uppercase shrink-0">
+            Unauthorized
+          </span>
+</div>
+<!-- Warning Row -->
+<div class="flex items-start gap-2 text-error">
+<span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5">warning</span>
+<p class="font-body-sm text-body-sm">
+            Authorization is required before testing can start. DNS token signature missing.
+          </p>
+</div>
+<!-- Disabled Locked Button -->
+<div class="flex flex-col gap-1.5">
+<button class="w-full min-h-[48px] py-3 px-5 rounded-lg bg-surface-container-highest text-outline font-body-md text-body-md font-medium flex items-center justify-center gap-2 cursor-not-allowed" disabled="" type="button">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+<span>Start test</span>
+</button>
+<span class="font-body-sm text-body-sm text-outline text-center">Action restricted by safety protocol</span>
+</div>
+<!-- Small Note -->
+<p class="font-body-sm text-body-sm text-on-surface-variant border-t border-surface-variant pt-space-sm">
+          PenLoop strictly enforces pre-flight ownership proof. Testing actions cannot be triggered until mutual cryptographic ownership has been sealed.
+        </p>
+</section>
+</main>
+<!-- 9. Footer (Compact, Stacked) -->
+<footer class="bg-surface-container-low px-margin-mobile py-space-xl flex flex-col gap-space-md w-full mt-auto">
+<div class="flex items-center gap-1.5 font-headline-sm text-headline-sm font-bold tracking-tight text-on-surface">
+<span>PenLoop</span>
+<span class="w-2 h-2 rounded-full bg-primary inline-block"></span>
+</div>
+<nav aria-label="Footer Navigation" class="flex flex-wrap gap-x-space-md gap-y-0">
+<a class="inline-flex items-center min-h-[44px] font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">How it Works</a>
+<a class="inline-flex items-center min-h-[44px] font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Rules of Engagement</a>
+<a class="inline-flex items-center min-h-[44px] font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy &amp; Security</a>
+<a class="inline-flex items-center min-h-[44px] font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Documentation</a>
+</nav>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+        © 2025 PenLoop Security Inc. Continuous verification without noise.
+      </p>
+<div class="flex items-center gap-2 pt-1">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-code-sm text-code-sm text-on-surface-variant">Engine v2.4 Operational</span>
+</div>
+</footer>
+</div>
+<script>
+    // Frequency option radio group
+    const freqOptions = document.querySelectorAll('.freq-option');
+    const executionSlotSection = document.getElementById('execution-slot-section');
+    freqOptions.forEach(option => {
+      option.addEventListener('click', () => {
+        freqOptions.forEach(opt => {
+          opt.classList.remove('border-2', 'border-primary', 'bg-primary-fixed/20');
+          opt.classList.add('border', 'border-surface-variant', 'bg-surface-container-lowest');
+          opt.setAttribute('aria-checked', 'false');
+        });
+        option.classList.remove('border', 'border-surface-variant', 'bg-surface-container-lowest');
+        option.classList.add('border-2', 'border-primary', 'bg-primary-fixed/20');
+        option.setAttribute('aria-checked', 'true');
+
+        if (option.getAttribute('data-frequency') === 'once') {
+          executionSlotSection.classList.add('hidden');
+        } else {
+          executionSlotSection.classList.remove('hidden');
+        }
+      });
+    });
+
+    // Execution slot dropdown
+    const slotDropdownBtn = document.getElementById('slot-dropdown-btn');
+    const slotDropdownIcon = document.getElementById('slot-dropdown-icon');
+    const slotOptionsList = document.getElementById('slot-options-list');
+    const selectedSlotText = document.getElementById('selected-slot-text');
+    const slotItems = document.querySelectorAll('.slot-item');
+
+    function closeSlotDropdown(returnFocus = false) {
+      slotOptionsList.classList.add('hidden');
+      slotDropdownBtn.setAttribute('aria-expanded', 'false');
+      slotDropdownIcon.classList.remove('rotate-180');
+      if (returnFocus) {
+        slotDropdownBtn.focus();
+      }
+    }
+
+    slotDropdownBtn.addEventListener('click', () => {
+      const isHidden = slotOptionsList.classList.contains('hidden');
+      if (isHidden) {
+        slotOptionsList.classList.remove('hidden');
+        slotDropdownBtn.setAttribute('aria-expanded', 'true');
+        slotDropdownIcon.classList.add('rotate-180');
+      } else {
+        closeSlotDropdown(false);
+      }
+    });
+
+    slotItems.forEach(item => {
+      item.addEventListener('click', () => {
+        selectedSlotText.textContent = item.getAttribute('data-slot');
+        slotItems.forEach(opt => opt.setAttribute('aria-selected', 'false'));
+        item.setAttribute('aria-selected', 'true');
+        closeSlotDropdown(true);
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!executionSlotSection.contains(e.target) && !slotOptionsList.classList.contains('hidden')) {
+        closeSlotDropdown(false);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !slotOptionsList.classList.contains('hidden')) {
+        closeSlotDropdown(true);
+      }
+    });
+
+    // Start test button & confirmation panel
+    const startTestBtn = document.getElementById('start-test-btn');
+    const executionFeedback = document.getElementById('execution-feedback');
+    const closeFeedbackBtn = document.getElementById('close-feedback-btn');
+
+    startTestBtn.addEventListener('click', () => {
+      if (executionFeedback.classList.contains('hidden')) {
+        executionFeedback.classList.remove('hidden');
+        executionFeedback.classList.add('flex');
+        startTestBtn.setAttribute('aria-expanded', 'true');
+        executionFeedback.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        closeFeedbackBtn.focus();
+      }
+    });
+
+    closeFeedbackBtn.addEventListener('click', () => {
+      executionFeedback.classList.add('hidden');
+      executionFeedback.classList.remove('flex');
+      startTestBtn.setAttribute('aria-expanded', 'false');
+    });
+  </script>
+</body></html>

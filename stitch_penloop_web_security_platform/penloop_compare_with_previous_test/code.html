@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>PenLoop</title><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "primary-fixed-dim": "#6bd8cb", "on-secondary-container": "#006f67", "on-background": "#191c1e", "on-surface": "#191c1e", "surface-variant": "#e0e3e5", "surface-bright": "#f7f9fb", "inverse-surface": "#2d3133", "surface-tint": "#006a61", "surface-container-low": "#f2f4f6", "on-secondary-fixed-variant": "#00504a", "surface-dim": "#d8dadc", "secondary-fixed": "#9cf2e8", "on-secondary": "#ffffff", "outline": "#6d7a77", "secondary-fixed-dim": "#80d5cb", "on-primary-fixed": "#00201d", "tertiary-fixed-dim": "#bec6e0", "surface": "#f7f9fb", "outline-variant": "#bcc9c6", "on-primary-container": "#f4fffc", "tertiary-fixed": "#dae2fd", "primary": "#00685f", "inverse-on-surface": "#eff1f3", "secondary": "#006a63", "on-tertiary": "#ffffff", "surface-container-high": "#e6e8ea", "tertiary": "#545c72", "on-primary": "#ffffff", "error": "#ba1a1a", "tertiary-container": "#6c748b", "on-tertiary-fixed-variant": "#3f465c", "background": "#f7f9fb", "surface-container-highest": "#e0e3e5", "inverse-primary": "#6bd8cb", "primary-container": "#008378", "on-tertiary-fixed": "#131b2e", "secondary-container": "#99efe5", "on-secondary-fixed": "#00201d", "on-error": "#ffffff", "surface-container-lowest": "#ffffff", "on-primary-fixed-variant": "#005049", "error-container": "#ffdad6", "primary-fixed": "#89f5e7", "on-tertiary-container": "#fefcff", "on-error-container": "#93000a", "surface-container": "#eceef0", "on-surface-variant": "#3d4947" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "gutter-mobile": "1rem", "margin": "2.5rem", "space-lg": "1.5rem", "gutter": "1.5rem", "space-sm": "0.5rem", "space-xl": "2.5rem", "margin-mobile": "1rem", "space-md": "1rem", "space-2xl": "4rem", "space-xs": "0.25rem" }, "fontFamily": { "code-sm": [ "JetBrains Mono" ], "headline-lg": [ "Plus Jakarta Sans" ], "display-lg": [ "Plus Jakarta Sans" ], "label-caps": [ "Inter" ], "headline-sm": [ "Plus Jakarta Sans" ], "headline-lg-mobile": [ "Plus Jakarta Sans" ], "body-lg": [ "Inter" ], "code-md": [ "JetBrains Mono" ], "headline-md": [ "Plus Jakarta Sans" ], "body-md": [ "Inter" ], "body-sm": [ "Inter" ] }, "fontSize": { "code-sm": [ "0.75rem", { "lineHeight": "1.125rem", "letterSpacing": "0em", "fontWeight": "500" } ], "headline-lg": [ "2rem", { "lineHeight": "2.5rem", "letterSpacing": "-0.02em", "fontWeight": "600" } ], "display-lg": [ "3rem", { "lineHeight": "3.5rem", "letterSpacing": "-0.025em", "fontWeight": "700" } ], "label-caps": [ "0.6875rem", { "lineHeight": "1rem", "letterSpacing": "0.05em", "fontWeight": "600" } ], "headline-sm": [ "1.125rem", { "lineHeight": "1.625rem", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "headline-lg-mobile": [ "1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.015em", "fontWeight": "600" } ], "body-lg": [ "1.125rem", { "lineHeight": "1.75rem", "letterSpacing": "0em", "fontWeight": "400" } ], "code-md": [ "0.875rem", { "lineHeight": "1.375rem", "letterSpacing": "-0.01em", "fontWeight": "500" } ], "headline-md": [ "1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.015em", "fontWeight": "600" } ], "body-md": [ "0.9375rem", { "lineHeight": "1.5rem", "letterSpacing": "0em", "fontWeight": "400" } ], "body-sm": [ "0.8125rem", { "lineHeight": "1.25rem", "letterSpacing": "0.01em", "fontWeight": "400" } ] } } } };</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased min-h-screen flex flex-col"><header class="fixed top-0 left-0 right-0 z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 max-w-[1040px] mx-auto px-margin-mobile md:px-margin flex items-center justify-between"><div class="flex items-center gap-space-xl"><a class="flex items-center gap-1.5 text-on-surface no-underline group" data-path="penloop-test-results" href="#"><span class="font-headline-sm text-headline-sm tracking-tight text-on-surface">PenLoop</span><span class="w-1.5 h-1.5 rounded-full bg-primary mt-0.5"></span></a><nav class="hidden md:flex items-center gap-space-lg" data-active-classes="text-on-surface font-medium"><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="how-it-works" href="#">How it works</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="features" href="#">Features</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="pricing" href="#">Pricing</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="documentation" href="#">Docs</a></nav></div><div class="flex items-center gap-space-md"><a class="hidden sm:inline-block font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors px-space-xs py-space-xs" data-path="sign-in" href="#">Sign In</a><a class="font-body-sm text-body-sm font-medium bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container transition-all px-4 py-2 rounded-full inline-flex items-center justify-center" data-path="get-started" href="#">Get Started</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center flex-shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 w-full pt-16 bg-surface"><div class="flex flex-col w-full">
+<!-- Content Area: Constrained Clean Editorial Layout -->
+<div class="w-full max-w-[1040px] mx-auto px-margin-mobile md:px-margin py-space-xl">
+<!-- Breadcrumb & Target Nav -->
+<div class="flex items-center justify-between mb-space-lg">
+<div class="flex items-center gap-space-sm text-on-surface-variant font-body-sm text-body-sm">
+<a class="inline-flex items-center gap-1.5 text-primary hover:text-primary-container font-medium transition-colors no-underline" href="#">
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+<span>Back to Test Results</span>
+</a>
+<span class="text-outline-variant font-code-sm">/</span>
+<span class="font-code-sm text-code-sm text-on-surface font-medium">app.acme.com</span>
+<span class="text-outline-variant font-code-sm">/</span>
+<span class="text-on-surface-variant">Compare Cycles</span>
+</div>
+<div class="hidden sm:flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-code-sm text-code-sm text-on-surface-variant uppercase tracking-wider">Sync State: Validated</span>
+</div>
+</div>
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-xl">
+<div class="space-y-space-xs">
+<div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-caps text-label-caps uppercase tracking-wider">
+<span class="material-symbols-outlined text-[14px]">difference</span>
+          Differential Delta View
+        </div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+          Compare With Previous Test
+        </h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+          Comparing <strong class="text-on-surface font-medium">Cycle #14 (Apr 8, 2025)</strong> with <strong class="text-on-surface font-medium">Latest Cycle #15 (Apr 15, 2025)</strong> on <span class="font-code-sm text-code-sm text-primary px-1.5 py-0.5 rounded bg-surface-container-high">app.acme.com</span>
+</p>
+</div>
+<!-- Comparison Source Column Pills -->
+<div class="flex flex-wrap sm:flex-nowrap items-center gap-2 p-1.5 bg-surface-container-low rounded-xl shadow-sm">
+<div class="flex items-center gap-2 px-3 py-2 bg-surface-container-lowest rounded-lg shadow-sm">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Baseline</span>
+<span class="font-code-sm text-code-sm font-medium text-on-surface">Cycle #14 · 4 findings</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant hidden sm:inline-block text-[18px]">arrow_forward</span>
+<div class="flex items-center gap-2 px-3 py-2 bg-surface-container-lowest rounded-lg shadow-sm">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Current</span>
+<span class="font-code-sm text-code-sm font-medium text-on-surface">Cycle #15 · 5 findings</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Summary Counter / Metric Strip -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-space-md mb-space-2xl">
+<!-- Regression Counter (Hero Prominence) -->
+<div class="relative overflow-hidden bg-error-container/40 p-space-md rounded-xl shadow-sm">
+<div class="absolute top-0 right-0 w-16 h-16 bg-error/10 rounded-bl-full pointer-events-none"></div>
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-caps text-label-caps text-on-error-container uppercase tracking-wider font-semibold">Security Drift</span>
+<span class="material-symbols-outlined text-error text-[18px]">warning</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-error font-bold">1</span>
+<span class="font-body-sm text-body-sm text-on-error-container font-medium">Came Back (Regression)</span>
+</div>
+<p class="font-code-sm text-code-sm text-on-error-container/80 mt-1">Immediate triage priority</p>
+</div>
+<!-- New Findings Counter -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Discovered</span>
+<span class="material-symbols-outlined text-primary text-[18px]">add_circle</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-on-surface font-semibold">1</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">New Finding</span>
+</div>
+<p class="font-code-sm text-code-sm text-on-surface-variant mt-1">Cycle #15 delta</p>
+</div>
+<!-- Still Open Counter -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Persistent</span>
+<span class="material-symbols-outlined text-tertiary text-[18px]">sync</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-on-surface font-semibold">2</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Still Open</span>
+</div>
+<p class="font-code-sm text-code-sm text-on-surface-variant mt-1">Multi-cycle exposure</p>
+</div>
+<!-- Fixed Counter -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-caps text-label-caps text-on-secondary-container uppercase tracking-wider">Verified Clean</span>
+<span class="material-symbols-outlined text-secondary text-[18px]">verified</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-secondary font-semibold">1</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Fixed Resolved</span>
+</div>
+<p class="font-code-sm text-code-sm text-on-surface-variant mt-1">Engine re-tested</p>
+</div>
+</div>
+<!-- Comparative Visual Pipeline Stream -->
+<div class="w-full bg-surface-container-lowest p-space-lg rounded-xl shadow-sm mb-space-2xl">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-space-md">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Lifecycle Differential Breakdown</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Granular progression of authorized test targets between verification windows</p>
+</div>
+<span class="font-code-sm text-code-sm text-on-surface-variant">Window: 7 Calendar Days</span>
+</div>
+<!-- Differential Progress Ratio Bar -->
+<div class="w-full h-3 rounded-full bg-surface-container flex overflow-hidden p-0.5">
+<div class="h-full bg-error rounded-l-full" style="width: 20%;" title="Regression: 1"></div>
+<div class="h-full bg-primary" style="width: 20%;" title="New: 1"></div>
+<div class="h-full bg-tertiary-container" style="width: 40%;" title="Still Open: 2"></div>
+<div class="h-full bg-secondary-container rounded-r-full" style="width: 20%;" title="Fixed: 1"></div>
+</div>
+<div class="flex flex-wrap items-center gap-x-space-lg gap-y-2 mt-space-sm font-label-caps text-label-caps text-on-surface-variant uppercase">
+<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-error"></span> Regression (20%)</span>
+<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-primary"></span> New (20%)</span>
+<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-tertiary-container"></span> Unresolved (40%)</span>
+<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-secondary-container"></span> Fixed (20%)</span>
+</div>
+</div>
+<!-- Findings Comparison Groups Container -->
+<div class="space-y-space-2xl">
+<!-- GROUP 1: HERO EMPHASIS - Came Back (Regression) -->
+<section aria-labelledby="heading-regression" class="space-y-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="flex items-center justify-center w-7 h-7 rounded-lg bg-error-container text-on-error-container">
+<span class="material-symbols-outlined text-[18px]">history_toggle_off</span>
+</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2" id="heading-regression">
+              Came Back (Regression)
+              <span class="text-body-sm font-normal text-on-surface-variant">— 1 Finding</span>
+</h2>
+</div>
+<span class="px-2 py-0.5 rounded font-label-caps text-label-caps bg-error-container text-on-error-container uppercase font-semibold">Critical Attention</span>
+</div>
+<!-- Regression Callout Card -->
+<div class="relative bg-surface-container-lowest rounded-xl p-space-lg shadow-md overflow-hidden bg-gradient-to-r from-error-container/20 via-surface-container-lowest to-surface-container-lowest">
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-space-md">
+<div class="space-y-space-sm flex-1">
+<!-- Badges Header -->
+<div class="flex flex-wrap items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-md font-label-caps text-label-caps bg-error-container text-on-error-container uppercase font-bold tracking-wide">
+                  Regression Detected
+                </span>
+<span class="px-2.5 py-0.5 rounded-md font-label-caps text-label-caps bg-surface-container-highest text-on-surface-variant font-medium">
+                  Medium Severity
+                </span>
+<span class="font-code-sm text-code-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">link</span>
+                  https://app.acme.com/*
+                </span>
+</div>
+<!-- Finding Title -->
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">
+                  Missing HSTS Max-Age Header
+                </h3>
+</div>
+<!-- Context Details -->
+<div class="p-space-md rounded-lg bg-surface-container-low text-body-md text-on-surface space-y-2">
+<p class="font-body-md text-body-md text-on-surface">
+                  Was fixed and verified in <span class="font-code-sm text-code-sm font-medium text-on-surface">Cycle #13</span>, but resurfaced in <span class="font-code-sm text-code-sm font-medium text-error">Cycle #15</span> following edge proxy configuration changes. Regressions indicate unintended security drift.
+                </p>
+<div class="flex flex-wrap items-center gap-y-1 gap-x-4 pt-1 font-code-sm text-code-sm text-on-surface-variant">
+<span class="flex items-center gap-1 text-secondary font-medium">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                    Verified Clean: Cycle #13
+                  </span>
+<span class="text-outline-variant">•</span>
+<span class="flex items-center gap-1 text-on-surface-variant">
+                    Absent In: Cycle #14
+                  </span>
+<span class="text-outline-variant">•</span>
+<span class="flex items-center gap-1 text-error font-medium">
+<span class="material-symbols-outlined text-[14px]">cancel</span>
+                    Resurfaced: Cycle #15 (Latest)
+                  </span>
+</div>
+</div>
+<!-- Proof of drift snippet -->
+<div class="bg-surface-container-high/60 rounded-lg p-3 font-code-sm text-code-sm overflow-x-auto">
+<div class="flex items-center justify-between text-on-surface-variant mb-1 font-label-caps text-label-caps uppercase">
+<span>Engine Raw Response Header Diff</span>
+<span class="text-error font-bold">MISSING</span>
+</div>
+<div class="text-on-surface font-mono">
+<span class="text-outline line-through">- Strict-Transport-Security: max-age=31536000; includeSubDomains; preload</span><br/>
+<span class="text-error font-medium">+ Strict-Transport-Security: [EMPTY_OR_UNSET]</span>
+</div>
+</div>
+</div>
+<!-- Action Column -->
+<div class="flex md:flex-col items-center md:items-end justify-between md:justify-start gap-3 flex-shrink-0">
+<a class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-body-sm text-body-sm font-medium transition-colors no-underline" href="#">
+<span>View Finding Details</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+<span class="font-code-sm text-code-sm text-on-surface-variant">Ref: SEC-REG-842</span>
+</div>
+</div>
+</div>
+</section>
+<!-- GROUP 2: New Findings -->
+<section aria-labelledby="heading-new" class="space-y-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="flex items-center justify-center w-7 h-7 rounded-lg bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-[18px]">spark</span>
+</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2" id="heading-new">
+              New Findings
+              <span class="text-body-sm font-normal text-on-surface-variant">— 1 Finding</span>
+</h2>
+</div>
+<span class="px-2 py-0.5 rounded font-label-caps text-label-caps bg-primary-fixed text-on-primary-fixed uppercase font-semibold">Introduced in Cycle #15</span>
+</div>
+<!-- New Finding Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-space-md">
+<div class="space-y-space-sm flex-1">
+<div class="flex flex-wrap items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-md font-label-caps text-label-caps bg-error-container text-on-error-container uppercase font-bold tracking-wide">
+                  Critical
+                </span>
+<span class="px-2.5 py-0.5 rounded-md font-label-caps text-label-caps bg-primary text-on-primary uppercase font-medium">
+                  New Finding
+                </span>
+<span class="font-code-sm text-code-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">dns</span>
+                  /api/v1/auth/session/token
+                </span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">
+                  Stateful Session Deserialization Bypass
+                </h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                First observed in <strong class="text-on-surface font-medium">Cycle #15</strong> after deployment of new session auth handler. Binary payload replay results in elevated scope assumption.
+              </p>
+<div class="flex items-center gap-3 pt-1">
+<span class="font-code-sm text-code-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+                  Discovered Apr 15, 2025 · 14:22 UTC
+                </span>
+<span class="text-outline-variant font-code-sm">•</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant">CWE-502</span>
+</div>
+</div>
+<!-- Action -->
+<div class="flex md:flex-col items-center md:items-end justify-between md:justify-start gap-3 flex-shrink-0">
+<a class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-body-sm text-body-sm font-medium transition-colors no-underline" href="#">
+<span>View Finding Details</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+<span class="font-code-sm text-code-sm text-on-surface-variant">Ref: SEC-NEW-910</span>
+</div>
+</div>
+</div>
+</section>
+<!-- GROUP 3: Still Open -->
+<section aria-labelledby="heading-open" class="space-y-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="flex items-center justify-center w-7 h-7 rounded-lg bg-surface-container-high text-tertiary">
+<span class="material-symbols-outlined text-[18px]">sync_problem</span>
+</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2" id="heading-open">
+              Still Open
+              <span class="text-body-sm font-normal text-on-surface-variant">— 2 Findings</span>
+</h2>
+</div>
+<span class="font-code-sm text-code-sm text-on-surface-variant">Unresolved Deltas</span>
+</div>
+<div class="space-y-space-md">
+<!-- Finding A -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-space-md">
+<div class="space-y-space-sm flex-1">
+<div class="flex flex-wrap items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-md font-label-caps text-label-caps bg-surface-container-highest text-on-surface-variant font-bold uppercase">
+                    High Severity
+                  </span>
+<span class="px-2.5 py-0.5 rounded-md font-label-caps text-label-caps bg-surface-container-low text-on-surface-variant font-medium">
+                    Open across 2 cycles
+                  </span>
+<span class="font-code-sm text-code-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">dns</span>
+                    /api/v1/accounts/data
+                  </span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">
+                  Permissive CORS Origin Wildcard
+                </h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                  Access-Control-Allow-Origin response header reflects arbitrary user-supplied origin headers alongside credentials flag. No change detected since Cycle #14.
+                </p>
+<div class="flex items-center gap-3 pt-1 font-code-sm text-code-sm text-on-surface-variant">
+<span>First reported: Cycle #14 (Apr 8)</span>
+<span class="text-outline-variant">•</span>
+<span>CWE-942</span>
+</div>
+</div>
+<div class="flex md:flex-col items-center md:items-end justify-between md:justify-start gap-3 flex-shrink-0">
+<a class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-body-sm text-body-sm font-medium transition-colors no-underline" href="#">
+<span>View Finding Details</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+<span class="font-code-sm text-code-sm text-on-surface-variant">Ref: SEC-OPN-734</span>
+</div>
+</div>
+</div>
+<!-- Finding B -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-space-md">
+<div class="space-y-space-sm flex-1">
+<div class="flex flex-wrap items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-md font-label-caps text-label-caps bg-surface-container-low text-on-surface-variant font-medium uppercase">
+                    Low Severity
+                  </span>
+<span class="px-2.5 py-0.5 rounded-md font-label-caps text-label-caps bg-surface-container-low text-on-surface-variant font-medium">
+                    Open across 3 cycles
+                  </span>
+<span class="font-code-sm text-code-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">dns</span>
+                    /login
+                  </span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">
+                  Cleartext Cookie Missing SameSite Attribute
+                </h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                  Tracking cookie `_acme_trk` issued without explicit SameSite restrictions, creating potential cross-site request context leakage.
+                </p>
+<div class="flex items-center gap-3 pt-1 font-code-sm text-code-sm text-on-surface-variant">
+<span>First reported: Cycle #12</span>
+<span class="text-outline-variant">•</span>
+<span>CWE-1275</span>
+</div>
+</div>
+<div class="flex md:flex-col items-center md:items-end justify-between md:justify-start gap-3 flex-shrink-0">
+<a class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-body-sm text-body-sm font-medium transition-colors no-underline" href="#">
+<span>View Finding Details</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+<span class="font-code-sm text-code-sm text-on-surface-variant">Ref: SEC-OPN-612</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- GROUP 4: Fixed (Confirmed by Re-test) -->
+<section aria-labelledby="heading-fixed" class="space-y-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="flex items-center justify-center w-7 h-7 rounded-lg bg-secondary-container text-on-secondary-container">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2" id="heading-fixed">
+              Fixed (Confirmed by Re-test)
+              <span class="text-body-sm font-normal text-on-surface-variant">— 1 Finding</span>
+</h2>
+</div>
+<span class="px-2 py-0.5 rounded font-label-caps text-label-caps bg-secondary-container text-on-secondary-container uppercase font-semibold">Passed Verification</span>
+</div>
+<!-- Fixed Finding Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-space-md">
+<div class="space-y-space-sm flex-1">
+<div class="flex flex-wrap items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-md font-label-caps text-label-caps bg-secondary-container text-on-secondary-container font-semibold uppercase">
+                  Verified Clean
+                </span>
+<span class="px-2.5 py-0.5 rounded-md font-label-caps text-label-caps bg-surface-container-low text-on-surface-variant font-medium">
+                  Medium Severity
+                </span>
+<span class="font-code-sm text-code-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">dns</span>
+                  /api/v1/orders/lookup
+                </span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold line-through decoration-outline-variant text-on-surface/80">
+                  Verbose Stack Trace on Invalid UUID
+                </h3>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-low flex items-start gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px] mt-0.5">check_circle</span>
+<p class="font-body-md text-body-md text-on-surface">
+                  Patched and verified resolved during <strong class="text-on-surface font-medium">Cycle #15</strong> execution. Malformed parameter testing returned sanitized generic HTTP 400 response with zero database driver internals revealed.
+                </p>
+</div>
+<div class="flex items-center gap-3 pt-1 font-code-sm text-code-sm text-on-surface-variant">
+<span>Verified Clean: Apr 15, 2025</span>
+<span class="text-outline-variant">•</span>
+<span>Audit Trail: Log #9942</span>
+</div>
+</div>
+<div class="flex md:flex-col items-center md:items-end justify-between md:justify-start gap-3 flex-shrink-0">
+<a class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-body-sm text-body-sm font-medium transition-colors no-underline" href="#">
+<span>View Historical Diff</span>
+<span class="material-symbols-outlined text-[16px]">history</span>
+</a>
+<span class="font-code-sm text-code-sm text-on-surface-variant">Ref: SEC-RES-521</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Comparative Visual Section: Test Execution Metrics Side-by-Side -->
+<div class="mt-space-2xl bg-surface-container-low p-space-lg rounded-xl shadow-sm">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm mb-space-md">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Scope &amp; Runtime Metrics</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Telemetry comparing the two continuous test runs</p>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-code-sm text-code-sm">
+<span class="material-symbols-outlined text-[16px]">speed</span>
+          Engine Core v2.4
+        </div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Param 1 -->
+<div class="bg-surface-container-lowest p-space-md rounded-lg shadow-sm">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Endpoints Fuzzed</span>
+<div class="flex items-baseline justify-between mt-1">
+<span class="font-code-md text-code-md text-tertiary">Cycle #14: 124</span>
+<span class="font-code-md text-code-md font-semibold text-primary">Cycle #15: 142 (+18)</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full mt-2 overflow-hidden">
+<div class="bg-primary h-full w-[85%]"></div>
+</div>
+</div>
+<!-- Param 2 -->
+<div class="bg-surface-container-lowest p-space-md rounded-lg shadow-sm">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Payload Invocations</span>
+<div class="flex items-baseline justify-between mt-1">
+<span class="font-code-md text-code-md text-tertiary">Cycle #14: 4,120</span>
+<span class="font-code-md text-code-md font-semibold text-primary">Cycle #15: 4,890</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full mt-2 overflow-hidden">
+<div class="bg-primary h-full w-[92%]"></div>
+</div>
+</div>
+<!-- Param 3 -->
+<div class="bg-surface-container-lowest p-space-md rounded-lg shadow-sm">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Verification Duration</span>
+<div class="flex items-baseline justify-between mt-1">
+<span class="font-code-md text-code-md text-tertiary">Cycle #14: 18m 12s</span>
+<span class="font-code-md text-code-md font-semibold text-on-surface">Cycle #15: 19m 04s</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full mt-2 overflow-hidden">
+<div class="bg-secondary h-full w-[75%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Actions Bar (Strict Clean Actions - No auto-fix) -->
+<div class="mt-space-2xl pt-space-xl flex flex-col sm:flex-row items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-sm text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+<span>Cryptographically signed comparison hash: <code class="font-code-sm text-code-sm text-on-surface">SHA256:7f08b3e...c18a</code></span>
+</div>
+<div class="flex flex-wrap sm:flex-nowrap items-center gap-space-md w-full sm:w-auto">
+<button class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface-container-low transition-colors font-body-sm text-body-sm font-medium shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">file_download</span>
+<span>Download Regression Diff</span>
+</button>
+<button class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container transition-all font-body-sm text-body-sm font-medium shadow-sm" type="button">
+<span>View Full Report</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // Simple micro-interaction for copy feedback or quick interactive state
+  document.addEventListener('DOMContentLoaded', () => {
+    const buttons = document.querySelectorAll('button');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.classList.add('scale-[0.98]');
+        setTimeout(() => btn.classList.remove('scale-[0.98]'), 150);
+      });
+    });
+  });
+</script></main><footer class="w-full bg-surface-container-low py-space-xl"><div class="max-w-[1040px] mx-auto px-margin-mobile md:px-margin flex flex-col md:flex-row items-center justify-between gap-space-lg"><div class="flex flex-col items-center md:items-start gap-space-xs text-center md:text-left"><p class="font-body-sm text-body-sm text-on-surface-variant">© 2025 PenLoop Security Inc. Continuous verification without noise.</p><div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span><span class="font-code-sm text-code-sm text-on-surface-variant">Engine v2.4 Operational</span></div></div><div class="flex flex-wrap items-center justify-center gap-x-space-lg gap-y-space-xs"><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="how-it-works" href="#">How it Works</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="rules-of-engagement" href="#">Rules of Engagement</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="privacy-security" href="#">Privacy &amp; Security</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="documentation" href="#">Documentation</a></div></div></footer></body></html>

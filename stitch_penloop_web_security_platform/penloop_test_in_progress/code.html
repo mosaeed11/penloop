@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>PenLoop</title><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "secondary": "#006a63", "on-error-container": "#93000a", "surface": "#f7f9fb", "outline": "#6d7a77", "on-primary-container": "#f4fffc", "on-surface-variant": "#3d4947", "surface-dim": "#d8dadc", "inverse-surface": "#2d3133", "error-container": "#ffdad6", "outline-variant": "#bcc9c6", "primary-container": "#008378", "on-secondary-container": "#006f67", "surface-container": "#eceef0", "on-tertiary-fixed-variant": "#3f465c", "surface-tint": "#006a61", "on-error": "#ffffff", "primary-fixed": "#89f5e7", "inverse-primary": "#6bd8cb", "on-secondary": "#ffffff", "on-primary": "#ffffff", "on-tertiary-fixed": "#131b2e", "surface-container-highest": "#e0e3e5", "tertiary-fixed-dim": "#bec6e0", "on-primary-fixed-variant": "#005049", "on-secondary-fixed-variant": "#00504a", "surface-bright": "#f7f9fb", "error": "#ba1a1a", "secondary-fixed": "#9cf2e8", "surface-container-high": "#e6e8ea", "on-background": "#191c1e", "primary-fixed-dim": "#6bd8cb", "surface-variant": "#e0e3e5", "background": "#f7f9fb", "on-secondary-fixed": "#00201d", "secondary-container": "#99efe5", "tertiary-container": "#6c748b", "secondary-fixed-dim": "#80d5cb", "on-primary-fixed": "#00201d", "inverse-on-surface": "#eff1f3", "on-tertiary": "#ffffff", "surface-container-low": "#f2f4f6", "primary": "#00685f", "surface-container-lowest": "#ffffff", "tertiary": "#545c72", "on-surface": "#191c1e", "tertiary-fixed": "#dae2fd", "on-tertiary-container": "#fefcff" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-2xl": "4rem", "space-lg": "1.5rem", "space-xl": "2.5rem", "margin-mobile": "1rem", "gutter-mobile": "1rem", "space-md": "1rem", "margin": "2.5rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "gutter": "1.5rem" }, "fontFamily": { "code-md": [ "JetBrains Mono" ], "body-sm": [ "Inter" ], "headline-md": [ "Plus Jakarta Sans" ], "code-sm": [ "JetBrains Mono" ], "headline-lg": [ "Plus Jakarta Sans" ], "label-caps": [ "Inter" ], "body-lg": [ "Inter" ], "display-lg": [ "Plus Jakarta Sans" ], "headline-lg-mobile": [ "Plus Jakarta Sans" ], "body-md": [ "Inter" ], "headline-sm": [ "Plus Jakarta Sans" ] }, "fontSize": { "code-md": [ "0.875rem", { "lineHeight": "1.375rem", "letterSpacing": "-0.01em", "fontWeight": "500" } ], "body-sm": [ "0.8125rem", { "lineHeight": "1.25rem", "letterSpacing": "0.01em", "fontWeight": "400" } ], "headline-md": [ "1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.015em", "fontWeight": "600" } ], "code-sm": [ "0.75rem", { "lineHeight": "1.125rem", "letterSpacing": "0em", "fontWeight": "500" } ], "headline-lg": [ "2rem", { "lineHeight": "2.5rem", "letterSpacing": "-0.02em", "fontWeight": "600" } ], "label-caps": [ "0.6875rem", { "lineHeight": "1rem", "letterSpacing": "0.05em", "fontWeight": "600" } ], "body-lg": [ "1.125rem", { "lineHeight": "1.75rem", "letterSpacing": "0em", "fontWeight": "400" } ], "display-lg": [ "3rem", { "lineHeight": "3.5rem", "letterSpacing": "-0.025em", "fontWeight": "700" } ], "headline-lg-mobile": [ "1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.015em", "fontWeight": "600" } ], "body-md": [ "0.9375rem", { "lineHeight": "1.5rem", "letterSpacing": "0em", "fontWeight": "400" } ], "headline-sm": [ "1.125rem", { "lineHeight": "1.625rem", "letterSpacing": "-0.01em", "fontWeight": "600" } ] } } } };</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased min-h-screen flex flex-col"><header class="fixed top-0 left-0 right-0 z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 max-w-[1040px] mx-auto px-margin-mobile md:px-margin flex items-center justify-between"><div class="flex items-center gap-space-xl"><a class="flex items-center gap-1.5 text-on-surface no-underline group" data-path="overview" href="#"><span class="font-headline-sm text-headline-sm tracking-tight text-on-surface">PenLoop</span><span class="w-1.5 h-1.5 rounded-full bg-primary mt-0.5"></span></a><nav class="hidden md:flex items-center gap-space-lg" data-active-classes="text-on-surface font-medium"><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="how-it-works" href="#">How it works</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="features" href="#">Features</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="pricing" href="#">Pricing</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="documentation" href="#">Docs</a></nav></div><div class="flex items-center gap-space-md"><a class="hidden sm:inline-block font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors px-space-xs py-space-xs" data-path="sign-in" href="#">Sign In</a><a class="font-body-sm text-body-sm font-medium bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container transition-all px-4 py-2 rounded-full inline-flex items-center justify-center" data-path="get-started" href="#">Get Started</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center flex-shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 w-full pt-16 bg-surface"><div class="flex flex-col w-full">
+<div class="max-w-[768px] mx-auto w-full px-margin-mobile md:px-margin py-space-xl flex flex-col gap-space-xl">
+<!-- Top Navigation Breadcrumb & Context Header -->
+<div class="flex flex-col gap-space-sm">
+<nav class="flex items-center gap-2">
+<a class="inline-flex items-center gap-1 font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors no-underline" data-path="scans" href="#">
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+<span>My Websites</span>
+</a>
+<span class="text-on-surface-variant/40 font-code-sm text-code-sm">/</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant">app.acme.com</span>
+<span class="text-on-surface-variant/40 font-code-sm text-code-sm">/</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Scans</span>
+</nav>
+<div class="flex flex-col gap-1 mt-2">
+<div class="flex items-center gap-2">
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-primary font-semibold">Active Execution · Cycle #15</span>
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-code-sm text-code-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span>
+            Live
+          </span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface font-semibold tracking-tight">Test in Progress</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl">
+          PenLoop is actively assessing <span class="font-code-sm text-code-sm text-on-surface font-medium">app.acme.com</span> under your authorized rules of engagement. This typically takes 15–25 minutes.
+        </p>
+</div>
+</div>
+<!-- Main Execution Overview Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-lg flex flex-col gap-space-md">
+<!-- Live Status & Percentage -->
+<div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+<div class="flex items-center gap-2">
+<span class="font-headline-md text-headline-md font-semibold text-on-surface">65% Complete</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Est. 8 minutes remaining</span>
+</div>
+<!-- Linear Track Progress -->
+<div class="w-full bg-surface-container h-2.5 rounded-full overflow-hidden relative">
+<div class="bg-primary h-full rounded-full transition-all duration-700 ease-out" id="progress-bar-fill" style="width: 65%;"></div>
+</div>
+<!-- Live Probe Message -->
+<div class="bg-surface-container-low rounded-lg p-space-md flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5 shrink-0">radar</span>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant font-medium">Current Action</span>
+<p class="font-body-sm text-body-sm text-on-surface font-medium leading-relaxed">
+            Currently probing authorized API endpoints for logic flaws and authorization bypasses...
+          </p>
+</div>
+</div>
+<!-- Metadata Telemetry -->
+<div class="flex flex-wrap items-center justify-between gap-y-2 pt-2 text-on-surface-variant font-code-sm text-code-sm">
+<div class="flex items-center gap-1.5">
+<span class="text-on-surface-variant/70">Target:</span>
+<span class="text-on-surface font-medium">https://app.acme.com</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="text-on-surface-variant/70">Engine Worker:</span>
+<span class="text-on-surface font-medium">worker-us-east-4</span>
+</div>
+</div>
+</div>
+<!-- Sequential Stages Checklist -->
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between px-1">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant tracking-wider font-semibold">Test Methodology Pipeline</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">2 of 4 Completed</span>
+</div>
+<div class="flex flex-col gap-3">
+<!-- Stage 1: Recon (Done) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between transition-all">
+<div class="flex items-center gap- space-md">
+<div class="w-8 h-8 rounded-full bg-secondary-container/40 flex items-center justify-center shrink-0 mr-3">
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Recon</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Completed in 2m 14s · 42 endpoints discovered</span>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-secondary-container/30 text-primary font-code-sm text-code-sm font-semibold shrink-0">
+            Done
+          </span>
+</div>
+<!-- Stage 2: Enumeration (Done) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between transition-all">
+<div class="flex items-center gap- space-md">
+<div class="w-8 h-8 rounded-full bg-secondary-container/40 flex items-center justify-center shrink-0 mr-3">
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Enumeration</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Completed in 4m 02s · Parameters mapped</span>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-secondary-container/30 text-primary font-code-sm text-code-sm font-semibold shrink-0">
+            Done
+          </span>
+</div>
+<!-- Stage 3: Testing (Running) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between transition-all shadow-[0_2px_8px_rgba(0,104,95,0.06)]">
+<div class="flex items-center gap- space-md">
+<div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mr-3 relative">
+<span class="material-symbols-outlined text-primary text-[18px] animate-spin">progress_activity</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Testing</span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+</div>
+<span class="font-body-sm text-body-sm text-primary font-medium">In progress · Deep payload testing &amp; fuzzing</span>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-primary text-on-primary font-code-sm text-code-sm font-semibold shrink-0 flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>
+            Running
+          </span>
+</div>
+<!-- Stage 4: Reporting (Pending) -->
+<div class="bg-surface-container-low/70 rounded-xl p-space-md shadow-sm flex items-center justify-between opacity-80">
+<div class="flex items-center gap- space-md">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center shrink-0 mr-3">
+<span class="material-symbols-outlined text-outline text-[18px]">schedule</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface-variant font-medium">Reporting</span>
+<span class="font-body-sm text-body-sm text-outline">Waiting · Regression diff &amp; artifact generation</span>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-outline font-code-sm text-code-sm font-medium shrink-0">
+            Pending
+          </span>
+</div>
+</div>
+</div>
+<!-- Active Safety Controls & Termination Action -->
+<div class="flex flex-col items-center justify-center pt-space-md gap-3 text-center">
+<button class="px-5 py-2.5 rounded-lg bg-surface-container-lowest text-error hover:bg-error-container/30 hover:text-on-error-container transition-all font-body-sm text-body-sm font-medium shadow-sm inline-flex items-center gap-2 active:scale-[0.99]" id="cancel-scan-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">stop_circle</span>
+<span>Cancel test</span>
+</button>
+<p class="font-body-sm text-body-sm text-on-surface-variant/80 max-w-sm">
+        Cancelling immediately halts all probe packets and saves a partial execution log.
+      </p>
+</div>
+<!-- Confirmation Modal (Hidden by Default) -->
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-inverse-surface/20 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-200" id="cancel-dialog">
+<div class="bg-surface-container-lowest max-w-md w-full rounded-xl p-space-lg shadow-xl flex flex-col gap-space-md transition-transform scale-95 duration-200" id="cancel-dialog-content">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-full bg-error-container text-on-error-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">warning</span>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Abort active penetration test?</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Probe workers will immediately drop traffic to <span class="font-code-sm text-code-sm">app.acme.com</span>. Any incomplete attack tree paths will be discarded.
+            </p>
+</div>
+</div>
+<div class="flex items-center justify-end gap-2 pt-2">
+<button class="px-4 py-2 rounded-lg bg-surface-container hover:bg-surface-container-high font-body-sm text-body-sm text-on-surface transition-colors" id="dismiss-cancel-btn" type="button">
+            Keep Running
+          </button>
+<button class="px-4 py-2 rounded-lg bg-error text-on-error hover:bg-error/90 font-body-sm text-body-sm font-medium transition-colors" id="confirm-halt-btn" type="button">
+            Halt Test Now
+          </button>
+</div>
+</div>
+</div>
+</div>
+<script>
+    (function() {
+      const cancelBtn = document.getElementById('cancel-scan-btn');
+      const dialog = document.getElementById('cancel-dialog');
+      const dialogContent = document.getElementById('cancel-dialog-content');
+      const dismissBtn = document.getElementById('dismiss-cancel-btn');
+      const confirmHaltBtn = document.getElementById('confirm-halt-btn');
+
+      function openModal() {
+        dialog.classList.remove('opacity-0', 'pointer-events-none');
+        dialog.classList.add('opacity-100');
+        dialogContent.classList.remove('scale-95');
+        dialogContent.classList.add('scale-100');
+      }
+
+      function closeModal() {
+        dialog.classList.add('opacity-0', 'pointer-events-none');
+        dialog.classList.remove('opacity-100');
+        dialogContent.classList.add('scale-95');
+        dialogContent.classList.remove('scale-100');
+      }
+
+      if (cancelBtn) {
+        cancelBtn.addEventListener('click', openModal);
+      }
+      if (dismissBtn) {
+        dismissBtn.addEventListener('click', closeModal);
+      }
+      if (confirmHaltBtn) {
+        confirmHaltBtn.addEventListener('click', function() {
+          confirmHaltBtn.textContent = 'Halting probes...';
+          confirmHaltBtn.disabled = true;
+          setTimeout(function() {
+            closeModal();
+            const fill = document.getElementById('progress-bar-fill');
+            if (fill) fill.classList.replace('bg-primary', 'bg-tertiary-container');
+            const probeMsg = document.querySelector('.bg-surface-container-low p');
+            if (probeMsg) probeMsg.textContent = 'Execution safely halted by user request. Partial artifacts generated.';
+          }, 900);
+        });
+      }
+    })();
+  </script>
+</div></main><footer class="w-full bg-surface-container-low py-space-xl"><div class="max-w-[1040px] mx-auto px-margin-mobile md:px-margin flex flex-col md:flex-row items-center justify-between gap-space-lg"><div class="flex flex-col items-center md:items-start gap-space-xs text-center md:text-left"><p class="font-body-sm text-body-sm text-on-surface-variant">© 2025 PenLoop Security Inc. Continuous verification without noise.</p><div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span><span class="font-code-sm text-code-sm text-on-surface-variant">Engine v2.4 Operational</span></div></div><div class="flex flex-wrap items-center justify-center gap-x-space-lg gap-y-space-xs"><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="how-it-works" href="#">How it Works</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="rules-of-engagement" href="#">Rules of Engagement</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="privacy-security" href="#">Privacy &amp; Security</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="documentation" href="#">Documentation</a></div></div></footer></body></html>

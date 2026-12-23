@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PenLoop - Mobile 12 Report Preview | Cycle #15</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline": "#6d7a77",
+            "on-primary": "#ffffff",
+            "primary-fixed": "#89f5e7",
+            "surface-container": "#eceef0",
+            "on-secondary-fixed": "#00201d",
+            "on-primary-container": "#f4fffc",
+            "secondary-container": "#99efe5",
+            "inverse-primary": "#6bd8cb",
+            "surface-container-lowest": "#ffffff",
+            "surface-dim": "#d8dadc",
+            "error-container": "#ffdad6",
+            "surface-variant": "#e0e3e5",
+            "on-primary-fixed-variant": "#005049",
+            "on-surface": "#191c1e",
+            "primary-container": "#008378",
+            "tertiary": "#545c72",
+            "on-error-container": "#93000a",
+            "on-secondary-fixed-variant": "#00504a",
+            "outline-variant": "#bcc9c6",
+            "on-surface-variant": "#3d4947",
+            "on-primary-fixed": "#00201d",
+            "primary": "#00685f",
+            "on-secondary-container": "#006f67",
+            "tertiary-fixed": "#dae2fd",
+            "on-tertiary-fixed-variant": "#3f465c",
+            "surface-tint": "#006a61",
+            "inverse-surface": "#2d3133",
+            "on-error": "#ffffff",
+            "primary-fixed-dim": "#6bd8cb",
+            "error": "#ba1a1a",
+            "on-secondary": "#ffffff",
+            "surface-container-highest": "#e0e3e5",
+            "on-tertiary-fixed": "#131b2e",
+            "secondary": "#006a63",
+            "on-tertiary": "#ffffff",
+            "secondary-fixed-dim": "#80d5cb",
+            "surface": "#f7f9fb",
+            "on-background": "#191c1e",
+            "surface-bright": "#f7f9fb",
+            "on-tertiary-container": "#fefcff",
+            "tertiary-fixed-dim": "#bec6e0",
+            "inverse-on-surface": "#eff1f3",
+            "tertiary-container": "#6c748b",
+            "secondary-fixed": "#9cf2e8",
+            "background": "#f7f9fb",
+            "surface-container-high": "#e6e8ea",
+            "surface-container-low": "#f2f4f6"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2.5rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "margin": "2.5rem",
+            "margin-mobile": "1rem",
+            "gutter": "1.5rem",
+            "space-2xl": "4rem",
+            "gutter-mobile": "1rem"
+          },
+          "fontFamily": {
+            "label-caps": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "code-md": ["JetBrains Mono"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "code-sm": ["JetBrains Mono"],
+            "body-lg": ["Inter"]
+          },
+          "fontSize": {
+            "label-caps": ["0.6875rem", { "lineHeight": "1rem", "letterSpacing": "0.05em", "fontWeight": "600" }],
+            "headline-sm": ["1.125rem", { "lineHeight": "1.625rem", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-sm": ["0.8125rem", { "lineHeight": "1.25rem", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "headline-lg-mobile": ["1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-md": ["0.9375rem", { "lineHeight": "1.5rem", "letterSpacing": "0em", "fontWeight": "400" }],
+            "code-md": ["0.875rem", { "lineHeight": "1.375rem", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "headline-lg": ["2rem", { "lineHeight": "2.5rem", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-md": ["1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "display-lg": ["3rem", { "lineHeight": "3.5rem", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+            "code-sm": ["0.75rem", { "lineHeight": "1.125rem", "letterSpacing": "0em", "fontWeight": "500" }],
+            "body-lg": ["1.125rem", { "lineHeight": "1.75rem", "letterSpacing": "0em", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      vertical-align: middle;
+    }
+    .icon-filled {
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed overflow-x-hidden">
+<!-- Mobile 390px Portrait Canvas -->
+<div class="mx-auto w-full max-w-[390px] min-h-screen bg-surface flex flex-col overflow-x-hidden">
+<!-- 1. Slim Top App Bar (56px+) -->
+<header class="sticky top-0 z-30 flex items-center justify-between w-full min-h-[56px] py-1.5 px-margin-mobile bg-surface-container-lowest shadow-sm gap-2">
+<div class="flex items-center gap-space-sm min-w-0 flex-1">
+<button aria-label="Back to Test Results" class="flex items-center justify-center min-w-[44px] min-h-[44px] -ml-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low active:scale-95 transition-all duration-200 shrink-0" type="button">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+</button>
+<span class="font-body-sm text-body-sm text-on-surface-variant leading-tight break-words min-w-0">Back to Test Results / app.acme.com / Reports / Cycle #15</span>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<span class="material-symbols-outlined text-primary text-[18px] icon-filled">shield</span>
+<span class="font-headline-sm text-headline-sm font-bold tracking-tight text-on-surface">PenLoop</span>
+</div>
+</header>
+<!-- Main Content Column -->
+<main class="flex flex-col gap-space-lg px-margin-mobile py-space-lg min-w-0">
+<!-- 2. Report Heading Block -->
+<section class="flex flex-col gap-space-sm">
+<p class="font-code-sm text-code-sm text-on-surface-variant">app.acme.com · Signed Execution Report · April 15, 2025</p>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface">Audit Report: Cycle #15</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Cryptographic execution log and empirical vulnerability evaluation for production staging assets under mutual Rules of Engagement v3.1.</p>
+</section>
+<!-- 3. Action Row -->
+<section class="grid grid-cols-2 gap-space-sm">
+<button class="flex items-center justify-center gap-2 h-11 px-3 rounded-lg bg-surface-container-lowest border border-surface-variant text-on-surface font-body-sm text-body-sm font-medium hover:bg-surface-container-low active:scale-95 transition-all duration-200" id="export-json-btn" type="button">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">data_object</span>
+<span>Export JSON</span>
+</button>
+<button class="flex items-center justify-center gap-2 h-11 px-3 rounded-lg bg-primary text-on-primary font-body-sm text-body-sm font-medium hover:bg-primary-container active:scale-95 transition-all duration-200 shadow-sm" id="download-pdf-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Download PDF</span>
+</button>
+</section>
+<!-- 4. Attestation Card (teal-tinted) -->
+<section class="rounded-xl bg-primary-fixed/35 border border-primary-fixed-dim p-space-md flex flex-col gap-1.5">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-[18px] icon-filled shrink-0 mt-0.5">verified</span>
+<div class="flex flex-col gap-0.5 min-w-0">
+<span class="font-body-sm text-body-sm font-semibold text-on-primary-fixed">Attestation Signature:</span>
+<span class="font-code-sm text-code-sm text-on-primary-fixed-variant break-all">0x7f4b89c301ae98d41...e3184</span>
+</div>
+</div>
+<p class="font-code-sm text-code-sm text-on-primary-fixed-variant pl-6">Engine: v2.4.8-sec | Hash: sha256:d894b...</p>
+</section>
+<!-- 5. Tab Bar & Timestamp -->
+<section class="flex flex-col gap-space-sm">
+<div aria-label="Report view" class="grid grid-cols-2 p-1 rounded-xl bg-surface-container-low border border-surface-variant" role="tablist">
+<button aria-selected="true" class="flex items-center justify-center gap-1.5 min-h-[44px] py-2 px-2 rounded-lg bg-surface-container-lowest text-primary font-body-sm text-body-sm font-semibold shadow-sm transition-all duration-200" id="tab-tech" role="tab" type="button">
+<span class="material-symbols-outlined text-[16px]">terminal</span>
+<span>Technical Report</span>
+</button>
+<button aria-selected="false" class="flex items-center justify-center gap-1.5 min-h-[44px] py-2 px-2 rounded-lg text-on-surface-variant font-body-sm text-body-sm font-medium hover:text-on-surface transition-all duration-200" id="tab-exec" role="tab" type="button">
+<span class="material-symbols-outlined text-[16px]">account_balance</span>
+<span>Executive Summary</span>
+</button>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant px-1">
+<span class="material-symbols-outlined text-[15px]">history</span>
+<span class="font-code-sm text-code-sm">Generated: 2025-04-15 09:22 UTC</span>
+</div>
+</section>
+<!-- Executive Summary Panel (Hidden by default) -->
+<div class="hidden flex flex-col gap-space-md min-w-0" id="content-executive">
+<!-- Card A: Briefing Hero -->
+<section class="rounded-xl bg-surface-container-lowest border border-surface-variant p-space-md shadow-sm flex flex-col gap-3">
+<div class="flex flex-wrap items-center gap-2">
+<span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-primary-fixed text-on-primary-fixed-variant font-code-sm text-code-sm">Executive Briefing · Cycle #15</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Security Leadership Edition</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">Penetration Testing Executive Assessment</h2>
+<div class="rounded-lg bg-surface-container-low p-3 font-body-md text-body-md text-on-surface">
+PenLoop completed authorized penetration testing for <span class="text-primary font-semibold">app.acme.com</span> on April 15, 2025. Total of <span class="font-semibold">5 findings</span> identified across weekly automated regression cycles. Zero service interruptions occurred during test execution.
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">This executive summary synthesizes critical business risk into clear actionable engineering priorities for leadership and compliance governance.</p>
+</section>
+<!-- Card B: Key Risk Highlights -->
+<section class="rounded-xl bg-surface-container-lowest border border-surface-variant p-space-md shadow-sm flex flex-col gap-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">priority_high</span>
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">Key Risk Highlights (Plain Language)</h2>
+</div>
+<div class="flex flex-col gap-space-sm">
+<div class="rounded-lg bg-surface-container-low p-3 flex flex-col gap-1.5">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-error shrink-0"></span>
+<span class="font-label-caps text-label-caps text-error font-semibold">Critical Finding</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">Administrative Session Bypass in New Auth Endpoint</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">A newly deployed authentication endpoint permits bad actors to counterfeit session tokens and gain full administrator privileges without valid passwords. This constitutes the highest single risk to customer data confidentiality.</p>
+<div class="flex items-center gap-1.5 pt-1 font-code-sm text-code-sm text-error font-medium">
+<span class="material-symbols-outlined text-[16px]">bolt</span>
+<span>Immediate blocker for next major release</span>
+</div>
+</div>
+<div class="rounded-lg bg-surface-container-low p-3 flex flex-col gap-1.5">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-tertiary shrink-0"></span>
+<span class="font-label-caps text-label-caps text-tertiary font-semibold">Infrastructure Regression</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">Re-Emergence of Ingress Security Header Defect</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">A transport security configuration (HSTS) that engineering resolved in Cycle #14 was accidentally overwritten during a routine proxy release this week. While low direct impact, this signifies deployment automation drift.</p>
+<div class="flex items-center gap-1.5 pt-1 font-code-sm text-code-sm text-tertiary font-medium">
+<span class="material-symbols-outlined text-[16px]">sync_problem</span>
+<span>Requires CI/CD pipeline lock</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Card C: Security Posture & Longitudinal Trends -->
+<section class="rounded-xl bg-surface-container-lowest border border-surface-variant p-space-md shadow-sm flex flex-col gap-3">
+<div class="flex flex-col gap-1">
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">Security Posture &amp; Longitudinal Trends</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Long-term tracking of application hardening and vulnerability turnaround velocity.</p>
+</div>
+<div class="flex flex-col gap-space-sm">
+<div class="rounded-lg bg-surface-container-low p-3 flex flex-col gap-0.5">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Testing Cadence</span>
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">Weekly Cadence</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Continuous automated penetration testing recurring every Tuesday at 02:00 UTC.</p>
+</div>
+<div class="rounded-lg bg-surface-container-low p-3 flex flex-col gap-0.5">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Remediation Velocity</span>
+<span class="font-headline-sm text-headline-sm font-bold text-primary">1 Resolved / Week</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Engineering successfully closed Cycle #14 SQL telemetry injection within 4 business days.</p>
+</div>
+<div class="rounded-lg bg-surface-container-low p-3 flex flex-col gap-0.5">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Net Delta Trend</span>
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">Net Neutral (±0)</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">1 fixed, 1 new introduced, 1 regressed. Net vulnerability count unchanged at 5.</p>
+</div>
+</div>
+<div class="rounded-lg bg-surface-container-high border-l-4 border-primary p-3 flex gap-2 items-start">
+<span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">notifications_active</span>
+<div class="flex flex-col gap-1 min-w-0">
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">Executive Regression Advisory</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">When resolved vulnerabilities resurface, it routinely indicates that infrastructure-as-code manifests are not properly synced with emergency hotfixes. Management recommends standardizing proxy definitions into version-controlled GitOps repositories.</p>
+</div>
+</div>
+</section>
+<!-- Card D: Next Steps for Leadership & Engineering -->
+<section class="rounded-xl bg-surface-container-lowest border border-surface-variant p-space-md shadow-sm flex flex-col gap-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">checklist</span>
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">Next Steps for Leadership &amp; Engineering</h2>
+</div>
+<div class="flex flex-col gap-space-sm">
+<div class="rounded-lg bg-surface-container-low p-3 flex flex-col gap-2">
+<div class="flex items-start gap-2.5">
+<span class="w-6 h-6 rounded-full bg-primary text-on-primary font-code-sm text-code-sm font-semibold flex items-center justify-center shrink-0">1</span>
+<div class="flex flex-col gap-1 min-w-0">
+<span class="font-body-sm text-body-sm font-semibold text-on-surface break-words">Authorize patch priority for /api/v1/auth/session/restore</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Allocate Sprint 28 engineering resource to refactor deserialization logic prior to upcoming Friday release.</p>
+</div>
+</div>
+<span class="self-start inline-flex items-center px-2 py-0.5 rounded-lg text-error bg-error-container font-label-caps text-label-caps">Priority 0</span>
+</div>
+<div class="rounded-lg bg-surface-container-low p-3 flex flex-col gap-2">
+<div class="flex items-start gap-2.5">
+<span class="w-6 h-6 rounded-full bg-primary text-on-primary font-code-sm text-code-sm font-semibold flex items-center justify-center shrink-0">2</span>
+<div class="flex flex-col gap-1 min-w-0">
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">Schedule re-test confirmation via PenLoop continuous trigger</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Engineering can press "Request re-test" immediately following staging deployment to verify patch validity.</p>
+</div>
+</div>
+<span class="self-start inline-flex items-center px-2 py-0.5 rounded-lg text-on-surface-variant bg-surface-container font-label-caps text-label-caps">Priority 1</span>
+</div>
+<div class="rounded-lg bg-surface-container-low p-3 flex flex-col gap-2">
+<div class="flex items-start gap-2.5">
+<span class="w-6 h-6 rounded-full bg-primary text-on-primary font-code-sm text-code-sm font-semibold flex items-center justify-center shrink-0">3</span>
+<div class="flex flex-col gap-1 min-w-0">
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">Present signed Cycle #15 audit report to SOC 2 Compliance Auditor</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Download PDF attestation pack below to satisfy Q2 continuous verification control requirements.</p>
+</div>
+</div>
+<span class="self-start inline-flex items-center px-2 py-0.5 rounded-lg text-on-surface-variant bg-surface-container font-label-caps text-label-caps">Priority 2</span>
+</div>
+</div>
+</section>
+</div>
+<!-- Technical Report Panel -->
+<div class="flex flex-col gap-space-lg min-w-0" id="content-technical">
+<!-- 6. Scope & Testing Methodology Card -->
+<section class="rounded-xl bg-surface-container-lowest border border-surface-variant p-space-md shadow-sm flex flex-col gap-space-md">
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">tune</span>
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">Scope &amp; Testing Methodology</h2>
+</div>
+<div>
+<span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-primary-fixed text-on-primary-fixed-variant font-label-caps text-label-caps">Non-Destructive Rules Active</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Evaluation executed across authorized URI endpoints and sub-domain perimeter mapping for cycle #15. Payloads strictly adhere to safe execution boundaries without persistent data corruption or system denial of service.</p>
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="rounded-lg bg-surface p-3 border border-surface-variant flex flex-col gap-0.5">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Endpoints Analyzed</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface">42</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">REST &amp; GraphQL routes</span>
+</div>
+<div class="rounded-lg bg-surface p-3 border border-surface-variant flex flex-col gap-0.5">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Active Payloads</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface">1,489</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Empirically dispatched</span>
+</div>
+<div class="rounded-lg bg-surface p-3 border border-surface-variant flex flex-col gap-0.5">
+<span class="font-label-caps text-label-caps text-on-surface-variant">False Positive Rate</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">0.00%</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Dual-proof verified</span>
+</div>
+<div class="rounded-lg bg-surface p-3 border border-surface-variant flex flex-col gap-0.5">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Testing Boundary</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface">L7 Safe</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Zero downtime observed</span>
+</div>
+</div>
+</section>
+<!-- 7. Longitudinal Diff Card -->
+<section class="rounded-xl bg-surface-container-lowest border border-surface-variant p-space-md shadow-sm flex flex-col gap-space-md">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">difference</span>
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">Longitudinal Diff vs. Cycle #14</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant pl-7">Baseline comparison (Apr 08, 2025)</p>
+</div>
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="rounded-lg bg-error-container/50 border border-error-container px-3 py-2.5 flex items-center justify-center">
+<span class="font-body-sm text-body-sm font-semibold text-on-error-container">1 New Finding</span>
+</div>
+<div class="rounded-lg bg-surface-container-low border border-surface-variant px-3 py-2.5 flex items-center justify-center">
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">2 Still Open</span>
+</div>
+<div class="rounded-lg bg-primary-fixed/50 border border-primary-fixed-dim px-3 py-2.5 flex items-center justify-center">
+<span class="font-body-sm text-body-sm font-semibold text-on-primary-fixed-variant">1 Verified Fixed</span>
+</div>
+<div class="rounded-lg bg-tertiary-fixed/60 border border-tertiary-fixed-dim px-3 py-2.5 flex items-center justify-center">
+<span class="font-body-sm text-body-sm font-semibold text-on-tertiary-fixed-variant">1 Regressed</span>
+</div>
+</div>
+</section>
+<!-- 8. Cycle Composition Card -->
+<section class="rounded-xl bg-surface-container-lowest border border-surface-variant p-space-md shadow-sm flex flex-col gap-space-md">
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">Cycle Composition Evolution</h2>
+<div class="flex flex-col gap-2">
+<p class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface">5 Total Active Issues</p>
+<!-- Horizontal Segmented Bar -->
+<div class="w-full h-3 rounded-full overflow-hidden flex gap-0.5 bg-surface-container">
+<div class="h-full bg-error w-1/5" title="1 New (Critical)"></div>
+<div class="h-full bg-tertiary w-2/5" title="2 Unchanged"></div>
+<div class="h-full bg-tertiary-container w-1/5" title="1 Regressed"></div>
+<div class="h-full bg-primary w-1/5" title="1 Remediated"></div>
+</div>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-error-container/50 text-on-error-container font-code-sm text-code-sm">
+<span class="w-2 h-2 rounded-full bg-error"></span>1 New (Critical)
+          </span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-container-low text-on-surface-variant font-code-sm text-code-sm">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>2 Unchanged
+          </span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-tertiary-fixed/60 text-on-tertiary-fixed-variant font-code-sm text-code-sm">
+<span class="w-2 h-2 rounded-full bg-tertiary-container"></span>1 Regressed
+          </span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-primary-fixed/50 text-on-primary-fixed-variant font-code-sm text-code-sm">
+<span class="w-2 h-2 rounded-full bg-primary"></span>1 Remediated
+          </span>
+</div>
+</section>
+<!-- 9. Detailed Findings Section Header -->
+<section class="flex flex-col gap-1.5 pt-2">
+<div class="flex items-center justify-between gap-2">
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">Detailed Findings (Cycle #15)</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Reproducible vulnerabilities cataloged during execution with exact parameter payloads.</p>
+<div class="pt-1">
+<span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-surface-container-low border border-surface-variant font-code-sm text-code-sm text-on-surface-variant">3 Documented Below</span>
+</div>
+</section>
+<!-- 10. Finding Card 1 (Critical) -->
+<article class="rounded-xl bg-surface-container-lowest border border-error-container p-space-md shadow-sm flex flex-col gap-space-md min-w-0">
+<div class="flex flex-wrap items-center gap-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded-lg bg-error-container text-on-error-container font-label-caps text-label-caps">Critical</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant">CVE-PENDING · CWE-502</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-lg bg-error text-on-error font-label-caps text-label-caps">NEW</span>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">Stateful Session Deserialization Bypass</h3>
+<p class="font-code-sm text-code-sm text-on-surface-variant break-all">Target endpoint: POST /api/v1/auth/session/restore</p>
+</div>
+<button class="w-full flex items-center justify-center gap-2 min-h-[44px] rounded-lg bg-primary-fixed text-on-primary-fixed-variant font-body-sm text-body-sm font-semibold hover:bg-secondary-container active:scale-95 transition-all duration-200" onclick="requestRetest(this)" type="button">
+<span class="material-symbols-outlined text-[18px]">sync</span>
+<span>Request re-test</span>
+</button>
+<div class="flex flex-col gap-1">
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">Observed Impact</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Privilege escalation to administrative role. Unauthenticated attacker can inject arbitrary serialized gadget chains triggering remote code execution or state impersonation.</p>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">Affected Parameter</span>
+<p class="font-code-sm text-code-sm text-on-surface-variant bg-surface p-2 rounded-lg border border-surface-variant break-all">session_state_payload (Base64 URL-encoded JSON structure)</p>
+</div>
+<!-- Dark Terminal Block -->
+<div class="rounded-xl bg-inverse-surface text-inverse-on-surface p-3 flex flex-col gap-2 min-w-0">
+<div class="flex items-start justify-between gap-2 pb-2 border-b border-outline/30">
+<div class="flex items-start gap-1.5 min-w-0">
+<span class="material-symbols-outlined text-inverse-primary text-[16px] shrink-0 mt-0.5">terminal</span>
+<span class="font-code-sm text-code-sm text-inverse-on-surface break-words leading-snug">Redacted Reproduction Proof of Concept (cURL)</span>
+</div>
+<span class="inline-flex items-center px-2 py-0.5 rounded-lg bg-primary text-on-primary font-label-caps text-label-caps shrink-0">Empirically Verified</span>
+</div>
+<div class="overflow-x-auto w-full max-w-full">
+<pre class="font-code-sm text-code-sm text-inverse-on-surface whitespace-pre leading-relaxed">curl -X POST https://app.acme.com/api/v1/auth/session/restore \
+  -H "Host: app.acme.com" \
+  -H "Content-Type: application/json" \
+  -H "X-Client-Version: 2.14.0" \
+  -d '{"session_state_payload": "eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJzdWIiOiIxMDAyIiwicm9sZSI6InN1cGVyYWRtaW4iLCJzdGF0ZSI6eyJpZCI6OTk5LCJwYXlsb2FkIjoiZXhlYyJ9fQ."}'
+
+<span class="text-inverse-primary font-medium">&lt; HTTP/2 200 OK</span>
+<span class="text-inverse-primary font-medium">&lt; Set-Cookie: acme_sess_token=adm_98af...; Path=/; Secure; HttpOnly</span>
+<span class="text-inverse-primary font-medium">&lt; X-Auth-Role: superadmin</span>
+<span class="text-inverse-on-surface">{"status": "session_restored", "user_id": 1002, "elevated": true}</span></pre>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">Engineering Remediation Guidance</span>
+<ol class="list-decimal pl-5 flex flex-col gap-1.5 font-body-sm text-body-sm text-on-surface-variant">
+<li>Enforce asymmetric HMAC/RSA signature verification prior to decoding nested session payloads. Explicitly reject <code class="font-code-sm text-code-sm bg-surface-container-high px-1 rounded">"alg": "none"</code>.</li>
+<li>Replace native arbitrary deserialization with a deterministic JSON schema validator restricted to primitive types.</li>
+<li>Adopt short-lived cryptographic nonces verified server-side against Redis token state table.</li>
+</ol>
+</div>
+</article>
+<!-- 11. Finding Card 2 (High) -->
+<article class="rounded-xl bg-surface-container-lowest border border-surface-variant p-space-md shadow-sm flex flex-col gap-space-md min-w-0">
+<div class="flex flex-wrap items-center gap-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded-lg bg-error-container/70 text-on-error-container font-label-caps text-label-caps">High</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant">CWE-942 · Overly Permissive CORS</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-lg bg-surface-container-low border border-surface-variant text-on-surface-variant font-label-caps text-label-caps">STILL OPEN</span>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">Permissive CORS Origin Wildcard with Credential Reflection</h3>
+<p class="font-code-sm text-code-sm text-on-surface-variant break-all">Target endpoint: OPTIONS /api/v1/customer/profile</p>
+</div>
+<button class="w-full flex items-center justify-center gap-2 min-h-[44px] rounded-lg bg-primary-fixed text-on-primary-fixed-variant font-body-sm text-body-sm font-semibold hover:bg-secondary-container active:scale-95 transition-all duration-200" onclick="requestRetest(this)" type="button">
+<span class="material-symbols-outlined text-[18px]">sync</span>
+<span>Request re-test</span>
+</button>
+<div class="flex flex-col gap-1">
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">Observed Impact</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Cross-origin resource theft. Arbitrary malicious web domains can make authenticated client-side requests on behalf of victims and inspect customer telemetry responses.</p>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">Target Header</span>
+<p class="font-code-sm text-code-sm text-on-surface-variant bg-surface p-2 rounded-lg border border-surface-variant break-all">Access-Control-Allow-Origin: * + Access-Control-Allow-Credentials: true</p>
+</div>
+<!-- Dark Terminal Block -->
+<div class="rounded-xl bg-inverse-surface text-inverse-on-surface p-3 flex flex-col gap-2 min-w-0">
+<div class="overflow-x-auto w-full max-w-full">
+<pre class="font-code-sm text-code-sm text-inverse-on-surface whitespace-pre leading-relaxed"><span class="text-inverse-primary"># Request with arbitrary untrusted origin:</span>
+curl -I -X OPTIONS https://app.acme.com/api/v1/customer/profile \
+  -H "Origin: https://malicious-attacker-domain.org"
+
+<span class="text-inverse-primary font-medium">&lt; HTTP/2 200 OK</span>
+<span class="text-error-container font-medium">&lt; Access-Control-Allow-Origin: https://malicious-attacker-domain.org</span>
+<span class="text-error-container font-medium">&lt; Access-Control-Allow-Credentials: true</span>
+<span class="text-inverse-on-surface/70">&lt; Access-Control-Allow-Methods: GET, POST, OPTIONS</span></pre>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">Engineering Remediation Guidance</span>
+<ol class="list-decimal pl-5 flex flex-col gap-1.5 font-body-sm text-body-sm text-on-surface-variant">
+<li>Remove dynamic origin reflection. Replace with an explicit server-side whitelist strictly constrained to https://*.acme.com and authorized third-party partner origins.</li>
+</ol>
+</div>
+</article>
+<!-- 12. Finding Card 3 (Medium) -->
+<article class="rounded-xl bg-surface-container-lowest border border-surface-variant p-space-md shadow-sm flex flex-col gap-space-md min-w-0">
+<div class="flex flex-wrap items-center gap-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-caps text-label-caps">Medium</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-lg bg-tertiary-container text-on-tertiary-container font-label-caps text-label-caps">Regression Detected</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant">CWE-319 · Missing Security Header</span>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">Missing Strict-Transport-Security (HSTS) Max-Age Header</h3>
+<p class="font-code-sm text-code-sm text-on-surface-variant break-all">Target endpoint: Edge Ingress Gateway (app.acme.com:443)</p>
+</div>
+<button class="w-full flex items-center justify-center gap-2 min-h-[44px] rounded-lg bg-primary-fixed text-on-primary-fixed-variant font-body-sm text-body-sm font-semibold hover:bg-secondary-container active:scale-95 transition-all duration-200" onclick="requestRetest(this)" type="button">
+<span class="material-symbols-outlined text-[18px]">sync</span>
+<span>Request re-test</span>
+</button>
+<!-- Drift Warning Sub-card -->
+<div class="rounded-lg bg-tertiary-fixed/40 border border-tertiary-fixed-dim p-3 flex flex-col gap-1.5">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-on-tertiary-fixed-variant text-[18px]">history_toggle_off</span>
+<span class="font-body-sm text-body-sm font-semibold text-on-tertiary-fixed">Longitudinal Pipeline Drift Warning</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-tertiary-fixed-variant">This vulnerability was verified clean and closed during Cycle #14 (commit #9c182a). Ingress proxy redeployment on April 12 failed to re-apply the NGINX ingress snippet, regressing this issue back to active status.</p>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">Observed Impact</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Clients are susceptible to SSL-stripping and man-in-the-middle downgrade attacks on insecure local network segments during initial navigational handshakes.</p>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">Missing Attribute</span>
+<p class="font-code-sm text-code-sm text-on-surface-variant bg-surface p-2 rounded-lg border border-surface-variant break-all">Strict-Transport-Security: max-age=31536000; includeSubDomains; preload</p>
+</div>
+<div class="flex flex-col gap-1.5">
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">Engineering Remediation Guidance</span>
+<ol class="list-decimal pl-5 flex flex-col gap-1.5 font-body-sm text-body-sm text-on-surface-variant">
+<li>Inject the standard HSTS directive within the cloud load balancer listener configuration and add the configuration to Helm charts to prevent infrastructure code regression.</li>
+</ol>
+</div>
+</article>
+<!-- 13. Signed Record Footer Card -->
+<section class="rounded-xl bg-inverse-surface text-inverse-on-surface p-space-md flex flex-col gap-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-inverse-primary text-[20px] icon-filled">verified_user</span>
+<h2 class="font-headline-sm text-headline-sm font-bold text-inverse-on-surface">Cryptographically Signed Record #PL-REP-2025-0415-15</h2>
+</div>
+<p class="font-body-sm text-body-sm text-inverse-on-surface/80">PenLoop reports are cryptographically signed. Findings reflect empirical verification within authorized rules of engagement. Under no circumstances are automated destructive fixes deployed without engineer authorization.</p>
+</section>
+</div>
+</main>
+<!-- 14. Footer (compact, stacked) -->
+<footer class="bg-surface-container-low px-margin-mobile py-space-xl flex flex-col gap-space-md mt-auto">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[18px] icon-filled">shield</span>
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">PenLoop</span>
+</div>
+<nav class="flex flex-wrap gap-x-4 gap-y-1">
+<a class="inline-flex items-center min-h-[44px] font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">How it Works</a>
+<a class="inline-flex items-center min-h-[44px] font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Rules of Engagement</a>
+<a class="inline-flex items-center min-h-[44px] font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy &amp; Security</a>
+<a class="inline-flex items-center min-h-[44px] font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Documentation</a>
+</nav>
+<p class="font-body-sm text-body-sm text-on-surface-variant">© 2025 PenLoop Security Inc. Continuous verification without noise.</p>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-code-sm text-code-sm text-on-surface-variant">Engine v2.4 Operational</span>
+</div>
+</footer>
+</div>
+<!-- Subtle Toast Notification -->
+<div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-inverse-surface text-inverse-on-surface font-body-sm text-body-sm shadow-lg" id="toast">
+<span class="material-symbols-outlined text-inverse-primary text-[18px]">check_circle</span>
+<span id="toast-msg"></span>
+</div>
+<script>
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msg = document.getElementById('toast-msg');
+      msg.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+
+    function requestRetest(btn) {
+      btn.innerHTML = '<span class="material-symbols-outlined text-[18px]">check</span><span>Re-test Queued</span>';
+      btn.classList.remove('bg-primary-fixed', 'text-on-primary-fixed-variant');
+      btn.classList.add('bg-primary', 'text-on-primary');
+      showToast('Re-test scheduled for this endpoint');
+    }
+
+    const tabTech = document.getElementById('tab-tech');
+    const tabExec = document.getElementById('tab-exec');
+    const contentTechnical = document.getElementById('content-technical');
+    const contentExecutive = document.getElementById('content-executive');
+
+    const activeTabClasses = 'flex items-center justify-center gap-1.5 min-h-[44px] py-2 px-2 rounded-lg bg-surface-container-lowest text-primary font-body-sm text-body-sm font-semibold shadow-sm transition-all duration-200';
+    const inactiveTabClasses = 'flex items-center justify-center gap-1.5 min-h-[44px] py-2 px-2 rounded-lg text-on-surface-variant font-body-sm text-body-sm font-medium hover:text-on-surface transition-all duration-200';
+
+    tabTech.addEventListener('click', () => {
+      contentTechnical.classList.remove('hidden');
+      contentExecutive.classList.add('hidden');
+      tabTech.setAttribute('aria-selected', 'true');
+      tabExec.setAttribute('aria-selected', 'false');
+      tabTech.className = activeTabClasses;
+      tabExec.className = inactiveTabClasses;
+    });
+
+    tabExec.addEventListener('click', () => {
+      contentExecutive.classList.remove('hidden');
+      contentTechnical.classList.add('hidden');
+      tabExec.setAttribute('aria-selected', 'true');
+      tabTech.setAttribute('aria-selected', 'false');
+      tabExec.className = activeTabClasses;
+      tabTech.className = inactiveTabClasses;
+    });
+
+    document.getElementById('export-json-btn').addEventListener('click', () => {
+      const payload = {
+        target: "app.acme.com",
+        cycle: 15,
+        date: "2025-04-15",
+        endpoints_analyzed: 42,
+        payloads_tested: 1489,
+        findings_count: 5,
+        findings: [
+          {
+            id: "FINDING-15-01",
+            title: "Stateful Session Deserialization Bypass",
+            severity: "CRITICAL",
+            cwe: "CWE-502",
+            endpoint: "/api/v1/auth/session/restore",
+            status: "NEW"
+          },
+          {
+            id: "FINDING-15-02",
+            title: "Permissive CORS Origin Wildcard",
+            severity: "HIGH",
+            cwe: "CWE-942",
+            endpoint: "/api/v1/customer/profile",
+            status: "OPEN"
+          },
+          {
+            id: "FINDING-15-03",
+            title: "Missing HSTS Max-Age Header",
+            severity: "MEDIUM",
+            cwe: "CWE-319",
+            status: "REGRESSED"
+          }
+        ]
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const today = new Date().toISOString().slice(0, 10);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `penloop-cycle-15-acme-${today}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('JSON execution log exported');
+    });
+
+    document.getElementById('download-pdf-btn').addEventListener('click', () => {
+      window.print();
+      showToast('Signed PDF report ready to print');
+    });
+  </script>
+</body></html>

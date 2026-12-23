@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PenLoop — My Websites</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary": "#545c72",
+            "on-secondary-fixed-variant": "#00504a",
+            "outline-variant": "#bcc9c6",
+            "surface-container-high": "#e6e8ea",
+            "tertiary-fixed": "#dae2fd",
+            "tertiary-container": "#6c748b",
+            "on-tertiary-fixed-variant": "#3f465c",
+            "surface-container-low": "#f2f4f6",
+            "on-secondary-container": "#006f67",
+            "on-tertiary": "#ffffff",
+            "on-primary-fixed": "#00201d",
+            "on-tertiary-fixed": "#131b2e",
+            "surface-variant": "#e0e3e5",
+            "background": "#f7f9fb",
+            "secondary": "#006a63",
+            "on-background": "#191c1e",
+            "primary-container": "#008378",
+            "primary-fixed-dim": "#6bd8cb",
+            "on-tertiary-container": "#fefcff",
+            "surface-container-lowest": "#ffffff",
+            "surface-bright": "#f7f9fb",
+            "on-error-container": "#93000a",
+            "error-container": "#ffdad6",
+            "secondary-fixed-dim": "#80d5cb",
+            "tertiary-fixed-dim": "#bec6e0",
+            "on-surface-variant": "#3d4947",
+            "primary-fixed": "#89f5e7",
+            "outline": "#6d7a77",
+            "on-surface": "#191c1e",
+            "on-error": "#ffffff",
+            "on-primary": "#ffffff",
+            "error": "#ba1a1a",
+            "inverse-primary": "#6bd8cb",
+            "surface": "#f7f9fb",
+            "secondary-container": "#99efe5",
+            "surface-container": "#eceef0",
+            "primary": "#00685f",
+            "on-primary-fixed-variant": "#005049",
+            "surface-dim": "#d8dadc",
+            "surface-container-highest": "#e0e3e5",
+            "surface-tint": "#006a61",
+            "on-primary-container": "#f4fffc",
+            "inverse-on-surface": "#eff1f3",
+            "on-secondary": "#ffffff",
+            "secondary-fixed": "#9cf2e8",
+            "on-secondary-fixed": "#00201d",
+            "inverse-surface": "#2d3133"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin": "2.5rem",
+            "space-xl": "2.5rem",
+            "gutter": "1.5rem",
+            "margin-mobile": "1rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "gutter-mobile": "1rem",
+            "space-md": "1rem",
+            "space-2xl": "4rem"
+          },
+          "fontFamily": {
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "code-sm": ["JetBrains Mono"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "label-caps": ["Inter"],
+            "body-sm": ["Inter"],
+            "code-md": ["JetBrains Mono"],
+            "headline-md": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-lg-mobile": ["1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-md": ["0.9375rem", { "lineHeight": "1.5rem", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-lg": ["2rem", { "lineHeight": "2.5rem", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-sm": ["1.125rem", { "lineHeight": "1.625rem", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["1.125rem", { "lineHeight": "1.75rem", "letterSpacing": "0em", "fontWeight": "400" }],
+            "code-sm": ["0.75rem", { "lineHeight": "1.125rem", "letterSpacing": "0em", "fontWeight": "500" }],
+            "display-lg": ["3rem", { "lineHeight": "3.5rem", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+            "label-caps": ["0.6875rem", { "lineHeight": "1rem", "letterSpacing": "0.05em", "fontWeight": "600" }],
+            "body-sm": ["0.8125rem", { "lineHeight": "1.25rem", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "code-md": ["0.875rem", { "lineHeight": "1.375rem", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "headline-md": ["1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.015em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      line-height: 1;
+      vertical-align: middle;
+    }
+    body {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md min-h-screen flex justify-center">
+<!-- 390px Portrait Phone Canvas -->
+<div class="w-full max-w-[390px] bg-surface min-h-screen flex flex-col overflow-x-hidden">
+<!-- 1. Slim Top App Bar (56px) -->
+<header class="sticky top-0 z-30 bg-surface-container-lowest shadow-sm">
+<div class="flex justify-between items-center w-full h-14 px-margin-mobile">
+<a class="min-h-[44px] flex items-center gap-space-sm active:scale-95 transition-all duration-200" href="#">
+<span class="w-2.5 h-2.5 rounded-full bg-primary inline-block"></span>
+<span class="font-headline-sm text-headline-sm font-bold tracking-tight text-on-surface">PenLoop</span>
+</a>
+<button aria-controls="mobile-nav" aria-expanded="false" aria-label="Toggle navigation menu" class="w-11 h-11 flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface active:scale-95 transition-all duration-200" id="menu-toggle" type="button">
+<span class="material-symbols-outlined text-[22px]">menu</span>
+</button>
+</div>
+<!-- Collapsed Navigation Drawer -->
+<nav class="hidden bg-surface-container-lowest px-margin-mobile pb-space-md pt-space-xs shadow-sm" id="mobile-nav">
+<div class="flex flex-col gap-space-xs">
+<a class="min-h-[44px] flex items-center px-3 py-2 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" href="#">How it works</a>
+<a class="min-h-[44px] flex items-center px-3 py-2 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" href="#">Features</a>
+<a class="min-h-[44px] flex items-center px-3 py-2 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" href="#">Pricing</a>
+<a class="min-h-[44px] flex items-center px-3 py-2 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" href="#">Docs</a>
+<div class="pt-space-xs mt-space-xs border-t border-surface-container-highest flex items-center gap-space-sm">
+<a class="flex-1 min-h-[44px] inline-flex items-center justify-center text-center py-2 rounded-lg border border-surface-container-highest font-body-sm text-body-sm font-medium text-on-surface hover:bg-surface-container-low transition-colors" href="#">Sign In</a>
+<a class="flex-1 min-h-[44px] inline-flex items-center justify-center text-center py-2 rounded-lg bg-primary text-on-primary font-body-sm text-body-sm font-medium hover:bg-secondary transition-colors" href="#">Get Started</a>
+</div>
+</div>
+</nav>
+</header>
+<!-- Compact Workspace Context Row -->
+<div class="px-margin-mobile pt-space-md pb-space-sm flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="w-7 h-7 rounded-lg bg-primary-fixed flex items-center justify-center text-on-primary-fixed shrink-0">
+<span class="material-symbols-outlined text-[16px]">domain</span>
+</span>
+<span class="font-code-sm text-code-sm text-on-surface flex flex-wrap items-center gap-x-1 leading-snug break-words">acme-corp / Production Scope</span>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+<span class="font-code-sm text-code-sm">Daemon v2.4 Active</span>
+</div>
+</div>
+<!-- Main Content Column (16px side margins, 24px gaps between blocks) -->
+<main class="flex-1 px-margin-mobile pt-space-sm pb-space-xl flex flex-col gap-space-lg">
+<!-- 2. Mobile Tab Row (segmented, 3 items) -->
+<nav aria-label="Workspace sections" class="bg-surface-container-low p-1 rounded-xl border border-surface-container-highest grid grid-cols-3 gap-1">
+<a aria-current="page" class="min-h-[44px] px-1 py-2 rounded-lg bg-surface-container-lowest text-primary font-body-sm text-body-sm font-semibold shadow-sm border-b-2 border-primary transition-all flex items-center justify-center text-center leading-tight" href="#">Websites</a>
+<a class="min-h-[44px] px-1 py-2 rounded-lg text-on-surface-variant font-body-sm text-body-sm font-medium hover:text-on-surface transition-all flex items-center justify-center text-center leading-tight" href="#">Target Scopes</a>
+<a class="min-h-[44px] px-1 py-2 rounded-lg text-on-surface-variant font-body-sm text-body-sm font-medium hover:text-on-surface transition-all flex items-center justify-center text-center leading-tight" href="#">Audit Logs</a>
+</nav>
+<!-- 3. Page Heading Block -->
+<section class="flex flex-col gap-space-sm">
+<span class="font-code-sm text-code-sm uppercase tracking-wider text-primary">Continuous Scope · Authorized Assets</span>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">My Websites</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Authorized web applications registered for continuous periodic security testing. Targets undergo non-destructive validation within strict rules of engagement.
+        </p>
+<div class="pt-space-xs">
+<button class="w-full py-2.5 px-5 rounded-lg bg-primary text-on-primary font-body-md text-body-md font-medium flex items-center justify-center gap-space-sm hover:bg-secondary active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span>Add Website</span>
+</button>
+</div>
+</section>
+<!-- Search Field -->
+<div class="relative flex items-center">
+<span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-on-surface-variant text-[20px] pointer-events-none">search</span>
+<input aria-label="Filter websites or domains" autocomplete="off" class="w-full min-h-[44px] pl-10 pr-3 py-2.5 rounded-xl bg-surface-container-lowest border border-surface-container-highest font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-colors" id="website-search" placeholder="Filter websites or domains..." spellcheck="false" type="search"/>
+</div>
+<!-- 4. Summary Strip (two compact stat pills side by side) -->
+<section class="grid grid-cols-2 gap-space-sm">
+<div class="bg-surface-container-lowest border border-surface-container-highest rounded-xl px-3 py-2.5 flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">search</span>
+<span class="font-body-sm text-body-sm font-medium text-on-surface"><span class="font-code-sm text-code-sm font-semibold" id="visible-counter">3</span> monitored targets</span>
+</div>
+<div class="bg-surface-container-lowest border border-surface-container-highest rounded-xl px-3 py-2.5 flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[18px] text-primary">verified</span>
+<span class="font-body-sm text-body-sm font-medium text-on-surface">2 Verified Clean/Active</span>
+</div>
+</section>
+<!-- 5. Three Stacked Target Cards -->
+<section class="flex flex-col gap-space-md" id="website-list">
+<!-- Card A: Core Production API -->
+<article class="website-card bg-surface-container-lowest border border-surface-container-highest rounded-[16px] p-space-md flex flex-col gap-space-md shadow-sm">
+<div class="flex flex-wrap items-start justify-between gap-x-space-sm gap-y-2">
+<div class="flex items-start gap-3 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-primary-fixed flex items-center justify-center text-on-primary-fixed shrink-0">
+<span class="material-symbols-outlined text-[20px]">api</span>
+</div>
+<div class="min-w-0">
+<h2 class="font-headline-sm text-headline-sm text-on-surface leading-snug">Core Production API</h2>
+<p class="font-code-sm text-code-sm text-on-surface-variant break-all leading-snug mt-0.5">api.production-scope.net</p>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-secondary-container text-on-secondary-container font-code-sm text-code-sm shrink-0">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+<span>Verified</span>
+</span>
+</div>
+<div class="flex flex-col gap-1.5 pt-1 border-t border-surface-container-low">
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>Last tested 3 days ago (Cycle #14)</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px]">repeat</span>
+<span>Scheduled Weekly</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface font-body-sm text-body-sm font-medium mt-0.5">
+<span>2 issues monitored</span>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm pt-1">
+<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-error-container text-on-error-container font-code-sm text-code-sm">
+                1 High
+              </span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-secondary-container text-on-secondary-container font-code-sm text-code-sm">
+                1 Remediation verified
+              </span>
+</div>
+</div>
+<div class="pt-space-xs border-t border-surface-container-low flex justify-end">
+<a class="inline-flex items-center gap-1 min-h-[44px] px-2 -my-2.5 -mr-2 rounded-lg font-body-sm text-body-sm font-semibold text-primary hover:text-secondary hover:bg-primary-fixed/20 transition-colors" href="#">
+<span>Open</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</article>
+<!-- Card B: E-Commerce Checkout & Billing -->
+<article class="website-card bg-surface-container-lowest border border-surface-container-highest rounded-[16px] p-space-md flex flex-col gap-space-md shadow-sm">
+<div class="flex flex-wrap items-start justify-between gap-x-space-sm gap-y-2">
+<div class="flex items-start gap-3 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-primary-fixed flex items-center justify-center text-on-primary-fixed shrink-0">
+<span class="material-symbols-outlined text-[20px]">shopping_cart_checkout</span>
+</div>
+<div class="min-w-0">
+<h2 class="font-headline-sm text-headline-sm text-on-surface leading-snug">E-Commerce Checkout &amp; Billing</h2>
+<p class="font-code-sm text-code-sm text-on-surface-variant break-all leading-snug mt-0.5">checkout.acmestore.io</p>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-secondary-container text-on-secondary-container font-code-sm text-code-sm shrink-0">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+<span>Verified</span>
+</span>
+</div>
+<div class="flex flex-col gap-1.5 pt-1 border-t border-surface-container-low">
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>Last tested yesterday (Cycle #6)</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px]">repeat</span>
+<span>Scheduled Monthly</span>
+</div>
+<div class="mt-1 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-secondary-container text-on-secondary-container font-body-sm text-body-sm font-medium w-fit">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span>0 open vulnerabilities • Clean</span>
+</div>
+</div>
+<div class="pt-space-xs border-t border-surface-container-low flex justify-end">
+<a class="inline-flex items-center gap-1 min-h-[44px] px-2 -my-2.5 -mr-2 rounded-lg font-body-sm text-body-sm font-semibold text-primary hover:text-secondary hover:bg-primary-fixed/20 transition-colors" href="#">
+<span>Open</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</article>
+<!-- Card C: Internal Staging Auth Gateway -->
+<article class="website-card bg-surface-container-lowest border border-surface-container-highest rounded-[16px] p-space-md flex flex-col gap-space-md shadow-sm">
+<div class="flex flex-wrap items-start justify-between gap-x-space-sm gap-y-2">
+<div class="flex items-start gap-3 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-primary-fixed flex items-center justify-center text-on-primary-fixed shrink-0">
+<span class="material-symbols-outlined text-[20px]">dns</span>
+</div>
+<div class="min-w-0">
+<h2 class="font-headline-sm text-headline-sm text-on-surface leading-snug">Internal Staging Auth Gateway</h2>
+<p class="font-code-sm text-code-sm text-on-surface-variant break-all leading-snug mt-0.5">staging-auth.internal-corp.dev</p>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-tertiary-fixed text-on-tertiary-fixed-variant font-code-sm text-code-sm shrink-0">
+<span class="material-symbols-outlined text-[14px]">hourglass_top</span>
+<span>Waiting for verification</span>
+</span>
+</div>
+<div class="flex flex-col gap-2 pt-1 border-t border-surface-container-low">
+<div class="flex items-start gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px] mt-0.5 shrink-0">error_outline</span>
+<span>Never tested • Pending DNS TXT record confirmation</span>
+</div>
+<div class="bg-surface-container-low border border-surface-container-highest rounded-lg px-2.5 py-1.5 font-code-sm text-code-sm text-on-surface whitespace-normal break-all leading-relaxed">
+              TXT record: penloop-challenge=8fd7a2e...
+            </div>
+</div>
+<div class="pt-space-xs border-t border-surface-container-low flex justify-end">
+<a class="inline-flex items-center gap-1 min-h-[44px] px-2 -my-2.5 -mr-2 rounded-lg font-body-sm text-body-sm font-semibold text-primary hover:text-secondary hover:bg-primary-fixed/20 transition-colors" href="#">
+<span>Complete Verification</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</article>
+</section>
+<!-- 6. Onboarding Pattern Reference Card -->
+<section class="bg-surface-container-low border border-surface-container-highest rounded-[16px] p-space-md flex flex-col gap-space-md">
+<div class="flex items-start justify-between gap-space-sm">
+<div>
+<span class="font-code-sm text-code-sm uppercase tracking-wider text-on-surface-variant">Onboarding Pattern Reference</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Zero-state experience preview</p>
+</div>
+</div>
+<button aria-controls="empty-preview" aria-expanded="false" class="min-h-[44px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-lowest border border-surface-container-highest font-body-sm text-body-sm font-medium text-on-surface w-fit hover:bg-surface-container transition-colors" id="empty-toggle" type="button">
+<span class="material-symbols-outlined text-[16px] text-primary">visibility</span>
+<span id="empty-toggle-text">Toggle empty view demo</span>
+</button>
+<!-- Empty-state preview -->
+<div class="hidden bg-surface-container-lowest border border-surface-container-highest rounded-xl p-space-md flex flex-col items-center text-center gap-space-sm" id="empty-preview">
+<div class="w-11 h-11 rounded-xl bg-primary-fixed flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined text-[22px]">shield</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">No websites added yet</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Add your first domain to prove ownership through DNS confirmation and schedule your first authorized continuous penetration test.
+          </p>
+<button class="w-full min-h-[44px] inline-flex items-center justify-center mt-1 py-2.5 px-4 rounded-lg bg-primary text-on-primary font-body-sm text-body-sm font-medium gap-space-sm hover:bg-secondary active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Add your first website</span>
+</button>
+<div class="flex flex-wrap items-center justify-center gap-space-sm pt-space-xs">
+<span class="inline-flex items-center gap-1 font-code-sm text-code-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px] text-primary">check</span>
+<span>Non-destructive</span>
+</span>
+<span class="inline-flex items-center gap-1 font-code-sm text-code-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px] text-primary">check</span>
+<span>DNS TXT Verified</span>
+</span>
+<span class="inline-flex items-center gap-1 font-code-sm text-code-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px] text-primary">check</span>
+<span>Audit-ready</span>
+</span>
+</div>
+</div>
+</section>
+</main>
+<!-- 7. Footer (compact, stacked) -->
+<footer class="bg-surface-container-low px-margin-mobile py-space-xl flex flex-col gap-space-md">
+<div class="flex items-center gap-space-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-primary inline-block"></span>
+<span class="font-headline-sm text-headline-sm text-on-surface">PenLoop</span>
+</div>
+<div class="flex flex-wrap items-center gap-x-space-md gap-y-0">
+<a class="inline-flex items-center min-h-[44px] font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">How it Works</a>
+<a class="inline-flex items-center min-h-[44px] font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Rules of Engagement</a>
+<a class="inline-flex items-center min-h-[44px] font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy &amp; Security</a>
+<a class="inline-flex items-center min-h-[44px] font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Documentation</a>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+        © 2025 PenLoop Security Inc. Continuous verification without noise.
+      </p>
+<div class="flex items-center gap-2 pt-space-xs">
+<span class="w-2 h-2 rounded-full bg-primary inline-block"></span>
+<span class="font-code-sm text-code-sm text-on-surface">Engine v2.4 Operational</span>
+</div>
+</footer>
+</div>
+<script>
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileNav = document.getElementById('mobile-nav');
+    menuToggle.addEventListener('click', () => {
+      const isHidden = mobileNav.classList.toggle('hidden');
+      menuToggle.setAttribute('aria-expanded', String(!isHidden));
+    });
+
+    const websiteSearch = document.getElementById('website-search');
+    const websiteCards = document.querySelectorAll('.website-card');
+    const visibleCounter = document.getElementById('visible-counter');
+    websiteSearch.addEventListener('input', () => {
+      const term = websiteSearch.value.trim().toLowerCase();
+      let count = 0;
+      websiteCards.forEach((card) => {
+        if (card.textContent.toLowerCase().includes(term)) {
+          card.classList.remove('hidden');
+          count += 1;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+      visibleCounter.textContent = String(count);
+    });
+
+    const emptyToggle = document.getElementById('empty-toggle');
+    const emptyToggleText = document.getElementById('empty-toggle-text');
+    const emptyPreview = document.getElementById('empty-preview');
+    const websiteList = document.getElementById('website-list');
+    let showingEmpty = false;
+    emptyToggle.addEventListener('click', () => {
+      showingEmpty = !showingEmpty;
+      if (showingEmpty) {
+        emptyPreview.classList.remove('hidden');
+        websiteList.classList.add('hidden');
+        emptyToggleText.textContent = 'Restore active website list';
+        emptyToggle.setAttribute('aria-expanded', 'true');
+        emptyPreview.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        emptyPreview.classList.add('hidden');
+        websiteList.classList.remove('hidden');
+        emptyToggleText.textContent = 'Toggle empty view demo';
+        emptyToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  </script>
+</body></html>

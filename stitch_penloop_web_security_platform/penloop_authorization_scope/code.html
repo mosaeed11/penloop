@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>PenLoop — Continuous Web Penetration Testing</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-tertiary-fixed":"#131b2e","tertiary-fixed-dim":"#bec6e0","on-primary-fixed-variant":"#005049","secondary-container":"#99efe5","primary-fixed":"#89f5e7","secondary":"#006a63","surface-container-high":"#e6e8ea","on-surface-variant":"#3d4947","on-error":"#ffffff","on-tertiary-fixed-variant":"#3f465c","inverse-surface":"#2d3133","on-primary-container":"#f4fffc","surface-container":"#eceef0","surface-dim":"#d8dadc","background":"#f7f9fb","on-primary-fixed":"#00201d","tertiary-container":"#6c748b","on-secondary-container":"#006f67","surface-container-lowest":"#ffffff","on-secondary-fixed":"#00201d","on-background":"#191c1e","secondary-fixed-dim":"#80d5cb","on-primary":"#ffffff","primary":"#00685f","outline":"#6d7a77","surface-variant":"#e0e3e5","on-tertiary":"#ffffff","inverse-primary":"#6bd8cb","error":"#ba1a1a","tertiary-fixed":"#dae2fd","surface-container-highest":"#e0e3e5","on-surface":"#191c1e","surface":"#f7f9fb","primary-fixed-dim":"#6bd8cb","surface-container-low":"#f2f4f6","secondary-fixed":"#9cf2e8","on-secondary-fixed-variant":"#00504a","inverse-on-surface":"#eff1f3","primary-container":"#008378","tertiary":"#545c72","outline-variant":"#bcc9c6","surface-bright":"#f7f9fb","on-tertiary-container":"#fefcff","surface-tint":"#006a61","error-container":"#ffdad6","on-error-container":"#93000a","on-secondary":"#ffffff"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"gutter":"1.5rem","space-md":"1rem","space-sm":"0.5rem","space-2xl":"4rem","space-xl":"2.5rem","space-xs":"0.25rem","margin":"2.5rem","margin-mobile":"1rem","space-lg":"1.5rem","gutter-mobile":"1rem"},fontFamily:{"label-caps":["Inter"],"headline-sm":["Plus Jakarta Sans"],"code-md":["JetBrains Mono"],"headline-lg-mobile":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"display-lg":["Plus Jakarta Sans"],"code-sm":["JetBrains Mono"],"body-sm":["Inter"],"body-md":["Inter"],"headline-lg":["Plus Jakarta Sans"],"body-lg":["Inter"]},fontSize:{"label-caps":["0.6875rem",{"lineHeight":"1rem","letterSpacing":"0.05em","fontWeight":"600"}],"headline-sm":["1.125rem",{"lineHeight":"1.625rem","letterSpacing":"-0.01em","fontWeight":"600"}],"code-md":["0.875rem",{"lineHeight":"1.375rem","letterSpacing":"-0.01em","fontWeight":"500"}],"headline-lg-mobile":["1.5rem",{"lineHeight":"2rem","letterSpacing":"-0.015em","fontWeight":"600"}],"headline-md":["1.5rem",{"lineHeight":"2rem","letterSpacing":"-0.015em","fontWeight":"600"}],"display-lg":["3rem",{"lineHeight":"3.5rem","letterSpacing":"-0.025em","fontWeight":"700"}],"code-sm":["0.75rem",{"lineHeight":"1.125rem","letterSpacing":"0em","fontWeight":"500"}],"body-sm":["0.8125rem",{"lineHeight":"1.25rem","letterSpacing":"0.01em","fontWeight":"400"}],"body-md":["0.9375rem",{"lineHeight":"1.5rem","letterSpacing":"0em","fontWeight":"400"}],"headline-lg":["2rem",{"lineHeight":"2.5rem","letterSpacing":"-0.02em","fontWeight":"600"}],"body-lg":["1.125rem",{"lineHeight":"1.75rem","letterSpacing":"0em","fontWeight":"400"}]}}}};</script></head><body class="bg-background font-body-md text-body-md text-on-surface antialiased min-h-screen flex flex-col"><header class="fixed top-0 inset-x-0 z-50 bg-surface-container-lowest/90 backdrop-blur-md border-b border-surface-container shadow-[0_1px_3px_0_rgba(15,23,42,0.03)]"><div class="h-16 max-w-5xl mx-auto px-gutter flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-xl"><a class="flex items-center gap-1.5 focus:outline-none" data-path="home" href="#"><span class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">PenLoop</span><span class="w-2 h-2 rounded-full bg-primary inline-block"></span></a><nav class="hidden md:flex items-center gap-space-lg" data-active-classes="text-primary font-semibold"><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="how-it-works" href="#">How it works</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="features" href="#">Features</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="pricing" href="#">Pricing</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="documentation" href="#">Docs</a></nav></div><div class="flex items-center gap-space-md"><a class="hidden sm:inline-block font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface px-space-sm py-1.5 transition-colors" data-path="sign-in" href="#">Sign In</a><a class="inline-flex items-center justify-center font-body-sm text-body-sm bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container px-space-md py-2 rounded-lg transition-colors font-medium shadow-[0_1px_2px_rgba(0,0,0,0.05)]" data-path="target-onboarding" href="#">Get Started</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-space-xs"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 w-full pt-16 bg-background"><div class="flex flex-col w-full">
+<div class="w-full max-w-2xl mx-auto px-gutter py-space-xl flex flex-col gap-space-lg">
+<!-- Top Action / Context Breadcrumb -->
+<nav aria-label="Breadcrumb" class="flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm">
+<a class="flex items-center gap-1 hover:text-primary transition-colors font-medium" data-path="dashboard" href="#">
+<span class="material-symbols-outlined text-[16px] text-tertiary">arrow_back</span>
+        My Websites
+      </a>
+<span class="text-tertiary">/</span>
+<span class="font-code-sm text-code-sm bg-surface-container-high px-2 py-0.5 rounded text-on-surface">app.acme.com</span>
+<span class="text-tertiary">/</span>
+<span class="text-on-surface font-medium">Setup</span>
+</nav>
+<!-- Header Section -->
+<header class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-2">
+<span class="h-2 w-2 rounded-full bg-secondary"></span>
+<span class="font-label-caps text-label-caps uppercase text-secondary tracking-wider font-semibold">Step 3 of 3 • Legal Protocol</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface font-semibold tracking-tight">Define Scope &amp; Authorize Testing</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        Set explicit boundaries for security testing. PenLoop strictly honors this scope and automatically drops any traffic outside defined rules.
+      </p>
+</header>
+<!-- Configuration Form Container -->
+<form class="flex flex-col gap-space-xl" id="scope-auth-form" onsubmit="event.preventDefault(); handleAuthorize();">
+<!-- Section 1: Scope Definition -->
+<section class="bg-surface-container-lowest p-space-lg rounded-xl shadow-[0_1px_3px_0_rgba(15,23,42,0.03)] flex flex-col gap-space-md">
+<div class="flex items-start justify-between">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">1. Scope Definition</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Specify target URIs and wildcard boundaries permitted for continuous discovery.</p>
+</div>
+<span class="material-symbols-outlined text-primary text-[20px]">filter_center_focus</span>
+</div>
+<!-- Included in scope -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<label class="font-label-caps text-label-caps uppercase text-on-surface font-semibold tracking-wide flex items-center gap-1.5" for="included-scope">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+              Included in Scope
+            </label>
+<span class="font-code-sm text-code-sm text-tertiary">Exact matches or wildcard (*) syntax</span>
+</div>
+<div class="relative">
+<textarea class="w-full bg-surface-container-low text-on-surface font-code-md text-code-md p-3 rounded-lg focus:outline-none focus:bg-surface-container-lowest shadow-sm resize-none transition-colors" id="included-scope" placeholder="https://app.acme.com/*
+https://api.acme.com/v1/*" rows="3">https://app.acme.com/*
+https://api.acme.com/v1/*</textarea>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">All endpoints, HTTP verbs, and static sub-paths matching these masks will be evaluated.</p>
+</div>
+<!-- Excluded from scope -->
+<div class="flex flex-col gap-1.5 pt-2">
+<div class="flex items-center justify-between">
+<label class="font-label-caps text-label-caps uppercase text-error font-semibold tracking-wide flex items-center gap-1.5" for="excluded-scope">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+              Excluded from Scope (Hard Denylist)
+            </label>
+<span class="font-code-sm text-code-sm text-tertiary">Strict zero-packet bypass</span>
+</div>
+<div class="relative">
+<textarea class="w-full bg-surface-container-low text-on-surface font-code-md text-code-md p-3 rounded-lg focus:outline-none focus:bg-surface-container-lowest shadow-sm resize-none transition-colors" id="excluded-scope" placeholder="https://app.acme.com/billing/*
+https://app.acme.com/auth/reset-password
+Destructive load testing" rows="3">https://app.acme.com/billing/*
+https://app.acme.com/auth/reset-password
+Destructive load testing</textarea>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Engines automatically terminate and redact any requests matching these routes or test types.</p>
+</div>
+</section>
+<!-- Section 2: Test Level Selection -->
+<section class="bg-surface-container-lowest p-space-lg rounded-xl shadow-[0_1px_3px_0_rgba(15,23,42,0.03)] flex flex-col gap-space-md">
+<div class="flex items-start justify-between">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">2. Test Level Selection</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Select probe depth and testing aggression profile.</p>
+</div>
+<span class="material-symbols-outlined text-primary text-[20px]">tune</span>
+</div>
+<div aria-label="Testing Level" class="grid grid-cols-1 md:grid-cols-2 gap-space-md" role="radiogroup">
+<!-- Basic Option -->
+<label class="relative flex flex-col p-4 rounded-lg cursor-pointer bg-surface-container-low hover:bg-surface-container transition-all" id="label-tier-basic">
+<div class="flex items-center justify-between mb-2">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Basic</span>
+<input class="w-4 h-4 text-primary focus:ring-0 accent-primary" name="testing-level" onchange="updateTierVisuals(this)" type="radio" value="basic"/>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-3 flex-1">
+              Non-invasive OWASP Top 10 web discovery. Zero service disruption, benign safe checks, and passive header audits.
+            </p>
+<div class="flex items-center gap-1.5 pt-2">
+<span class="font-label-caps text-label-caps text-secondary bg-surface-container-highest px-2 py-0.5 rounded">Passive / Safe</span>
+<span class="font-code-sm text-code-sm text-tertiary">Max 2 req/sec</span>
+</div>
+</label>
+<!-- Advanced Option (Default Active) -->
+<label class="relative flex flex-col p-4 rounded-lg cursor-pointer bg-secondary-container/30 hover:bg-secondary-container/40 transition-all" id="label-tier-advanced">
+<div class="flex items-center justify-between mb-2">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold flex items-center gap-2">
+                Advanced
+                <span class="w-1.5 h-1.5 rounded-full bg-primary inline-block"></span>
+</span>
+<input checked="" class="w-4 h-4 text-primary focus:ring-0 accent-primary" name="testing-level" onchange="updateTierVisuals(this)" type="radio" value="advanced"/>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-3 flex-1">
+              Deep API logic and authenticated workflow fuzzing within strictly bounded thresholds. Includes IDOR &amp; SSRF validation.
+            </p>
+<div class="flex items-center gap-1.5 pt-2">
+<span class="font-label-caps text-label-caps text-primary bg-primary-fixed px-2 py-0.5 rounded font-semibold">Active Fuzzing</span>
+<span class="font-code-sm text-code-sm text-tertiary">Max 8 req/sec</span>
+</div>
+</label>
+</div>
+</section>
+<!-- Section 3: Authorization Expiry Date -->
+<section class="bg-surface-container-lowest p-space-lg rounded-xl shadow-[0_1px_3px_0_rgba(15,23,42,0.03)] flex flex-col gap-space-md">
+<div class="flex items-start justify-between">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">3. Authorization Expiry</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Mandatory legal expiration window. Automated scans halt immediately upon lapse.</p>
+</div>
+<span class="material-symbols-outlined text-primary text-[20px]">calendar_today</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md items-center">
+<div class="flex flex-col gap-1">
+<label class="font-label-caps text-label-caps uppercase text-on-surface-variant font-semibold" for="expiry-preset">Preset Validity</label>
+<div class="relative">
+<select class="w-full bg-surface-container-low text-on-surface font-body-md text-body-md py-2.5 px-3 rounded-lg appearance-none cursor-pointer focus:outline-none focus:bg-surface-container-lowest" id="expiry-preset" onchange="syncExpiry(this.value)">
+<option value="90">90 Days (Quarterly Audit)</option>
+<option value="180">180 Days (Semi-annual)</option>
+<option selected="" value="365">1 Year (Standard RoE)</option>
+<option value="custom">Custom Date Range</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3 text-[18px] text-tertiary pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-caps text-label-caps uppercase text-on-surface-variant font-semibold" for="expiry-date-input">Explicit Cut-off Date</label>
+<input class="w-full bg-surface-container-low text-on-surface font-code-md text-code-md py-2 px-3 rounded-lg focus:outline-none focus:bg-surface-container-lowest" id="expiry-date-input" type="date" value="2026-04-15"/>
+</div>
+</div>
+<p class="font-code-sm text-code-sm text-tertiary flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px]">info</span>
+          Certificate validity ends April 15, 2026 at 23:59:59 UTC.
+        </p>
+</section>
+<!-- Section 4: Rules of Engagement Summary -->
+<section class="bg-surface-container-low p-space-lg rounded-xl flex flex-col gap-space-md">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">gavel</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Rules of Engagement Summary</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<div class="bg-surface-container-lowest p-3 rounded-lg flex flex-col gap-1 shadow-sm">
+<div class="flex items-center gap-1.5 text-primary">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+<span class="font-label-caps text-label-caps font-semibold uppercase">Non-Destructive</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Engine restricts injection testing to verified read-only and telemetry-safe vectors. No data purging or file drop scripts.
+            </p>
+</div>
+<div class="bg-surface-container-lowest p-3 rounded-lg flex flex-col gap-1 shadow-sm">
+<div class="flex items-center gap-1.5 text-primary">
+<span class="material-symbols-outlined text-[18px]">speed</span>
+<span class="font-label-caps text-label-caps font-semibold uppercase">Adaptive Throttle</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Real-time latency tracking. Dynamically scales down concurrency if origin RTT spikes beyond normal baseline.
+            </p>
+</div>
+<div class="bg-surface-container-lowest p-3 rounded-lg flex flex-col gap-1 shadow-sm">
+<div class="flex items-center gap-1.5 text-primary">
+<span class="material-symbols-outlined text-[18px]">pause_circle</span>
+<span class="font-label-caps text-label-caps font-semibold uppercase">Circuit Breaker</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Automatic immediate execution halt if origin returns 5 consecutive HTTP 5xx responses or unusual error rates.
+            </p>
+</div>
+</div>
+</section>
+<!-- Section 5: Important Notice Callout -->
+<aside class="bg-surface-container-high/60 p-space-md rounded-xl flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary text-[22px] mt-0.5">warning</span>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-caps text-label-caps uppercase text-on-surface font-bold tracking-wider">Scope Mutation Policy</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Any subsequent modification to domain bindings, endpoints, wildcards, or denylists will immediately invalidate this digital authorization and pause testing routines until legally re-signed by an authorized owner.
+          </p>
+</div>
+</aside>
+<!-- Section 6: Explicit Consent Checkbox -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-[0_1px_3px_0_rgba(15,23,42,0.03)] flex flex-col gap-2">
+<label class="flex items-start gap-3 cursor-pointer group">
+<input class="mt-1 w-4 h-4 text-primary rounded focus:ring-0 accent-primary cursor-pointer" id="legal-consent-checkbox" onchange="toggleSubmitState(this.checked)" required="" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-on-surface font-medium select-none group-hover:text-primary transition-colors">
+              I confirm that I am authorized to permit continuous penetration testing on these assets and agree to the specified scope and rules of engagement.
+            </span>
+<span class="font-code-sm text-code-sm text-tertiary mt-0.5">
+              Digital signature recorded via authenticated session • SHA-256 Scope Hash generated on commit
+            </span>
+</div>
+</label>
+</div>
+<!-- Section 7: Action Buttons -->
+<footer class="flex flex-col sm:flex-row items-center justify-between gap-space-md pt-2">
+<a class="w-full sm:w-auto inline-flex items-center justify-center font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface px-space-md py-2.5 rounded-lg transition-colors bg-surface-container hover:bg-surface-container-high font-medium text-center" data-path="target-verification" href="#">
+          ← Back to DNS Validation
+        </a>
+<div class="flex items-center gap-space-sm w-full sm:w-auto">
+<button class="w-full sm:w-auto inline-flex items-center justify-center gap-2 font-body-md text-body-md bg-primary text-on-primary hover:bg-primary-container px-space-xl py-2.5 rounded-lg transition-all font-medium shadow-sm disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-primary" disabled="" id="submit-auth-btn" type="submit">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+            Save &amp; Authorize Testing
+          </button>
+</div>
+</footer>
+<!-- Confirmation Toast Placeholder (Interactive State) -->
+<div class="hidden p-space-md rounded-lg bg-surface-container-lowest text-on-surface shadow-md flex items-center justify-between" id="status-toast">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-code-md text-code-md font-medium text-primary">Scope cryptographic signature committed. Engine armed.</span>
+</div>
+<span class="font-code-sm text-code-sm text-tertiary">Job ID: #PL-89201</span>
+</div>
+</form>
+</div>
+</div>
+<script>
+  function updateTierVisuals(radio) {
+    const basicLabel = document.getElementById('label-tier-basic');
+    const advLabel = document.getElementById('label-tier-advanced');
+    if (radio.value === 'basic') {
+      basicLabel.className = 'relative flex flex-col p-4 rounded-lg cursor-pointer bg-secondary-container/30 hover:bg-secondary-container/40 transition-all';
+      advLabel.className = 'relative flex flex-col p-4 rounded-lg cursor-pointer bg-surface-container-low hover:bg-surface-container transition-all';
+    } else {
+      advLabel.className = 'relative flex flex-col p-4 rounded-lg cursor-pointer bg-secondary-container/30 hover:bg-secondary-container/40 transition-all';
+      basicLabel.className = 'relative flex flex-col p-4 rounded-lg cursor-pointer bg-surface-container-low hover:bg-surface-container transition-all';
+    }
+  }
+
+  function syncExpiry(val) {
+    const dateInput = document.getElementById('expiry-date-input');
+    if (val === 'custom') {
+      dateInput.focus();
+      return;
+    }
+    const days = parseInt(val, 10);
+    const date = new Date();
+    date.setDate(date.getDate() + days);
+    dateInput.value = date.toISOString().split('T')[0];
+  }
+
+  function toggleSubmitState(isChecked) {
+    const btn = document.getElementById('submit-auth-btn');
+    if (isChecked) {
+      btn.removeAttribute('disabled');
+    } else {
+      btn.setAttribute('disabled', 'true');
+    }
+  }
+
+  function handleAuthorize() {
+    const btn = document.getElementById('submit-auth-btn');
+    const toast = document.getElementById('status-toast');
+    btn.innerHTML = '<span class="material-symbols-outlined text-[18px] animate-spin">refresh</span> Signing &amp; Locking Scope...';
+    btn.setAttribute('disabled', 'true');
+
+    setTimeout(() => {
+      btn.innerHTML = '<span class="material-symbols-outlined text-[18px]">check_circle</span> Scope Signed &amp; Active';
+      btn.classList.remove('bg-primary');
+      btn.classList.add('bg-secondary');
+      if (toast) {
+        toast.classList.remove('hidden');
+      }
+    }, 700);
+  }
+</script></main><footer class="w-full bg-surface-container-lowest border-t border-surface-container mt-auto"><div class="max-w-5xl mx-auto px-gutter py-space-xl"><div class="flex flex-col sm:flex-row items-center justify-between gap-space-md pb-space-lg border-b border-surface-container-low"><div class="flex items-center gap-1.5"><span class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">PenLoop</span><span class="w-1.5 h-1.5 rounded-full bg-primary inline-block"></span></div><nav class="flex flex-wrap items-center justify-center gap-space-lg" data-active-classes="text-primary font-semibold"><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="how-it-works" href="#">How it Works</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="rules-of-engagement" href="#">Rules of Engagement</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="privacy-and-security" href="#">Privacy &amp; Security</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="documentation" href="#">Documentation</a></nav></div><div class="pt-space-md flex flex-col sm:flex-row items-center justify-between gap-space-sm text-center sm:text-left"><p class="font-body-sm text-body-sm text-tertiary">© 2025 PenLoop Security Inc. Continuous verification without noise.</p><div class="flex items-center gap-space-md"><span class="font-code-sm text-code-sm text-tertiary flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-secondary inline-block"></span>Engine v2.4 Operational</span></div></div></div></footer></body></html>

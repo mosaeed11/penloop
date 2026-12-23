@@ -1,0 +1,32 @@
+# ==============================================================================
+# ملف إعدادات مشروع Flutter (PenLoop Mobile)
+# يحتوي على المكتبات الأساسية المعتمدة للفريق:
+# - flutter_bloc / equatable: لإدارة الحالة باستخدام Cubit
+# - dio: للاتصال بـ .NET Backend API
+# - go_router: للتنقل بين الشاشات الـ 17 (Routing)
+# - flutter_secure_storage: لحفظ JWT Token و Refresh Token بأمان
+# - google_fonts: لخطوط التصميم (Plus Jakarta Sans, Inter, JetBrains Mono)
+# ==============================================================================
+name: penloop_mobile
+description: PenLoop Continuous Authorized Web Penetration Testing Mobile App
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_bloc: ^8.1.6
+  equatable: ^2.0.5
+  dio: ^5.7.0
+  go_router: ^14.2.7
+  flutter_secure_storage: ^9.2.2
+  google_fonts: ^6.2.1
+  get_it: ^8.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0

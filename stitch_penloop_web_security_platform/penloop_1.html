@@ -1,0 +1,324 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>خريطة صفحات PenLoop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: one org-chart tree per user role (right-to-left, root on the right), followed by a card per page that names its parent page. */
+:root{
+  --bg:#EEF1F4; --surface:#FFFFFF; --ink:#12202E; --muted:#54657A; --line:#D3DAE1; --edge:#9AA9B8;
+  --pub-s:#3F5B78; --pub-i:#FFFFFF; --pub-t:#E3EAF2;
+  --cli-s:#0F766E; --cli-i:#FFFFFF; --cli-t:#DDF1EE;
+  --exp-s:#6D4AA8; --exp-i:#FFFFFF; --exp-t:#EAE4F4;
+  --adm-s:#B4432B; --adm-i:#FFFFFF; --adm-t:#F7E3DD;
+  --f-body:'IBM Plex Sans Arabic',system-ui,'Segoe UI',Tahoma,sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1620; --surface:#17212D; --ink:#E8EEF4; --muted:#94A5B6; --line:#2A394A; --edge:#4A5D72;
+    --pub-s:#8FB0D3; --pub-i:#0E1822; --pub-t:#1E2C3B;
+    --cli-s:#3CC2B2; --cli-i:#04211D; --cli-t:#14302E;
+    --exp-s:#B59BE3; --exp-i:#1B1030; --exp-t:#2A2040;
+    --adm-s:#EE8A70; --adm-i:#2B0D05; --adm-t:#3A211B;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1620; --surface:#17212D; --ink:#E8EEF4; --muted:#94A5B6; --line:#2A394A; --edge:#4A5D72;
+  --pub-s:#8FB0D3; --pub-i:#0E1822; --pub-t:#1E2C3B;
+  --cli-s:#3CC2B2; --cli-i:#04211D; --cli-t:#14302E;
+  --exp-s:#B59BE3; --exp-i:#1B1030; --exp-t:#2A2040;
+  --adm-s:#EE8A70; --adm-i:#2B0D05; --adm-t:#3A211B;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.7}
+.wrap{max-width:1160px;margin-inline:auto;padding-inline:16px;padding-block:32px 56px}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{text-wrap:balance}
+
+.top{display:grid;gap:14px;margin-bottom:28px}
+.eyebrow{font-family:var(--f-mono);font-size:.8rem;letter-spacing:.08em;color:var(--muted);direction:ltr;text-align:right}
+h1{font-size:clamp(2rem,5vw,3rem);font-weight:700;line-height:1.2}
+.lede{color:var(--muted);max-width:62ch}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;padding-block:14px;border-block:1px solid var(--line)}
+.stat{display:flex;align-items:baseline;gap:8px}
+.stat b{font-size:1.6rem;font-weight:700;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:.9rem}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;font-size:.85rem;color:var(--muted)}
+.legend i{display:inline-block;width:34px;height:16px;border-radius:5px;vertical-align:middle;margin-inline-end:8px;border:1.5px solid var(--pub-s)}
+.lg1{background:var(--pub-s)} .lg2{background:var(--pub-t)} .lg3{background:var(--surface);border-style:dashed!important}
+.jump{display:flex;flex-wrap:wrap;gap:8px}
+.jump a{padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);text-decoration:none;font-size:.9rem;font-weight:500}
+.jump a:hover{border-color:var(--muted)}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+.role{margin-top:48px}
+.r-pub{--s:var(--pub-s);--i:var(--pub-i);--t:var(--pub-t)}
+.r-cli{--s:var(--cli-s);--i:var(--cli-i);--t:var(--cli-t)}
+.r-exp{--s:var(--exp-s);--i:var(--exp-i);--t:var(--exp-t)}
+.r-adm{--s:var(--adm-s);--i:var(--adm-i);--t:var(--adm-t)}
+.role-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:16px}
+.swatch{flex:none;width:14px;height:14px;border-radius:4px;background:var(--s);margin-top:.6em}
+.role-head h2{font-size:1.5rem;font-weight:600;line-height:1.4}
+.role-head p{color:var(--muted);max-width:66ch}
+.count{margin-inline-start:auto;flex:none;font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hint{font-size:.8rem;color:var(--muted);margin:0 2px 8px}
+.tree{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px 20px}
+.tree svg{display:block;height:auto}
+.tree a{cursor:pointer}
+.edge{fill:none;stroke:var(--edge);stroke-width:1.5}
+.nd rect{stroke:var(--s);transition:opacity .15s}
+.nd text{font-family:var(--f-body);font-size:15px;text-anchor:middle}
+.nd.p1 rect{fill:var(--s);stroke-width:1.5}
+.nd.p1 text{fill:var(--i);font-weight:600}
+.nd.p2 rect{fill:var(--t);stroke-width:1.5}
+.nd.p2 text{fill:var(--ink);font-weight:500}
+.nd.p3 rect{fill:var(--surface);stroke-width:1.5;stroke-dasharray:5 4}
+.nd.p3 text{fill:var(--muted)}
+.nd.root rect{stroke-width:3}
+.tree a:hover rect{opacity:.82}
+.tree a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-top:18px}
+.card{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:10px;align-content:start;scroll-margin-top:16px}
+.card:target{outline:2px solid var(--s);outline-offset:2px}
+.card header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.chip{font-size:.75rem;font-weight:600;padding:2px 10px;border-radius:999px;border:1.5px solid var(--s);white-space:nowrap}
+.chip.p1{background:var(--s);color:var(--i)}
+.chip.p2{background:var(--t);color:var(--ink)}
+.chip.p3{border-style:dashed;color:var(--muted)}
+.path{font-family:var(--f-mono);font-size:.78rem;color:var(--muted);direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
+.card h3{font-size:1.08rem;font-weight:600;line-height:1.45}
+.from{font-size:.82rem;color:var(--muted)}
+.from a{text-decoration-color:var(--edge);text-underline-offset:3px}
+.card dl{margin:0;display:grid;gap:8px}
+.card dt{font-size:.78rem;font-weight:600;color:var(--s)}
+.card dd{margin:0;font-size:.9rem}
+
+.notes{margin-top:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px}
+.notes h2{font-size:1.3rem;font-weight:600;margin-bottom:12px}
+.notes ul,.notes ol{margin:0;padding-inline-start:1.3em;display:grid;gap:10px}
+.notes li{max-width:62ch}
+.notes b{font-weight:600}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap" dir="rtl" lang="ar">
+  <header class="top">
+    <div class="eyebrow">PENLOOP / SITEMAP</div>
+    <h1>خريطة صفحات PenLoop</h1>
+    <p class="lede">كل صفحة تتفرع من الصفحة التي يصل منها المستخدم إليها. الشجرة مقسمة حسب نوع المستخدم، وتحت كل شجرة بطاقة لكل صفحة تشرح الغرض والمحتوى وما يفعله الـ backend. اضغط على أي مربع للانتقال إلى بطاقته.</p>
+    <div class="stats" id="stats"></div>
+    <div class="legend">
+      <span><i class="lg1"></i>لازم في الـ MVP</span>
+      <span><i class="lg2"></i>يفضل</span>
+      <span><i class="lg3"></i>يتأجل لما بعد التخرج</span>
+    </div>
+    <nav class="jump" id="jump" aria-label="أنواع المستخدمين"></nav>
+  </header>
+  <main id="roles"></main>
+
+  <section class="notes">
+    <div>
+      <h2>قرارات في التحليل</h2>
+      <ul>
+        <li><b>دمج الـ Profile مع المشاريع.</b> المشاريع الجارية والمنتهية وتحميل التقارير كلها تحت «المشاريع». صفحة الحساب للإعدادات والأمان فقط.</li>
+        <li><b>فحص الـ IPs مؤجل.</b> سجل DNS TXT يثبت ملكية دومين ولا يثبت ملكية IP، فيحتاج طريقة تحقق أخرى.</li>
+        <li><b>الأدمن بدون Shell.</b> يراقب الـ workers وينفذ أوامر محددة فقط (إيقاف scan، إعادة تشغيل worker)، حتى لا تصبح لوحة الأدمن أخطر نقطة في المنصة.</li>
+        <li><b>دور الخبير مضاف.</b> هو من يستلم الـ Assessment Package ويكمل منه، فيحتاج واجهة خاصة.</li>
+        <li><b>التحقق والتصريح قبل زر Scan.</b> الواجهة تخفي الزر، والـ backend يرفض الطلب حتى لو أُرسل مباشرة.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>ترتيب البناء المقترح</h2>
+      <ol>
+        <li>التسجيل وتسجيل الدخول والمشاريع.</li>
+        <li>التحقق من الدومين والتصريح والـ Scope.</li>
+        <li>بدء الـ Scan وصفحة التقدم.</li>
+        <li>قائمة الثغرات وتفاصيلها.</li>
+        <li>المقارنة والـ Regression، ثم التقرير.</li>
+        <li>لوحة الأدمن، ثم واجهة الخبير.</li>
+      </ol>
+    </div>
+  </section>
+</div>
+
+<script>
+function N(id,t,p,path,why,shows,be,kids,n){return {id:id,t:t,n:n||t,p:p,path:path,why:why,shows:shows,be:be,kids:kids||[]};}
+
+var ROLES=[
+{k:'pub',name:'الزائر',title:'الموقع العام',desc:'صفحات يراها أي شخص قبل تسجيل الدخول. هدفها شرح الفكرة وإقناع الزائر بالتسجيل.',nocard:true,
+ tree:{id:'pub',t:'الموقع العام',p:1,kids:[
+  N('landing','الصفحة الرئيسية',2,'/','تشرح ما تفعله PenLoop ولماذا، وأهم مميزاتها.','المشكلة، دورة الحياة (اكتشاف، إصلاح، إعادة اختبار)، أهم المميزات، زر «ابدأ».','صفحة ثابتة بدون اتصال بقاعدة البيانات.',[
+    N('how','المميزات وطريقة العمل',2,'/how-it-works','تشرح المسار من إثبات الدومين إلى التقرير.','الخطوات: إثبات الدومين، التصريح، الـ Scan، المقارنة. وما يميز PenLoop عن الـ scanner العادي.','صفحة ثابتة.'),
+    N('plansPub','الخطط والأسعار',2,'/plans','مقارنة الخطط الثلاث.','Basic وAdvanced وExpert/Hybrid وما تشمله كل خطة.','بيانات ثابتة في الـ MVP، بدون دفع.'),
+    N('legal','سياسة الاستخدام والتصريح',2,'/legal','توضح أن الاختبار لا يبدأ إلا بعد إثبات الملكية وتصريح صريح.','شروط الاستخدام، قواعد الاشتباك (Rules of Engagement)، الخصوصية.','رقم إصدار السياسة يُسجل مع كل تصريح.')
+  ]),
+  N('login','تسجيل الدخول',1,'/login','دخول المستخدم إلى لوحته حسب دوره.','البريد وكلمة المرور، والتحقق بخطوتين (MFA) إن كان مفعلاً.','Sanctum للـ token، وحد لعدد المحاولات (rate limiting)، وتسجيل محاولات الدخول.',[
+    N('forgot','استعادة كلمة المرور',2,'/forgot-password','إعادة ضبط كلمة المرور عبر البريد.','حقل البريد ورسالة تأكيد عامة لا تكشف هل الحساب موجود.','رابط مؤقت بصلاحية قصيرة.')
+  ]),
+  N('register','إنشاء حساب',1,'/register','إنشاء مستخدم ومنظمة جديدة.','الاسم، البريد، كلمة المرور، اسم المنظمة، الموافقة على سياسة الاستخدام.','ينشئ User وOrganization ويعزل بيانات كل منظمة عن غيرها.')
+ ]}},
+
+{k:'cli',name:'العميل',title:'لوحة العميل',desc:'قلب المنصة. هنا يمر العميل بالمسار كاملاً: دومين، تحقق، تصريح، scan، نتائج، مقارنة، تقرير.',
+ tree:N('cli','لوحة العميل',1,'/app','أول شاشة بعد الدخول، وتلخص الحالة الأمنية لكل المشاريع.','عدد الثغرات حسب الخطورة، آخر scan، الجديد والمصلح والـ Regression، المشاريع النشطة، زر «اختبار جديد».','يجمع آخر نتيجة لكل مشروع داخل منظمة المستخدم فقط.',[
+  N('projects','المشاريع',1,'/app/projects','قائمة كل الدومينات مع حالتها، الجارية والمنتهية.','اسم المشروع، الدومين، حالة التحقق، حالة آخر scan، وزر فتح المشروع.','Policy تمنع رؤية مشاريع منظمة أخرى.',[
+    N('newproj','إضافة مشروع',1,'/app/projects/new','تسجيل دومين جديد لاختباره.','اسم المشروع، الدومين، ملاحظات.','ينشئ Project وحالة الدومين «غير مُتحقق منه».'),
+    N('proj','تفاصيل المشروع',1,'/app/projects/:id','الصفحة المركزية التي تتفرع منها كل خطوات المشروع.','حالة الدومين، التصريح الحالي، الـ Scope، آخر scan، خط زمني لتطور الأمان.','تجمع بيانات المشروع وتعرض الخطوة التالية المسموحة فقط.',[
+      N('verify','التحقق من الدومين',1,'/app/projects/:id/verify','إثبات تحكم العميل في الدومين.','سجل TXT المطلوب مع زر نسخ، زر «تحقق الآن»، حالة التحقق.','يولّد token ويستعلم DNS، ويسجل النتيجة في Audit Log.','','التحقق من الدومين (DNS TXT)'),
+      N('authz','التصريح والـ Scope',1,'/app/projects/:id/authorization','التصريح الصريح بالاختبار وتحديد المسموح.','الأصول داخل النطاق وخارجه، ملف الاختبار (Basic/Advanced)، قواعد الاشتباك، تاريخ الانتهاء، قبول صريح.','يخزن التصريح بالمستخدم والوقت ونسخة السياسة. أي تغيير في الـ Scope يلغيه حتى إعادة التصريح.'),
+      N('scan','بدء Scan',1,'/app/projects/:id/scans/new','تشغيل اختبار جديد.','اختيار الملف، ملخص التصريح والـ Scope، زر «ابدأ».','يفحص التصريح والـ Scope والاشتراك قبل إنشاء أي job، ويرفض الطلب مع سبب واضح.',[
+        N('progress','تقدم الـ Scan',1,'/app/scans/:id','متابعة الـ scan أثناء التنفيذ.','المراحل: Recon، Enumeration، Testing، Reporting، مع حالة كل مرحلة وزر إلغاء.','تعرض حالة الـ State machine، وتتحدث دورياً (polling).')
+      ]),
+      N('history','سجل الـ Scans',1,'/app/projects/:id/scans','تاريخ كل الاختبارات على المشروع.','جدول: التاريخ، إصدار الـ Methodology، عدد الثغرات حسب الخطورة، اتجاه التغير.','أول scan يصبح الـ Baseline.',[
+        N('result','نتيجة Scan',1,'/app/scans/:id/result','ملخص scan واحد وما تغير عن السابق.','تقسيم الخطورة، الجديد والمصلح، روابط للثغرات والمقارنة والتقرير.','يقرأ نتائج الـ Finding Engine لهذا الـ scan.',[
+          N('findings','قائمة الثغرات',1,'/app/scans/:id/findings','عرض كل الثغرات مع فلترة.','جدول بفلاتر الخطورة والحالة (New, Fixed, Persistent, Reopened, Regression) والـ endpoint.','تجلب الثغرات من الـ scan مرتبة حسب الأولوية.',[
+            N('finding','تفاصيل ثغرة',1,'/app/findings/:id','كل ما يحتاجه المطور لفهم الثغرة وإصلاحها.','الأصل والـ endpoint والـ parameter، الـ Evidence، الأثر، خطوات الإصلاح، تاريخ الثغرة عبر الـ scans.','الـ Evidence مقنّع من الأسرار والبيانات الشخصية قبل العرض.')
+          ]),
+          N('compare','المقارنة والـ Regression',1,'/app/projects/:id/compare','أهم صفحة تميز PenLoop عن أي scanner.','New, Fixed, Persistent, Reopened, Regression جنباً إلى جنب، مع رسم لتطور الخطورة.','الـ Finding Engine يطابق الثغرات بالأصل والـ endpoint والـ parameter والنوع، وليس بالاسم فقط.'),
+          N('report','عارض التقرير',1,'/app/scans/:id/report','معاينة التقرير وتحميله.','التقرير التقني والتنفيذي، وزر تحميل PDF.','يولّد PDF من بيانات الـ scan، والتحميل بصلاحية المنظمة فقط.')
+        ])
+      ]),
+      N('schedule','جدولة الـ Scans',2,'/app/projects/:id/schedule','تشغيل الاختبار تلقائياً بشكل دوري.','يومي، أسبوعي، شهري، الموعد التالي، تفعيل وإيقاف.','الـ Scheduler يعيد فحص التصريح والـ Scope والاشتراك قبل كل تشغيل.'),
+      N('human','طلب خبير بشري',2,'/app/projects/:id/expert-review','تصعيد الـ scan إلى خبير لتعميق الفحص.','اختيار الـ scan، ملاحظات العميل، ما تشمله الخدمة.','ينشئ Assessment Package ويحوّل الـ scan إلى WAITING_FOR_HUMAN_REVIEW.',[
+        N('humanStatus','حالة طلب الخبير',2,'/app/expert-reviews/:id','متابعة الطلب والتواصل مع الخبير.','الحالة، رسائل بين العميل والخبير، التقرير النهائي عند جاهزيته.','يحدّث الحالة عند أي إجراء من الخبير أو الأدمن.')
+      ]),
+      N('ips','فحص الـ IPs والبنية',3,'/app/projects/:id/infrastructure','فحص منافذ وخدمات الخوادم (مؤجل).','المنافذ المفتوحة، الخدمات الضعيفة، الإعدادات الافتراضية.','يحتاج إثبات ملكية غير DNS TXT، لذلك يُؤجل بعد التخرج.')
+    ])
+  ]),
+  N('notif','الإشعارات',2,'/app/notifications','تنبيه العميل بما يهمه.','انتهاء scan، ظهور Regression، رد من الخبير.','إشعارات داخل المنصة، ويمكن ربط n8n لاحقاً للبريد وSlack.'),
+  N('billing','الخطة والاشتراك',3,'/app/billing','الخطة الحالية والترقية.','الخطة، ما تشمله، زر طلب الترقية.','عرض فقط في الـ MVP، بدون دفع حقيقي.'),
+  N('account','الحساب والأمان',2,'/app/account','إعدادات الحساب وأمانه.','البيانات الشخصية، تفعيل MFA، الجلسات النشطة، أعضاء المنظمة.','RBAC لأدوار المنظمة.')
+ ])},
+
+{k:'exp',name:'الخبير',title:'لوحة الخبير',desc:'الخبير الأمني يستلم الـ Assessment Package ويكمل من حيث توقفت الأتمتة بدل أن يبدأ من الصفر.',
+ tree:N('exp','لوحة الخبير',2,'/expert','ملخص الطلبات المعيّنة للخبير.','عدد الطلبات المفتوحة، المواعيد، آخر نشاط.','يقرأ الطلبات المعيّنة لهذا الخبير فقط.',[
+  N('reqs','طلباتي',2,'/expert/requests','قائمة الطلبات المعيّنة وحالتها.','اسم المشروع، الـ scan، الموعد، الحالة.','لا يرى الخبير إلا الطلبات التي عيّنها له الأدمن.',[
+    N('pkg','Assessment Package',2,'/expert/requests/:id','كل ما فعلته الأتمتة في مكان واحد.','التصريح والـ Scope وقواعد الاشتباك، الأصول والـ endpoints والتقنيات، الثغرات الآلية والـ Evidence، الثغرات السابقة.','الخبير يلتزم بنفس الـ Scope، وكل دخول يُسجل في Audit Log.',[
+      N('validate','التحقق اليدوي من الثغرات',2,'/expert/requests/:id/validate','تأكيد كل ثغرة آلية أو رفضها.','لكل ثغرة: مؤكدة أو إيجابي كاذب، مع ملاحظات الخبير.','يحدّث حالة التحقق ويحفظ من أجراه.'),
+      N('addFinding','إضافة ثغرة يدوية',2,'/expert/requests/:id/findings/new','تسجيل ما اكتشفه الخبير ولم تكتشفه الأتمتة.','نفس بنية الثغرة الآلية: الأصل، الـ endpoint، الخطورة، الـ Evidence، الإصلاح، مع مرفقات.','تُحفظ كـ Finding بمصدر «يدوي» وتدخل في المقارنة لاحقاً.'),
+      N('attack','تحليل مسار الهجوم',3,'/expert/requests/:id/attack-paths','ربط عدة ثغرات في مسار واحد وتقدير أثره.','الثغرات المرتبطة، خطوات المسار، الأثر الفعلي.','نموذج بسيط في البداية، والتحليل المتقدم يتأجل.'),
+      N('final','التقرير النهائي',2,'/expert/requests/:id/report','دمج الآلي واليدوي وإرساله للعميل.','ملخص الخبير، الثغرات المؤكدة، الثغرات الجديدة، التوصيات.','يولّد التقرير ويحوّل الطلب إلى «مكتمل» ويُشعر العميل.')
+    ])
+  ]),
+  N('eprofile','ملف الخبير',3,'/expert/profile','بيانات الخبير وتخصصاته.','الاسم، الخبرات، التوفر.','بيانات بسيطة، ولا حاجة لسوق خبراء في الـ MVP.')
+ ])},
+
+{k:'adm',name:'الأدمن',title:'لوحة الأدمن',desc:'تشغيل المنصة نفسها: مراقبة الـ workers، إدارة الـ Methodology، تعيين الخبراء، ومراجعة سجل التدقيق.',
+ tree:N('adm','نظرة عامة للأدمن',2,'/admin','حالة المنصة في شاشة واحدة.','عدد الـ scans الجارية، حالة الـ workers، الأخطاء الأخيرة.','يجمع مؤشرات من الطابور والـ workers.',[
+  N('workers','مراقبة الـ Workers',2,'/admin/workers','متابعة الأجهزة المنفذة للاختبارات واكتشاف المشاكل.','قائمة الـ workers، الحالة، الحمل، آخر نشاط.','كل worker يرسل heartbeat دورياً للـ backend.',[
+    N('wdetail','تفاصيل Worker',2,'/admin/workers/:id','تشخيص مشكلة في worker معين.','الـ scan الحالي، السجلات (logs)، الأخطاء، استهلاك الموارد.','قراءة فقط.'),
+    N('wactions','أوامر محددة',2,'/admin/workers/:id/actions','إدارة الـ worker عن بعد دون Shell.','إيقاف scan، إعادة تشغيل worker، تعطيل worker.','قائمة أوامر ثابتة مسموحة، وكل أمر يُسجل في Audit Log.')
+  ]),
+  N('queue','طابور الـ Scans',2,'/admin/scans','كل الـ scans وحالاتها.','المنتظر، الجاري، الفاشل، المكتمل، مع المنظمة والمشروع.','يعرض حالة الـ State machine لكل scan.'),
+  N('users','المستخدمون والمنظمات',2,'/admin/users','إدارة الحسابات.','قائمة المستخدمين والمنظمات، الأدوار، إيقاف حساب.','RBAC، وكل تعديل يُسجل.'),
+  N('meth','إصدارات الـ Methodology',2,'/admin/methodology','إدارة نسخ المنهجية.','الإصدارات (v1.0, v1.5...) وما أُضيف في كل إصدار.','يحدد الاختبارات الجديدة ويعرف المشاريع التي تحتاج إعادة تقييم، دون تجاوز تصريح العميل.',[
+    N('mtest','إضافة أو تعديل اختبار',2,'/admin/methodology/tests/:id','تعريف اختبار داخل المنهجية.','Test ID، الاسم، الفئة، مطابقة OWASP، الإصدار، شروط التطبيق، متطلبات الـ Evidence.','يخزن الاختبار مرتبطاً بإصدار الـ Methodology.')
+  ]),
+  N('assign','طلبات الخبراء وتعيينهم',2,'/admin/expert-requests','توزيع طلبات التصعيد على الخبراء.','الطلبات الجديدة، الخبراء المتاحون، زر «تعيين».','يعيّن الطلب لخبير ويحوّل حالته ويُشعره.'),
+  N('audit','Audit Log',2,'/admin/audit','سجل كل الأحداث الحساسة.','من فعل ماذا ومتى: التحقق من الدومين، التصريح، تغيير الـ Scope، بدء الـ scan، دخول الخبير.','سجل للإضافة فقط (append-only) لا يمكن تعديله.'),
+  N('abilling','الاشتراكات والفواتير',3,'/admin/billing','إدارة الخطط (مؤجل).','خطة كل منظمة وحالتها.','يتأجل مع الدفع الحقيقي.')
+ ])}
+];
+
+var PL={1:'لازم للـ MVP',2:'يفضل',3:'يتأجل'};
+var NW=160,NH=48,GX=30,GY=14,NS='http://www.w3.org/2000/svg';
+
+function walk(n,d,parent,list,st){
+  n.d=d;n.parent=parent;list.push(n);
+  if(n.kids.length){
+    n.kids.forEach(function(k){walk(k,d+1,n,list,st);});
+    n.y=(n.kids[0].y+n.kids[n.kids.length-1].y)/2;
+  }else{n.y=st.leaf*(NH+GY);st.leaf++;}
+  st.maxD=Math.max(st.maxD,d);
+}
+function lines(label){
+  if(label.length<=17)return [label];
+  var w=label.split(' '),best=null,bs=1e9;
+  for(var i=1;i<w.length;i++){
+    var a=w.slice(0,i).join(' '),b=w.slice(i).join(' ');
+    var s=Math.max(a.length,b.length);
+    if(s<bs){bs=s;best=[a,b];}
+  }
+  return best||[label];
+}
+function el(name,attrs){
+  var e=document.createElementNS(NS,name);
+  for(var k in attrs)e.setAttribute(k,attrs[k]);
+  return e;
+}
+function drawTree(root,hasCards){
+  var list=[],st={leaf:0,maxD:0};
+  walk(root,0,null,list,st);
+  var W=(st.maxD+1)*NW+st.maxD*GX,H=st.leaf*(NH+GY)-GY;
+  list.forEach(function(n){n.x=W-NW-n.d*(NW+GX);});
+  var svg=el('svg',{viewBox:'-2 -2 '+(W+4)+' '+(H+4),role:'img','aria-label':'شجرة الصفحات'});
+  svg.style.width='100%';
+  svg.style.maxWidth=(W+4)+'px';
+  svg.style.minWidth=Math.min(W+4,1000)+'px';
+  list.forEach(function(n){
+    if(!n.parent)return;
+    var p=n.parent,x1=p.x,y1=p.y+NH/2,x2=n.x+NW,y2=n.y+NH/2,mx=x1-GX/2;
+    svg.appendChild(el('path',{'class':'edge',d:'M'+x1+' '+y1+'H'+mx+'V'+y2+'H'+x2}));
+  });
+  list.forEach(function(n){
+    var link=hasCards&&!(n.parent===null&&n.nocard);
+    var g=el('g',{'class':'nd p'+n.p+(n.parent?'':' root')});
+    g.appendChild(el('rect',{x:n.x,y:n.y,width:NW,height:NH,rx:9}));
+    var ls=lines(n.t),t=el('text',{'xml:lang':'ar'});
+    ls.forEach(function(s,i){
+      var ty=ls.length===1?n.y+NH/2+5:n.y+NH/2+(i===0?-4:13);
+      var sp=el('tspan',{x:n.x+NW/2,y:ty});sp.textContent=s;t.appendChild(sp);
+    });
+    g.appendChild(t);
+    if(link){
+      var a=el('a',{href:'#pg-'+n.id});
+      a.appendChild(el('title',{}));
+      a.firstChild.textContent=n.t+' — '+PL[n.p];
+      a.appendChild(g);svg.appendChild(a);
+    }else{svg.appendChild(g);}
+  });
+  return {svg:svg,list:list};
+}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+
+var roles=document.getElementById('roles'),jump=document.getElementById('jump');
+var total=0,c={1:0,2:0,3:0};
+var rootFrom={cli:'بعد تسجيل الدخول كعميل',exp:'بعد تسجيل الدخول كخبير',adm:'بعد تسجيل الدخول كأدمن'};
+
+ROLES.forEach(function(r){
+  var rootNode=r.tree;
+  if(r.nocard)rootNode.nocard=true;
+  var res=drawTree(rootNode,true);
+  var pages=res.list.filter(function(n){return !(n.parent===null&&n.nocard);});
+  total+=pages.length;pages.forEach(function(n){c[n.p]++;});
+
+  var sec=document.createElement('section');
+  sec.className='role r-'+r.k;sec.id='role-'+r.k;
+  sec.innerHTML='<div class="role-head"><span class="swatch"></span><div><h2>'+esc(r.title)+' <span style="font-weight:400;color:var(--muted)">· '+esc(r.name)+'</span></h2><p>'+esc(r.desc)+'</p></div><span class="count">'+pages.length+' صفحات</span></div><p class="hint">اضغط على أي مربع للانتقال إلى بطاقته. الشجرة تُقرأ من اليمين إلى اليسار.</p>';
+  var box=document.createElement('div');box.className='tree';box.appendChild(res.svg);sec.appendChild(box);
+
+  var cards=document.createElement('div');cards.className='cards';
+  pages.forEach(function(n){
+    var from=n.parent?(n.parent.nocard&&!n.parent.parent?esc(n.parent.t):(n.parent.parent===null&&r.nocard?esc(n.parent.t):'<a href="#pg-'+n.parent.id+'">'+esc(n.parent.n||n.parent.t)+'</a>')):esc(rootFrom[r.k]||'');
+    var a=document.createElement('article');a.className='card';a.id='pg-'+n.id;
+    a.innerHTML='<header><span class="chip p'+n.p+'">'+PL[n.p]+'</span><code class="path">'+esc(n.path)+'</code></header>'+
+      '<h3>'+esc(n.n)+'</h3><p class="from">'+(n.parent?'فرع من: ':'')+from+'</p>'+
+      '<dl><div><dt>الغرض</dt><dd>'+esc(n.why)+'</dd></div><div><dt>تعرض</dt><dd>'+esc(n.shows)+'</dd></div><div><dt>الـ backend</dt><dd>'+esc(n.be)+'</dd></div></dl>';
+    cards.appendChild(a);
+  });
+  sec.appendChild(cards);roles.appendChild(sec);
+
+  var l=document.createElement('a');l.href='#role-'+r.k;l.textContent=r.name;jump.appendChild(l);
+});
+document.getElementById('stats').innerHTML=
+  '<div class="stat"><b>'+total+'</b><span>صفحة</span></div>'+
+  '<div class="stat"><b>'+c[1]+'</b><span>لازم للـ MVP</span></div>'+
+  '<div class="stat"><b>'+c[2]+'</b><span>يفضل</span></div>'+
+  '<div class="stat"><b>'+c[3]+'</b><span>يتأجل</span></div>';
+</script>
+
+</body></html>

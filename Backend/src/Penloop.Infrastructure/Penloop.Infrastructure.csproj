@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- طبقة الـ Infrastructure: تتعامل مع MySQL (Pomelo EF Core) و JWT و DNS و Background Workers -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Penloop.Domain\Penloop.Domain.csproj" />
+  </ItemGroup>
+</Project>

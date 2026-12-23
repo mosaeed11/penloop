@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PenLoop - Mobile 08 Test in Progress</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container": "#eceef0",
+            "on-tertiary-fixed": "#131b2e",
+            "on-primary-container": "#f4fffc",
+            "tertiary-fixed-dim": "#bec6e0",
+            "on-error-container": "#93000a",
+            "surface-variant": "#e0e3e5",
+            "tertiary": "#545c72",
+            "primary-fixed-dim": "#6bd8cb",
+            "outline": "#6d7a77",
+            "on-background": "#191c1e",
+            "on-surface": "#191c1e",
+            "secondary-container": "#99efe5",
+            "primary": "#00685f",
+            "on-secondary": "#ffffff",
+            "on-primary": "#ffffff",
+            "on-secondary-container": "#006f67",
+            "surface-container-high": "#e6e8ea",
+            "on-tertiary-fixed-variant": "#3f465c",
+            "surface-dim": "#d8dadc",
+            "secondary-fixed": "#9cf2e8",
+            "primary-container": "#008378",
+            "background": "#f7f9fb",
+            "surface-container-highest": "#e0e3e5",
+            "inverse-primary": "#6bd8cb",
+            "surface-container-low": "#f2f4f6",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed-variant": "#00504a",
+            "secondary-fixed-dim": "#80d5cb",
+            "on-tertiary": "#ffffff",
+            "inverse-on-surface": "#eff1f3",
+            "error": "#ba1a1a",
+            "primary-fixed": "#89f5e7",
+            "surface": "#f7f9fb",
+            "tertiary-fixed": "#dae2fd",
+            "on-error": "#ffffff",
+            "on-surface-variant": "#3d4947",
+            "on-primary-fixed": "#00201d",
+            "inverse-surface": "#2d3133",
+            "on-secondary-fixed": "#00201d",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-container": "#fefcff",
+            "on-primary-fixed-variant": "#005049",
+            "secondary": "#006a63",
+            "surface-bright": "#f7f9fb",
+            "surface-tint": "#006a61",
+            "tertiary-container": "#6c748b",
+            "outline-variant": "#bcc9c6"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "gutter-mobile": "1rem",
+            "space-lg": "1.5rem",
+            "gutter": "1.5rem",
+            "space-xl": "2.5rem",
+            "margin-mobile": "1rem",
+            "space-2xl": "4rem",
+            "space-sm": "0.5rem",
+            "margin": "2.5rem"
+          },
+          "fontFamily": {
+            "label-caps": ["Inter"],
+            "code-sm": ["JetBrains Mono"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "code-md": ["JetBrains Mono"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "label-caps": ["0.6875rem", { "lineHeight": "1rem", "letterSpacing": "0.05em", "fontWeight": "600" }],
+            "code-sm": ["0.75rem", { "lineHeight": "1.125rem", "letterSpacing": "0em", "fontWeight": "500" }],
+            "headline-lg-mobile": ["1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-lg": ["1.125rem", { "lineHeight": "1.75rem", "letterSpacing": "0em", "fontWeight": "400" }],
+            "body-md": ["0.9375rem", { "lineHeight": "1.5rem", "letterSpacing": "0em", "fontWeight": "400" }],
+            "body-sm": ["0.8125rem", { "lineHeight": "1.25rem", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "headline-md": ["1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "code-md": ["0.875rem", { "lineHeight": "1.375rem", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "display-lg": ["3rem", { "lineHeight": "3.5rem", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+            "headline-lg": ["2rem", { "lineHeight": "2.5rem", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-sm": ["1.125rem", { "lineHeight": "1.625rem", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      user-select: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<div class="w-full max-w-[390px] mx-auto min-h-screen flex flex-col bg-surface overflow-x-hidden">
+<!-- 1. Slim Top App Bar (56px) -->
+<header class="sticky top-0 z-30 flex justify-between items-center w-full min-h-14 py-1 px-margin-mobile bg-surface-container-lowest shadow-sm">
+<div class="flex items-center gap-2 min-w-0 pr-2">
+<button aria-label="Back" class="flex items-center justify-center w-11 h-11 rounded-lg text-on-surface-variant hover:bg-surface-container-low active:scale-95 transition-all duration-200 shrink-0" type="button">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+</button>
+<span class="font-body-sm text-body-sm text-on-surface-variant flex flex-wrap items-center gap-x-1 leading-tight min-w-0">
+          My Websites / <span class="text-on-surface font-medium">app.acme.com</span> / Scans
+        </span>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<span class="font-headline-sm text-headline-sm font-bold tracking-tight text-on-surface">PenLoop</span>
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col gap-space-lg px-margin-mobile py-space-lg">
+<!-- 2. Page Heading Block -->
+<section class="flex flex-col gap-2">
+<div class="flex items-center justify-between gap-2">
+<span class="font-code-sm text-code-sm uppercase tracking-wider text-on-surface-variant">
+            ACTIVE EXECUTION · CYCLE #15
+          </span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary-fixed/60 text-on-primary-fixed-variant font-label-caps text-label-caps">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+            Live
+          </span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface">
+          Test in Progress
+        </h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          PenLoop is actively assessing app.acme.com under your authorized rules of engagement. This typically takes 15–25 minutes.
+        </p>
+</section>
+<!-- 3. Progress Card -->
+<section class="bg-surface-container-lowest rounded-2xl border border-surface-variant p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-baseline justify-between flex-wrap gap-x-2 gap-y-1">
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">
+            65% Complete
+          </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">
+            Est. 8 minutes remaining
+          </span>
+</div>
+<div class="w-full h-2.5 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full transition-all duration-500" id="progress-bar-fill" style="width: 65%;"></div>
+</div>
+</section>
+<!-- 4. Current Action Card (Dark Console) -->
+<section class="bg-inverse-surface text-inverse-on-surface rounded-2xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center gap-2 text-inverse-primary">
+<span class="material-symbols-outlined text-[20px]">radar</span>
+<span class="font-label-caps text-label-caps uppercase tracking-wider">Current Action</span>
+</div>
+<p aria-live="polite" class="font-body-md text-body-md text-inverse-on-surface" id="current-action-text">
+          Currently probing authorized API endpoints for logic flaws and authorization bypasses...
+        </p>
+<div class="pt-3 border-t border-outline/30 flex flex-col gap-2">
+<div class="flex items-center justify-between gap-2">
+<span class="font-body-sm text-body-sm text-outline-variant">Target:</span>
+<span class="font-code-sm text-code-sm text-inverse-primary break-all text-right leading-relaxed">https://app.acme.com</span>
+</div>
+<div class="flex items-center justify-between gap-2">
+<span class="font-body-sm text-body-sm text-outline-variant">Engine Worker:</span>
+<span class="font-code-sm text-code-sm text-inverse-on-surface">worker-us-east-4</span>
+</div>
+</div>
+</section>
+<!-- 5. Test Methodology Pipeline Card -->
+<section class="bg-surface-container-lowest rounded-2xl border border-surface-variant p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between flex-wrap gap-x-2 gap-y-1">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Test Methodology Pipeline</h2>
+<span class="px-2 py-0.5 rounded-lg bg-surface-container-low text-on-surface-variant font-code-sm text-code-sm shrink-0">
+            2 of 4 Completed
+          </span>
+</div>
+<div class="relative flex flex-col gap-5 pt-1">
+<!-- Vertical connecting line -->
+<div class="absolute left-[11px] top-4 bottom-4 w-px bg-surface-variant"></div>
+<!-- Step 1: Recon -->
+<div class="relative flex items-start justify-between gap-3">
+<div class="flex items-start gap-3 min-w-0">
+<div class="relative z-10 bg-surface-container-lowest rounded-full flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[22px] text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex flex-col gap-0.5 min-w-0">
+<span class="font-body-md text-body-md font-medium text-on-surface">Recon</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Completed in 2m 14s · 42 endpoints discovered</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-lg bg-primary-fixed/50 text-on-primary-fixed-variant font-label-caps text-label-caps shrink-0">
+              Done
+            </span>
+</div>
+<!-- Step 2: Enumeration -->
+<div class="relative flex items-start justify-between gap-3">
+<div class="flex items-start gap-3 min-w-0">
+<div class="relative z-10 bg-surface-container-lowest rounded-full flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[22px] text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex flex-col gap-0.5 min-w-0">
+<span class="font-body-md text-body-md font-medium text-on-surface">Enumeration</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Completed in 4m 02s · Parameters mapped</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-lg bg-primary-fixed/50 text-on-primary-fixed-variant font-label-caps text-label-caps shrink-0">
+              Done
+            </span>
+</div>
+<!-- Step 3: Testing -->
+<div class="relative flex items-start justify-between gap-3">
+<div class="flex items-start gap-3 min-w-0">
+<div class="relative z-10 bg-surface-container-lowest rounded-full flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[22px] text-primary animate-spin">progress_activity</span>
+</div>
+<div class="flex flex-col gap-0.5 min-w-0">
+<span class="font-body-md text-body-md font-medium text-on-surface">Testing</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">In progress · Deep payload testing &amp; fuzzing</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-lg bg-secondary-container text-on-secondary-container font-label-caps text-label-caps shrink-0">
+              Running
+            </span>
+</div>
+<!-- Step 4: Reporting -->
+<div class="relative flex items-start justify-between gap-3">
+<div class="flex items-start gap-3 min-w-0">
+<div class="relative z-10 bg-surface-container-lowest rounded-full flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[22px] text-outline">schedule</span>
+</div>
+<div class="flex flex-col gap-0.5 min-w-0">
+<span class="font-body-md text-body-md font-medium text-on-surface-variant">Reporting</span>
+<span class="font-body-sm text-body-sm text-outline">Waiting · Regression diff &amp; artifact generation</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-lg bg-surface-container-low text-outline font-label-caps text-label-caps shrink-0">
+              Pending
+            </span>
+</div>
+</div>
+</section>
+<!-- 6. Cancel Section -->
+<section class="flex flex-col gap-2">
+<button class="w-full min-h-[48px] flex items-center justify-center gap-2 py-2.5 px-5 rounded-lg border border-error/40 bg-surface-container-lowest text-error font-body-md text-body-md font-medium hover:bg-error-container/30 active:scale-95 transition-all duration-200" id="cancel-scan-btn" type="button">
+<span class="material-symbols-outlined text-[20px]">stop_circle</span>
+<span>Cancel test</span>
+</button>
+<div class="flex items-start gap-1.5 px-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] shrink-0 mt-0.5">info</span>
+<p class="font-body-sm text-body-sm">
+            Cancelling immediately halts all probe packets and saves a partial execution log.
+          </p>
+</div>
+</section>
+</main>
+<!-- 8. Footer (Compact, Stacked) -->
+<footer class="bg-surface-container-low px-margin-mobile py-space-xl flex flex-col gap-space-md mt-auto">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">PenLoop</span>
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+</div>
+<nav class="flex flex-wrap gap-x-4 gap-y-1">
+<a class="inline-flex items-center min-h-[44px] font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">How it Works</a>
+<a class="inline-flex items-center min-h-[44px] font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Rules of Engagement</a>
+<a class="inline-flex items-center min-h-[44px] font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy &amp; Security</a>
+<a class="inline-flex items-center min-h-[44px] font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Documentation</a>
+</nav>
+<p class="font-body-sm text-body-sm text-outline">
+        © 2025 PenLoop Security Inc. Continuous verification without noise.
+      </p>
+<div class="flex items-center gap-2 pt-1">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-code-sm text-code-sm text-on-surface-variant">Engine v2.4 Operational</span>
+</div>
+</footer>
+<div aria-hidden="true" class="fixed inset-0 z-50 flex items-center justify-center p-margin-mobile bg-inverse-surface/40 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-200" id="cancel-dialog" role="presentation">
+<div aria-describedby="cancel-dialog-desc" aria-labelledby="cancel-dialog-title" aria-modal="true" class="bg-surface-container-lowest w-full max-w-md rounded-2xl p-space-lg shadow-xl flex flex-col gap-space-md transition-transform duration-200 scale-95" id="cancel-dialog-content" role="dialog">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-full bg-error-container text-error flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">warning</span>
+</div>
+<div class="flex flex-col gap-1 min-w-0">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold" id="cancel-dialog-title">Abort active penetration test?</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant" id="cancel-dialog-desc">Probe workers will immediately drop traffic to <span class="font-code-sm text-code-sm text-on-surface-variant">app.acme.com</span>. Any incomplete attack tree paths will be discarded.</p>
+</div>
+</div>
+<div class="flex flex-col gap-3 pt-1">
+<button class="w-full min-h-[48px] px-4 py-3 rounded-lg border border-surface-variant bg-surface-container-lowest text-on-surface font-body-md text-body-md font-medium hover:bg-surface-container-low active:scale-95 transition-all duration-200 flex items-center justify-center gap-2" id="dismiss-cancel-btn" type="button">Keep Running</button>
+<button class="w-full min-h-[48px] px-4 py-3 rounded-lg bg-error text-on-error font-body-md text-body-md font-medium hover:opacity-90 active:scale-95 transition-all duration-200 flex items-center justify-center gap-2" id="confirm-halt-btn" type="button">Halt Test Now</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  (function () {
+    const cancelScanBtn = document.getElementById('cancel-scan-btn');
+    const dialog = document.getElementById('cancel-dialog');
+    const dialogContent = document.getElementById('cancel-dialog-content');
+    const dismissBtn = document.getElementById('dismiss-cancel-btn');
+    const confirmHaltBtn = document.getElementById('confirm-halt-btn');
+    const progressBarFill = document.getElementById('progress-bar-fill');
+    const currentActionText = document.getElementById('current-action-text');
+
+    function openModal() {
+      dialog.classList.remove('opacity-0', 'pointer-events-none');
+      dialog.classList.add('opacity-100');
+      dialog.setAttribute('aria-hidden', 'false');
+      dialogContent.classList.remove('scale-95');
+      dialogContent.classList.add('scale-100');
+      dismissBtn.focus();
+    }
+
+    function closeModal() {
+      dialog.classList.add('opacity-0', 'pointer-events-none');
+      dialog.classList.remove('opacity-100');
+      dialog.setAttribute('aria-hidden', 'true');
+      dialogContent.classList.add('scale-95');
+      dialogContent.classList.remove('scale-100');
+      cancelScanBtn.focus();
+    }
+
+    cancelScanBtn.addEventListener('click', openModal);
+    dismissBtn.addEventListener('click', closeModal);
+
+    dialog.addEventListener('click', function (event) {
+      if (event.target === dialog) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && dialog.getAttribute('aria-hidden') === 'false') {
+        closeModal();
+      }
+    });
+
+    confirmHaltBtn.addEventListener('click', function () {
+      confirmHaltBtn.disabled = true;
+      confirmHaltBtn.classList.add('opacity-70', 'cursor-not-allowed');
+      confirmHaltBtn.innerHTML = '<span class="material-symbols-outlined text-[20px] animate-spin">progress_activity</span><span>Halting probes...</span>';
+
+      setTimeout(function () {
+        closeModal();
+        progressBarFill.classList.remove('bg-primary');
+        progressBarFill.classList.add('bg-tertiary-container');
+        currentActionText.textContent = 'Execution safely halted by user request. Partial artifacts generated.';
+      }, 900);
+    });
+  })();
+</script>
+</body></html>

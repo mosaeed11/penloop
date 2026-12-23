@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>PenLoop — Continuous Web Penetration Testing</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-tertiary-fixed":"#131b2e","tertiary-fixed-dim":"#bec6e0","on-primary-fixed-variant":"#005049","secondary-container":"#99efe5","primary-fixed":"#89f5e7","secondary":"#006a63","surface-container-high":"#e6e8ea","on-surface-variant":"#3d4947","on-error":"#ffffff","on-tertiary-fixed-variant":"#3f465c","inverse-surface":"#2d3133","on-primary-container":"#f4fffc","surface-container":"#eceef0","surface-dim":"#d8dadc","background":"#f7f9fb","on-primary-fixed":"#00201d","tertiary-container":"#6c748b","on-secondary-container":"#006f67","surface-container-lowest":"#ffffff","on-secondary-fixed":"#00201d","on-background":"#191c1e","secondary-fixed-dim":"#80d5cb","on-primary":"#ffffff","primary":"#00685f","outline":"#6d7a77","surface-variant":"#e0e3e5","on-tertiary":"#ffffff","inverse-primary":"#6bd8cb","error":"#ba1a1a","tertiary-fixed":"#dae2fd","surface-container-highest":"#e0e3e5","on-surface":"#191c1e","surface":"#f7f9fb","primary-fixed-dim":"#6bd8cb","surface-container-low":"#f2f4f6","secondary-fixed":"#9cf2e8","on-secondary-fixed-variant":"#00504a","inverse-on-surface":"#eff1f3","primary-container":"#008378","tertiary":"#545c72","outline-variant":"#bcc9c6","surface-bright":"#f7f9fb","on-tertiary-container":"#fefcff","surface-tint":"#006a61","error-container":"#ffdad6","on-error-container":"#93000a","on-secondary":"#ffffff"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"gutter":"1.5rem","space-md":"1rem","space-sm":"0.5rem","space-2xl":"4rem","space-xl":"2.5rem","space-xs":"0.25rem","margin":"2.5rem","margin-mobile":"1rem","space-lg":"1.5rem","gutter-mobile":"1rem"},fontFamily:{"label-caps":["Inter"],"headline-sm":["Plus Jakarta Sans"],"code-md":["JetBrains Mono"],"headline-lg-mobile":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"display-lg":["Plus Jakarta Sans"],"code-sm":["JetBrains Mono"],"body-sm":["Inter"],"body-md":["Inter"],"headline-lg":["Plus Jakarta Sans"],"body-lg":["Inter"]},fontSize:{"label-caps":["0.6875rem",{"lineHeight":"1rem","letterSpacing":"0.05em","fontWeight":"600"}],"headline-sm":["1.125rem",{"lineHeight":"1.625rem","letterSpacing":"-0.01em","fontWeight":"600"}],"code-md":["0.875rem",{"lineHeight":"1.375rem","letterSpacing":"-0.01em","fontWeight":"500"}],"headline-lg-mobile":["1.5rem",{"lineHeight":"2rem","letterSpacing":"-0.015em","fontWeight":"600"}],"headline-md":["1.5rem",{"lineHeight":"2rem","letterSpacing":"-0.015em","fontWeight":"600"}],"display-lg":["3rem",{"lineHeight":"3.5rem","letterSpacing":"-0.025em","fontWeight":"700"}],"code-sm":["0.75rem",{"lineHeight":"1.125rem","letterSpacing":"0em","fontWeight":"500"}],"body-sm":["0.8125rem",{"lineHeight":"1.25rem","letterSpacing":"0.01em","fontWeight":"400"}],"body-md":["0.9375rem",{"lineHeight":"1.5rem","letterSpacing":"0em","fontWeight":"400"}],"headline-lg":["2rem",{"lineHeight":"2.5rem","letterSpacing":"-0.02em","fontWeight":"600"}],"body-lg":["1.125rem",{"lineHeight":"1.75rem","letterSpacing":"0em","fontWeight":"400"}]}}}};</script></head><body class="bg-background font-body-md text-body-md text-on-surface antialiased min-h-screen flex flex-col"><header class="fixed top-0 inset-x-0 z-50 bg-surface-container-lowest/90 backdrop-blur-md border-b border-surface-container shadow-[0_1px_3px_0_rgba(15,23,42,0.03)]"><div class="h-16 max-w-5xl mx-auto px-gutter flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-xl"><a class="flex items-center gap-1.5 focus:outline-none" data-path="home" href="#"><span class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">PenLoop</span><span class="w-2 h-2 rounded-full bg-primary inline-block"></span></a><nav class="hidden md:flex items-center gap-space-lg" data-active-classes="text-primary font-semibold"><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="how-it-works" href="#">How it works</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="features" href="#">Features</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="pricing" href="#">Pricing</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="documentation" href="#">Docs</a></nav></div><div class="flex items-center gap-space-md"><a class="hidden sm:inline-block font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface px-space-sm py-1.5 transition-colors" data-path="sign-in" href="#">Sign In</a><a class="inline-flex items-center justify-center font-body-sm text-body-sm bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container px-space-md py-2 rounded-lg transition-colors font-medium shadow-[0_1px_2px_rgba(0,0,0,0.05)]" data-path="target-onboarding" href="#">Get Started</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-space-xs"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 w-full pt-16 bg-background"><div class="max-w-5xl mx-auto px-gutter py-space-xl"><div class="flex flex-col w-full">
+<!-- HERO SECTION -->
+<section class="relative pt-space-xl pb-space-2xl text-center overflow-hidden">
+<!-- Subtle Ambient Backdrop Gradient Accent -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[620px] h-[340px] bg-primary/5 rounded-full blur-3xl pointer-events-none -z-10"></div>
+<div class="max-w-3xl mx-auto flex flex-col items-center">
+<!-- Live Operational Badge -->
+<div class="inline-flex items-center gap-space-xs px-space-md py-1 rounded-full bg-surface-container text-on-surface-variant font-code-sm text-code-sm mb-space-lg shadow-sm">
+<span class="w-2 h-2 rounded-full bg-secondary inline-block animate-pulse"></span>
+<span class="font-medium">Scheduled Engine v2.4</span>
+<span class="text-outline">/</span>
+<span class="text-on-surface">Zero Noise Verification</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-surface font-bold tracking-tight mb-space-lg leading-[1.12]">
+        Continuous web penetration testing that <span class="text-primary underline decoration-primary/20 underline-offset-8">remembers</span> your past vulnerabilities.
+      </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-space-xl leading-relaxed">
+        Most websites are tested once or never, even as updates quietly reopen past security holes. PenLoop runs authorized, periodic security assessments, verifies when issues are fixed, and catches regressions.
+      </p>
+<!-- Primary Action Row -->
+<div class="flex flex-col sm:flex-row items-center gap-space-md w-full sm:w-auto mb-space-2xl">
+<a class="w-full sm:w-auto inline-flex items-center justify-center gap-2 font-body-md text-body-md bg-primary text-on-primary hover:bg-primary-container px-space-xl py-3 rounded-xl font-medium shadow-md transition-all duration-150" href="#how-it-works">
+<span>Get Started</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</a>
+<a class="w-full sm:w-auto inline-flex items-center justify-center gap-2 font-body-md text-body-md bg-surface-container-lowest text-on-surface hover:bg-surface-container-low px-space-lg py-3 rounded-xl font-medium shadow-sm transition-all duration-150" href="#how-it-works">
+<span class="material-symbols-outlined text-primary text-[20px]">verified_user</span>
+<span>See how verification works</span>
+</a>
+</div>
+<!-- Trust Badges Strip -->
+<div class="w-full pt-space-lg">
+<div class="flex flex-wrap items-center justify-center gap-y-2 gap-x-6 text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">dns</span>
+<span class="font-medium">Strict DNS ownership verification</span>
+</div>
+<span class="hidden sm:inline text-outline-variant">•</span>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">gavel</span>
+<span class="font-medium">Explicit written scope</span>
+</div>
+<span class="hidden sm:inline text-outline-variant">•</span>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">shield</span>
+<span class="font-medium">Zero unauthorized testing</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Live Verified Proof-of-State Mockup Graphic -->
+<div class="max-w-4xl mx-auto mt-space-2xl text-left">
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<!-- Terminal Header -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between pb-space-md gap-2">
+<div class="flex items-center gap-3">
+<span class="w-2.5 h-2.5 rounded-full bg-error inline-block"></span>
+<span class="font-code-md text-code-md font-semibold text-on-surface">api.production-scope.net</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-label-caps bg-surface-container text-on-surface-variant uppercase font-semibold">Weekly Target</span>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant font-code-sm text-code-sm">
+<span>Cycle: <strong class="text-on-surface font-semibold">#14 Completed</strong></span>
+<span class="inline-flex items-center gap-1.5 text-primary font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+              Regression Monitor Active
+            </span>
+</div>
+</div>
+<!-- Sample Tracked Findings Row -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md pt-space-md">
+<div class="bg-surface-container-low rounded-lg p-space-md flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="px-2 py-0.5 rounded font-label-caps text-label-caps font-semibold bg-[#FFF1F2] text-[#E11D48]">Critical</span>
+<span class="font-code-sm text-code-sm text-tertiary">CVE-2024-3400</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-1">Stateful Session Injection</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Token deserialization bypassed during automated refresh sequence.</p>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between text-on-surface-variant font-code-sm text-code-sm">
+<span class="text-[#059669] flex items-center gap-1 font-medium">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+                Remediated v2.3.1
+              </span>
+<span class="text-tertiary">Cycle #12</span>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-lg p-space-md flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="px-2 py-0.5 rounded font-label-caps text-label-caps font-semibold bg-[#FFF7ED] text-[#EA580C]">High</span>
+<span class="font-code-sm text-code-sm text-tertiary">CORS-MISCFG</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-1">Origin Wildcard on /auth</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Null origin headers accepted on sensitive account recovery API handler.</p>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between text-on-surface-variant font-code-sm text-code-sm">
+<span class="text-[#059669] flex items-center gap-1 font-medium">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+                Verified Patched
+              </span>
+<span class="text-tertiary">Cycle #13</span>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-lg p-space-md flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="px-2 py-0.5 rounded font-label-caps text-label-caps font-semibold bg-[#FAF5FF] text-[#9333EA]">Regression</span>
+<span class="font-code-sm text-code-sm text-tertiary">SEC-HDR-09</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-1">Missing HSTS Max-Age</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Previously patched header was stripped during edge proxy migration.</p>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between">
+<span class="text-[#9333EA] flex items-center gap-1 font-body-sm text-body-sm font-semibold">
+<span class="material-symbols-outlined text-[16px]">warning</span>
+                Regression Detected
+              </span>
+<button class="font-body-sm text-body-sm bg-primary text-on-primary hover:bg-primary-container px-2.5 py-1 rounded font-medium transition-colors">
+                Request re-test
+              </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- THE PROBLEM SECTION -->
+<section class="py-space-2xl">
+<div class="max-w-3xl mx-auto text-center mb-space-xl">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-caps text-label-caps uppercase font-semibold mb-space-sm">
+        The Reality of Modern Web Risk
+      </div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">
+        Thousands of websites launch daily. Most are tested only once.
+      </h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2 max-w-xl mx-auto">
+        Web applications evolve with every commit, config push, and container rebuild. Static snapshots leave modern teams with false confidence.
+      </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-primary mb-space-md">
+<span class="material-symbols-outlined text-[26px]">update_disabled</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-space-xs">
+          One-time audits go stale fast
+        </h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+          Every code push, library update, or minor server tweak can quietly reopen past security holes. A clean PDF from six months ago does not protect yesterday's pull request.
+        </p>
+<div class="mt-auto pt-space-md text-tertiary font-code-sm text-code-sm flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">info</span>
+          Staleness begins 72h post-audit
+        </div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-primary mb-space-md">
+<span class="material-symbols-outlined text-[26px]">filter_alt_off</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-space-xs">
+          Scanners without context miss regressions
+        </h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+          Traditional scanners dump hundreds of low-signal alarms without knowing what was resolved last month. They fail to alert you when a previously fixed issue resurfaces in staging.
+        </p>
+<div class="mt-auto pt-space-md text-tertiary font-code-sm text-code-sm flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">history</span>
+          Zero longitudinal tracking
+        </div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-primary mb-space-md">
+<span class="material-symbols-outlined text-[26px]">rule</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-space-xs">
+          Fixes need independent re-testing
+        </h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+          Closing a ticket in Jira is not verification. You need definitive proof that an endpoint is immune to the exact vector without having created new blind spots in adjacent services.
+        </p>
+<div class="mt-auto pt-space-md text-tertiary font-code-sm text-code-sm flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+          Strict empirical re-execution
+        </div>
+</div>
+</div>
+</section>
+<!-- HOW IT WORKS SECTION -->
+<section class="py-space-2xl" id="how-it-works">
+<div class="max-w-3xl mx-auto text-center mb-space-xl">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-caps text-label-caps uppercase font-semibold mb-space-sm">
+        Disciplined Security Lifecycle
+      </div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">
+        How PenLoop Works
+      </h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2 max-w-xl mx-auto">
+        A four-step cycle rooted in verifiable domain ownership, mutually signed scope rules, and continuous verification.
+      </p>
+</div>
+<!-- 4 Sequential Step Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+<!-- Step 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm relative">
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-code-md text-code-md font-bold text-primary bg-secondary-container/40 px-2.5 py-1 rounded">01</span>
+<span class="font-label-caps text-label-caps text-tertiary uppercase">Pre-flight Verification</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-2">Verify your domain</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-md">
+          Prove ownership instantly via a simple DNS TXT record or verified HTTP header. No unverified domain can ever be targeted or scanned.
+        </p>
+<!-- Monospace DNS Snippet Mock -->
+<div class="bg-surface-container-low rounded-lg p-space-sm">
+<div class="flex items-center justify-between text-on-surface-variant mb-1 font-code-sm text-code-sm">
+<span>TYPE: TXT</span>
+<span class="text-secondary font-medium">Ready for validation</span>
+</div>
+<div class="font-code-sm text-code-sm text-on-surface bg-surface-container-lowest p-2 rounded flex items-center justify-between select-all">
+<span class="truncate">penloop-verification=pl_live_9f81bc28d701</span>
+<button class="text-tertiary hover:text-primary transition-colors ml-2" onclick="navigator.clipboard?.writeText('penloop-verification=pl_live_9f81bc28d701')" title="Copy Token">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm relative">
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-code-md text-code-md font-bold text-primary bg-secondary-container/40 px-2.5 py-1 rounded">02</span>
+<span class="font-label-caps text-label-caps text-tertiary uppercase">Rules of Engagement</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-2">Authorize the scope</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-md">
+          Explicitly define allowed endpoints, excluded paths (e.g., destructive billing webhooks), and testing rules of engagement down to the HTTP method.
+        </p>
+<div class="bg-surface-container-low rounded-lg p-space-sm">
+<div class="flex items-center justify-between text-on-surface-variant mb-1 font-code-sm text-code-sm">
+<span>SCOPE ENFORCEMENT</span>
+<span class="text-primary font-medium">Boundaries Locked</span>
+</div>
+<div class="font-code-sm text-code-sm bg-surface-container-lowest p-2 rounded text-on-surface flex flex-col gap-1">
+<div class="text-[#059669] flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px]">check</span> Included: api.v1.*, *.checkout</div>
+<div class="text-[#ba1a1a] flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px]">block</span> Excluded: /internal/purge, /billing/charge</div>
+</div>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm relative">
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-code-md text-code-md font-bold text-primary bg-secondary-container/40 px-2.5 py-1 rounded">03</span>
+<span class="font-label-caps text-label-caps text-tertiary uppercase">Automated Engine</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-2">We test &amp; report</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-md">
+          Automated deep penetration tests run on your preferred schedule (weekly or monthly), comparing findings against previous runs to highlight regressions.
+        </p>
+<div class="bg-surface-container-low rounded-lg p-space-sm">
+<div class="flex items-center justify-between text-on-surface-variant mb-1 font-code-sm text-code-sm">
+<span>DIFF ENGINE</span>
+<span class="text-on-surface font-medium">Regression Detection Active</span>
+</div>
+<div class="flex items-center justify-between bg-surface-container-lowest p-2 rounded font-code-sm text-code-sm">
+<span class="text-tertiary">Previous: 4 open</span>
+<span class="material-symbols-outlined text-tertiary text-[16px]">arrow_forward</span>
+<span class="text-[#059669] font-medium">3 Remediated</span>
+<span class="material-symbols-outlined text-tertiary text-[16px]">arrow_forward</span>
+<span class="text-[#9333EA] font-medium">1 Regression caught</span>
+</div>
+</div>
+</div>
+<!-- Step 4 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm relative">
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-code-md text-code-md font-bold text-primary bg-secondary-container/40 px-2.5 py-1 rounded">04</span>
+<span class="font-label-caps text-label-caps text-tertiary uppercase">Remediation Closure</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-2">You fix &amp; we re-test</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-md">
+          Your engineering team applies the patch. Trigger an authorized, single-click re-test anytime to verify remediation without waiting for the next scan cycle.
+        </p>
+<div class="bg-surface-container-low rounded-lg p-space-sm flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-[#059669]"></span>
+<span class="font-code-sm text-code-sm text-on-surface font-medium">Patch committed to main</span>
+</div>
+<button class="font-body-sm text-body-sm bg-primary text-on-primary hover:bg-primary-container px-3 py-1.5 rounded-lg font-medium shadow-sm transition-colors flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">refresh</span>
+            Request re-test
+          </button>
+</div>
+</div>
+</div>
+</section>
+<!-- WHAT YOU GET SECTION (REPORT FORMAT COMPARISON) -->
+<section class="py-space-2xl">
+<div class="max-w-3xl mx-auto text-center mb-space-xl">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-caps text-label-caps uppercase font-semibold mb-space-sm">
+        Tailored Reporting
+      </div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">
+        Actionable for engineers. Clear for leadership.
+      </h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2 max-w-xl mx-auto">
+        Two distinct, synchronized artifacts generated after every authorized run.
+      </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+<!-- Card 1: Technical Report -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col">
+<div class="flex items-center justify-between pb-space-md">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">code</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Detailed Technical Report</h3>
+<p class="font-body-sm text-body-sm text-tertiary">For security engineers &amp; developers</p>
+</div>
+</div>
+<span class="px-2.5 py-0.5 rounded text-[11px] font-label-caps font-semibold bg-surface-container text-on-surface-variant">JSON / PDF</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-md">
+          Provides empirical evidence required to reproduce and fix issues immediately, without back-and-forth ambiguity.
+        </p>
+<!-- Feature List -->
+<ul class="flex flex-col gap-space-sm mb-space-lg font-body-sm text-body-sm text-on-surface">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span>
+<span><strong>Exact reproduction steps</strong> with curl commands and automated replay payloads</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span>
+<span><strong>Redacted request/response evidence</strong> preserving sensitive data</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span>
+<span><strong>CVSS v3.1 scoring breakdown</strong> with vector strings &amp; exploitability metrics</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span>
+<span><strong>Definitive remediation guidance</strong> tailored to your backend framework</span>
+</li>
+</ul>
+<!-- Visual Mini Evidence Snippet -->
+<div class="mt-auto bg-surface-container-low rounded-lg p-space-md font-code-sm text-code-sm text-on-surface-variant">
+<div class="flex items-center justify-between text-tertiary mb-1">
+<span>curl proof-of-concept</span>
+<span class="text-primary font-medium">status: 200 OK</span>
+</div>
+<p class="truncate text-on-surface font-medium select-all">POST /api/v1/sessions HTTP/2 -H "X-Forwarded-Host: evil.test"</p>
+</div>
+</div>
+<!-- Card 2: Executive Summary -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col">
+<div class="flex items-center justify-between pb-space-md">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Executive Summary</h3>
+<p class="font-body-sm text-body-sm text-tertiary">For CTOs, leadership &amp; SOC2 auditors</p>
+</div>
+</div>
+<span class="px-2.5 py-0.5 rounded text-[11px] font-label-caps font-semibold bg-surface-container text-on-surface-variant">AUDIT READY</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-md">
+          High-level posture visibility to satisfy compliance requirements and demonstrate steady risk reduction over time.
+        </p>
+<!-- Feature List -->
+<ul class="flex flex-col gap-space-sm mb-space-lg font-body-sm text-body-sm text-on-surface">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span>
+<span><strong>Normalized posture score (0–100)</strong> tracking security trajectory over quarters</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span>
+<span><strong>Longitudinal progress trends</strong> showing median time-to-remediate (MTTR)</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span>
+<span><strong>Fixed vulnerabilities count</strong> demonstrating ROI to executive stakeholders</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span>
+<span><strong>Immediate regression alerts</strong> when previous safety baselines degrade</span>
+</li>
+</ul>
+<!-- Visual Mini Score Bar -->
+<div class="mt-auto bg-surface-container-low rounded-lg p-space-md">
+<div class="flex items-center justify-between mb-2">
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">Overall Posture Rating</span>
+<span class="font-headline-sm text-headline-sm font-bold text-primary">94 / 100</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 94%;"></div>
+</div>
+<div class="flex items-center justify-between text-tertiary font-code-sm text-code-sm mt-2">
+<span>+8% from last month</span>
+<span>0 Unresolved Criticals</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- HUMAN SECURITY EXPERT ESCALATION CALLOUT -->
+<section class="py-space-xl">
+<div class="bg-surface-container-lowest rounded-xl p-space-xl shadow-sm flex flex-col md:flex-row items-center justify-between gap-space-lg">
+<div class="flex items-start gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[28px]">support_agent</span>
+</div>
+<div>
+<div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-label-caps uppercase font-semibold bg-surface-container text-on-surface-variant mb-2">
+            On-Demand Specialist Escalation
+          </div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-1">
+            Need deeper investigation into complex attack chains?
+          </h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl leading-relaxed">
+            When multiple findings chain together or an anomalous business logic flaw emerges, automated tooling is only part of the answer. You can request a certified human penetration tester to validate and deep-dive the attack path with a single click.
+          </p>
+</div>
+</div>
+<div class="shrink-0 w-full md:w-auto">
+<button class="w-full md:w-auto inline-flex items-center justify-center gap-2 font-body-sm text-body-sm bg-surface-container-lowest text-on-surface hover:bg-surface-container px-space-md py-2.5 rounded-lg font-medium shadow-sm transition-colors">
+<span>Request Expert Review</span>
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</button>
+</div>
+</div>
+</section>
+<!-- BOTTOM CTA SECTION -->
+<section class="py-space-2xl text-center">
+<div class="max-w-2xl mx-auto bg-surface-container-low rounded-2xl p-space-2xl shadow-sm flex flex-col items-center">
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary mb-space-md">
+<span class="material-symbols-outlined text-[28px]">domain_verification</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight mb-space-xs">
+        Ready to safeguard your website over time?
+      </h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-xl max-w-lg">
+        Authorize your primary endpoint in under 3 minutes. No invasive agents, zero production disruption, and guaranteed explicit scope limits.
+      </p>
+<div class="flex flex-col sm:flex-row items-center gap-space-md w-full sm:w-auto">
+<a class="w-full sm:w-auto inline-flex items-center justify-center gap-2 font-body-md text-body-md bg-primary text-on-primary hover:bg-primary-container px-space-xl py-3 rounded-xl font-medium shadow-md transition-all" href="#how-it-works">
+<span>Verify My Domain</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</a>
+<a class="w-full sm:w-auto inline-flex items-center justify-center gap-2 font-body-md text-body-md bg-surface-container-lowest text-on-surface hover:bg-surface-container-low px-space-lg py-3 rounded-xl font-medium shadow-sm transition-all" href="#how-it-works">
+<span>Start Free Assessment</span>
+</a>
+</div>
+<div class="flex items-center gap-4 text-tertiary font-code-sm text-code-sm mt-space-lg">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-[#059669]">check</span>
+          No credit card required
+        </span>
+<span>•</span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-[#059669]">check</span>
+          Cancel anytime
+        </span>
+</div>
+</div>
+</section>
+</div></div></main><footer class="w-full bg-surface-container-lowest border-t border-surface-container mt-auto"><div class="max-w-5xl mx-auto px-gutter py-space-xl"><div class="flex flex-col sm:flex-row items-center justify-between gap-space-md pb-space-lg border-b border-surface-container-low"><div class="flex items-center gap-1.5"><span class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">PenLoop</span><span class="w-1.5 h-1.5 rounded-full bg-primary inline-block"></span></div><nav class="flex flex-wrap items-center justify-center gap-space-lg" data-active-classes="text-primary font-semibold"><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="how-it-works" href="#">How it Works</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="rules-of-engagement" href="#">Rules of Engagement</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="privacy-and-security" href="#">Privacy &amp; Security</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="documentation" href="#">Documentation</a></nav></div><div class="pt-space-md flex flex-col sm:flex-row items-center justify-between gap-space-sm text-center sm:text-left"><p class="font-body-sm text-body-sm text-tertiary">© 2025 PenLoop Security Inc. Continuous verification without noise.</p><div class="flex items-center gap-space-md"><span class="font-code-sm text-code-sm text-tertiary flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-secondary inline-block"></span>Engine v2.4 Operational</span></div></div></div></footer></body></html>

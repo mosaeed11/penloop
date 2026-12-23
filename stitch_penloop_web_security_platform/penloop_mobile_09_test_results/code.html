@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PenLoop - Mobile 09 Test Results</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline": "#6d7a77",
+            "on-primary-container": "#f4fffc",
+            "secondary-fixed-dim": "#80d5cb",
+            "on-secondary-container": "#006f67",
+            "surface-variant": "#e0e3e5",
+            "tertiary-container": "#6c748b",
+            "on-background": "#191c1e",
+            "primary-container": "#008378",
+            "primary-fixed": "#89f5e7",
+            "on-surface-variant": "#3d4947",
+            "on-primary-fixed": "#00201d",
+            "on-tertiary-fixed-variant": "#3f465c",
+            "inverse-primary": "#6bd8cb",
+            "tertiary": "#545c72",
+            "on-secondary-fixed": "#00201d",
+            "outline-variant": "#bcc9c6",
+            "on-surface": "#191c1e",
+            "surface-dim": "#d8dadc",
+            "inverse-on-surface": "#eff1f3",
+            "secondary-fixed": "#9cf2e8",
+            "tertiary-fixed-dim": "#bec6e0",
+            "on-tertiary-fixed": "#131b2e",
+            "surface-container-high": "#e6e8ea",
+            "surface-container-low": "#f2f4f6",
+            "on-error": "#ffffff",
+            "on-primary": "#ffffff",
+            "surface-container-lowest": "#ffffff",
+            "primary": "#00685f",
+            "surface-bright": "#f7f9fb",
+            "on-secondary-fixed-variant": "#00504a",
+            "surface-container": "#eceef0",
+            "error-container": "#ffdad6",
+            "surface": "#f7f9fb",
+            "primary-fixed-dim": "#6bd8cb",
+            "surface-tint": "#006a61",
+            "on-secondary": "#ffffff",
+            "background": "#f7f9fb",
+            "on-error-container": "#93000a",
+            "on-tertiary-container": "#fefcff",
+            "on-tertiary": "#ffffff",
+            "inverse-surface": "#2d3133",
+            "secondary": "#006a63",
+            "tertiary-fixed": "#dae2fd",
+            "on-primary-fixed-variant": "#005049",
+            "error": "#ba1a1a",
+            "secondary-container": "#99efe5",
+            "surface-container-highest": "#e0e3e5"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-2xl": "4rem",
+            "space-lg": "1.5rem",
+            "margin": "2.5rem",
+            "gutter-mobile": "1rem",
+            "margin-mobile": "1rem",
+            "space-xl": "2.5rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1.5rem"
+          },
+          "fontFamily": {
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "code-sm": ["JetBrains Mono"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "label-caps": ["Inter"],
+            "code-md": ["JetBrains Mono"]
+          },
+          "fontSize": {
+            "body-md": ["0.9375rem", { "lineHeight": "1.5rem", "letterSpacing": "0em", "fontWeight": "400" }],
+            "body-sm": ["0.8125rem", { "lineHeight": "1.25rem", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "display-lg": ["3rem", { "lineHeight": "3.5rem", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+            "headline-md": ["1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-lg": ["1.125rem", { "lineHeight": "1.75rem", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-lg": ["2rem", { "lineHeight": "2.5rem", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-sm": ["1.125rem", { "lineHeight": "1.625rem", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "code-sm": ["0.75rem", { "lineHeight": "1.125rem", "letterSpacing": "0em", "fontWeight": "500" }],
+            "headline-lg-mobile": ["1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "label-caps": ["0.6875rem", { "lineHeight": "1rem", "letterSpacing": "0.05em", "fontWeight": "600" }],
+            "code-md": ["0.875rem", { "lineHeight": "1.375rem", "letterSpacing": "-0.01em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      vertical-align: middle;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-secondary-container selection:text-on-secondary-container">
+<div class="w-full max-w-[390px] mx-auto min-h-screen flex flex-col bg-surface">
+<!-- 1. Slim Top App Bar (56px) -->
+<header class="sticky top-0 z-30 bg-surface-container-lowest shadow-sm flex justify-between items-center w-full min-h-14 h-auto py-1 px-margin-mobile gap-2">
+<div class="flex items-center gap-2 min-w-0 pr-2">
+<button aria-label="Go back" class="flex items-center justify-center w-11 h-11 -ml-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low active:scale-95 transition-all duration-200 shrink-0" data-icon="arrow_back" type="button">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+</button>
+<span class="font-body-sm text-body-sm text-on-surface-variant whitespace-normal leading-snug">
+          My Websites / app.acme.com / Cycle #15
+        </span>
+</div>
+<a class="flex items-center gap-1.5 shrink-0 min-h-[44px] font-headline-sm text-headline-sm font-bold tracking-tight text-on-surface" href="#">
+<span>PenLoop</span>
+<span class="w-2 h-2 rounded-full bg-primary inline-block"></span>
+</a>
+</header>
+<!-- Main Content -->
+<main class="flex-1 px-margin-mobile py-space-lg flex flex-col gap-space-lg">
+<!-- 2. Page Heading Block -->
+<section class="flex flex-col gap-3">
+<div class="flex items-center justify-between gap-2 flex-wrap">
+<span class="font-code-sm text-code-sm text-on-surface-variant tracking-wide">
+            TEST COMPLETED · APRIL 15, 2025
+          </span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary-container/60 text-primary font-label-caps text-label-caps" data-icon="verified">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+<span>Scope Verified</span>
+</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface">
+          Test Results
+        </h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Completed penetration test for <span class="font-code-sm text-code-sm text-on-surface">app.acme.com</span>. 5 findings identified across 42 evaluated endpoints.
+        </p>
+</section>
+<!-- 3. Action Row -->
+<section class="grid grid-cols-2 gap-3">
+<button class="flex items-center justify-center gap-2 px-4 py-2.5 min-h-[48px] rounded-lg bg-surface-container-lowest border border-surface-variant text-on-surface font-body-sm text-body-sm font-medium hover:bg-surface-container-low active:scale-95 transition-all duration-200" data-icon="replay" type="button">
+<span class="material-symbols-outlined text-[18px]">replay</span>
+<span>Re-run test</span>
+</button>
+<button class="flex items-center justify-center gap-2 px-4 py-2.5 min-h-[48px] rounded-lg bg-primary text-on-primary font-body-sm text-body-sm font-medium hover:bg-secondary active:scale-95 transition-all duration-200 shadow-sm" data-icon="arrow_forward" type="button">
+<span>View report</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</section>
+<!-- 4. Severity Overview (2x2 Grid) -->
+<section class="grid grid-cols-2 gap-3">
+<!-- Critical -->
+<div class="bg-surface-container-lowest rounded-2xl border border-surface-variant p-4 flex flex-col gap-2 shadow-sm">
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-error-container/70 text-error" data-icon="warning">
+<span class="material-symbols-outlined text-[18px]">warning</span>
+</span>
+<span class="font-label-caps text-label-caps text-error">Critical</span>
+</div>
+<div class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface mt-1">1</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-snug">Immediate remediation required</p>
+</div>
+<!-- High -->
+<div class="bg-surface-container-lowest rounded-2xl border border-surface-variant p-4 flex flex-col gap-2 shadow-sm">
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-error-container/40 text-on-error-container" data-icon="error_outline">
+<span class="material-symbols-outlined text-[18px]">error_outline</span>
+</span>
+<span class="font-label-caps text-label-caps text-on-error-container">High</span>
+</div>
+<div class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface mt-1">1</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-snug">Cross-domain access vector</p>
+</div>
+<!-- Medium -->
+<div class="bg-surface-container-lowest rounded-2xl border border-surface-variant p-4 flex flex-col gap-2 shadow-sm">
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed-variant" data-icon="flag">
+<span class="material-symbols-outlined text-[18px]">flag</span>
+</span>
+<span class="font-label-caps text-label-caps text-on-tertiary-fixed-variant">Medium</span>
+</div>
+<div class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface mt-1">2</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-snug">Configuration weaknesses</p>
+</div>
+<!-- Low -->
+<div class="bg-surface-container-lowest rounded-2xl border border-surface-variant p-4 flex flex-col gap-2 shadow-sm">
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-secondary-container/60 text-primary" data-icon="info">
+<span class="material-symbols-outlined text-[18px]">info</span>
+</span>
+<span class="font-label-caps text-label-caps text-primary">Low</span>
+</div>
+<div class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface mt-1">1</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-snug">Information disclosure</p>
+</div>
+</section>
+<!-- 5. Expert Review Band -->
+<section class="bg-secondary-container/35 border border-primary/20 rounded-2xl p-5 flex flex-col gap-3">
+<div class="flex items-center gap-2.5 text-primary" data-icon="verified_user">
+<span class="material-symbols-outlined text-[22px]">verified_user</span>
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">
+            Found a risky combination?
+          </h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+          When several vulnerabilities chain together, automated testing may only reveal the surface. Ask a human security expert to review the attack path and validate business logic exposure.
+        </p>
+<div class="pt-1">
+<a class="inline-flex items-center gap-1.5 min-h-[44px] font-body-sm text-body-sm font-semibold text-primary hover:text-secondary transition-colors" data-icon="arrow_forward" href="#">
+<span>Request Expert Review</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+</section>
+<!-- 6. Identified Findings Section -->
+<section class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">
+              Identified Findings
+            </h2>
+<span class="inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-code-sm text-code-sm">
+              5
+            </span>
+</div>
+<button aria-controls="findings-list" aria-label="Sort findings by severity" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[44px] rounded-lg text-on-surface-variant hover:bg-surface-container-low font-body-sm text-body-sm font-medium active:scale-95 transition-all" data-icon="sort" id="sort-btn" type="button">
+<span class="material-symbols-outlined text-[16px]">sort</span>
+<span aria-live="polite">Sort by Severity</span>
+</button>
+</div>
+<div class="flex flex-col gap-3" id="findings-list">
+<!-- Finding 1 -->
+<article class="bg-surface-container-lowest rounded-2xl border border-surface-variant p-4 flex flex-col gap-2.5 shadow-sm hover:border-outline-variant transition-colors" data-severity="critical">
+<div class="flex items-center justify-between gap-2 flex-wrap">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-error-container/70 text-error font-label-caps text-label-caps">
+                  Critical
+                </span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-secondary-container/70 text-primary font-label-caps text-label-caps">
+                  New
+                </span>
+</div>
+</div>
+<div class="font-code-sm text-code-sm text-on-surface-variant break-all">
+              /api/v1/auth/session/token
+            </div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface leading-snug">
+              Stateful Session Deserialization Bypass
+            </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              Manipulated serialized object payload leads to unauthenticated privilege escalation in session handler.
+            </p>
+<div class="pt-2 border-t border-surface-container flex items-center justify-between">
+<a class="inline-flex items-center gap-1 min-h-[44px] -my-1 font-body-sm text-body-sm font-semibold text-primary hover:text-secondary transition-colors" data-icon="chevron_right" href="#">
+<span>View Details</span>
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</a>
+</div>
+</article>
+<!-- Finding 2 -->
+<article class="bg-surface-container-lowest rounded-2xl border border-surface-variant p-4 flex flex-col gap-2.5 shadow-sm hover:border-outline-variant transition-colors" data-severity="high">
+<div class="flex items-center justify-between gap-2 flex-wrap">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-error-container/40 text-on-error-container font-label-caps text-label-caps">
+                  High
+                </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">
+                  Still open · Detected in Cycle #14
+                </span>
+</div>
+</div>
+<div class="font-code-sm text-code-sm text-on-surface-variant break-all">
+              /api/v1/accounts/data
+            </div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface leading-snug">
+              Permissive CORS Origin Wildcard
+            </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              Access-Control-Allow-Origin reflects unauthorized third-party origins with credentials enabled.
+            </p>
+<div class="pt-2 border-t border-surface-container flex items-center justify-between">
+<a class="inline-flex items-center gap-1 min-h-[44px] -my-1 font-body-sm text-body-sm font-semibold text-primary hover:text-secondary transition-colors" data-icon="chevron_right" href="#">
+<span>View Details</span>
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</a>
+</div>
+</article>
+<!-- Finding 3 -->
+<article class="bg-surface-container-lowest rounded-2xl border border-surface-variant p-4 flex flex-col gap-2.5 shadow-sm hover:border-outline-variant transition-colors" data-severity="medium">
+<div class="flex items-center justify-between gap-2 flex-wrap">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-caps text-label-caps">
+                  Medium
+                </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">
+                  Still open
+                </span>
+</div>
+</div>
+<div class="font-code-sm text-code-sm text-on-surface-variant break-all">
+              https://app.acme.com/*
+            </div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface leading-snug">
+              Missing HSTS Max-Age Header
+            </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              HTTP Strict Transport Security directive omitted, allowing potential man-in-the-middle downgrades.
+            </p>
+<div class="pt-2 border-t border-surface-container flex items-center justify-between">
+<a class="inline-flex items-center gap-1 min-h-[44px] -my-1 font-body-sm text-body-sm font-semibold text-primary hover:text-secondary transition-colors" data-icon="chevron_right" href="#">
+<span>View Details</span>
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</a>
+</div>
+</article>
+<!-- Finding 4 -->
+<article class="bg-surface-container-lowest rounded-2xl border border-surface-variant p-4 flex flex-col gap-2.5 shadow-sm hover:border-outline-variant transition-colors" data-new="true" data-severity="medium">
+<div class="flex items-center justify-between gap-2 flex-wrap">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-caps text-label-caps">
+                  Medium
+                </span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-secondary-container/70 text-primary font-label-caps text-label-caps">
+                  New
+                </span>
+</div>
+</div>
+<div class="font-code-sm text-code-sm text-on-surface-variant break-all">
+              /api/v1/orders/lookup
+            </div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface leading-snug">
+              Verbose Stack Trace on Invalid UUID
+            </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              Malformed routing parameters trigger unhandled 500 exceptions containing internal framework paths.
+            </p>
+<div class="pt-2 border-t border-surface-container flex items-center justify-between">
+<a class="inline-flex items-center gap-1 min-h-[44px] -my-1 font-body-sm text-body-sm font-semibold text-primary hover:text-secondary transition-colors" data-icon="chevron_right" href="#">
+<span>View Details</span>
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</a>
+</div>
+</article>
+<!-- Finding 5 -->
+<article class="bg-surface-container-lowest rounded-2xl border border-surface-variant p-4 flex flex-col gap-2.5 shadow-sm hover:border-outline-variant transition-colors" data-severity="low">
+<div class="flex items-center justify-between gap-2 flex-wrap">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-secondary-container/60 text-primary font-label-caps text-label-caps">
+                  Low
+                </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">
+                  Still open
+                </span>
+</div>
+</div>
+<div class="font-code-sm text-code-sm text-on-surface-variant break-all">
+              /login
+            </div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface leading-snug">
+              Cleartext Cookie Missing SameSite Attribute
+            </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              Tracking cookie lacks explicit SameSite=Lax configuration, increasing CSRF attack surface.
+            </p>
+<div class="pt-2 border-t border-surface-container flex items-center justify-between">
+<a class="inline-flex items-center gap-1 min-h-[44px] -my-1 font-body-sm text-body-sm font-semibold text-primary hover:text-secondary transition-colors" data-icon="chevron_right" href="#">
+<span>View Details</span>
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</a>
+</div>
+</article>
+</div>
+</section>
+<!-- 7. Test Execution Summary Card -->
+<section class="bg-inverse-surface text-inverse-on-surface rounded-2xl p-5 flex flex-col gap-3 shadow-sm">
+<div class="flex items-center gap-2 text-inverse-primary" data-icon="terminal">
+<span class="material-symbols-outlined text-[20px]">terminal</span>
+<h2 class="font-headline-sm text-headline-sm font-bold text-inverse-on-surface">
+            Test Execution Summary
+          </h2>
+</div>
+<p class="font-code-sm text-code-sm text-inverse-on-surface/80 leading-relaxed">
+          42 API endpoints analyzed · 1,489 active payloads tested · Total execution time: 14m 22s
+        </p>
+<div class="pt-2 border-t border-outline/30 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-inverse-primary inline-block"></span>
+<span class="font-code-sm text-code-sm text-inverse-primary">
+            Status: Concluded (200 OK)
+          </span>
+</div>
+</section>
+<!-- 8. Full Report Card -->
+<section class="bg-surface-container-lowest rounded-2xl border border-surface-variant p-5 flex flex-col gap-2 shadow-sm hover:border-outline-variant transition-colors">
+<a class="flex items-center justify-between gap-2 min-h-[48px] group" href="#">
+<div class="flex items-center gap-2.5 text-primary" data-icon="description">
+<span class="material-symbols-outlined text-[20px]">description</span>
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface group-hover:text-primary transition-colors">
+              View full audit report
+            </h2>
+</div>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant group-hover:text-primary transition-colors" data-icon="chevron_right">chevron_right</span>
+</a>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+          Complete signed execution report containing reproduction artifacts and raw packet traces.
+        </p>
+</section>
+</main>
+<!-- 9. Compact Stacked Footer -->
+<footer class="bg-surface-container-low px-margin-mobile py-space-xl flex flex-col gap-space-md w-full mt-auto">
+<a class="flex items-center gap-1.5 min-h-[44px] font-headline-sm text-headline-sm font-bold text-on-surface" href="#">
+<span>PenLoop</span>
+<span class="w-2 h-2 rounded-full bg-primary inline-block"></span>
+</a>
+<nav class="flex flex-wrap gap-x-4 gap-y-0">
+<a class="inline-flex items-center min-h-[44px] font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">How it Works</a>
+<a class="inline-flex items-center min-h-[44px] font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Rules of Engagement</a>
+<a class="inline-flex items-center min-h-[44px] font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy &amp; Security</a>
+<a class="inline-flex items-center min-h-[44px] font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Documentation</a>
+</nav>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+        © 2025 PenLoop Security Inc. Continuous verification without noise.
+      </p>
+<div class="flex items-center gap-2 pt-1">
+<span class="w-2 h-2 rounded-full bg-primary inline-block animate-pulse"></span>
+<span class="font-code-sm text-code-sm text-on-surface-variant">
+          Engine v2.4 Operational
+        </span>
+</div>
+</footer>
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const sortBtn = document.getElementById('sort-btn');
+    const findingsList = document.getElementById('findings-list');
+    if (!sortBtn || !findingsList) return;
+
+    const labelSpan = sortBtn.querySelector('span[aria-live="polite"]');
+    const severityRank = {
+      critical: 4,
+      high: 3,
+      medium: 2,
+      low: 1
+    };
+
+    let descending = false;
+
+    sortBtn.addEventListener('click', () => {
+      descending = !descending;
+      const cards = Array.from(findingsList.querySelectorAll('article'));
+
+      cards.sort((a, b) => {
+        const rankA = severityRank[a.dataset.severity] || 0;
+        const rankB = severityRank[b.dataset.severity] || 0;
+
+        if (rankA !== rankB) {
+          return descending ? rankB - rankA : rankA - rankB;
+        }
+
+        const newA = a.dataset.new === 'true' ? 1 : 0;
+        const newB = b.dataset.new === 'true' ? 1 : 0;
+        return descending ? newB - newA : newA - newB;
+      });
+
+      cards.forEach((card) => findingsList.appendChild(card));
+
+      if (labelSpan) {
+        labelSpan.textContent = descending ? 'Critical first' : 'Low first';
+      }
+    });
+  });
+</script>
+</body></html>
