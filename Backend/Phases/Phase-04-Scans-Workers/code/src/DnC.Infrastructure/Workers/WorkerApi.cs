@@ -240,7 +240,7 @@ public sealed class WorkerApi(
         return new ReportFindingsResponse(accepted, duplicates);
     }
 
-    public async Task<Result> CompleteAsync(Guid scanId, CancellationToken ct)
+    public async Task<Result> CompleteAsync(Guid scanId, CompleteScanRequest request, CancellationToken ct)
     {
         var scan = await OwnScanAsync(scanId, ct);
         if (scan is null)
@@ -252,7 +252,7 @@ public sealed class WorkerApi(
             return Error.Conflict("scan_not_running", $"The scan is {scan.Status}.");
         }
 
-        await results.CompleteAsync(scan, clock.GetUtcNow(), ct);
+        await results.CompleteAsync(scan, Fingerprints(request.Tested), clock.GetUtcNow(), ct);
         await ReleaseAsync(scan, ct);
         audit.AddForWorker(worker.RequiredWorkerId, "scan.completed", "scan", scan.Id, scan.OrgId, new { summary = scan.Summary });
         await db.SaveChangesAsync(ct);
@@ -328,6 +328,20 @@ public sealed class WorkerApi(
         await db.SaveChangesAsync(ct);
         await notifier.ScanChangedAsync(scan.OrgId, scan.ProjectId, scan.Id, scan.Status, scan.Stage, ct);
         return true;
+    }
+
+    /// <summary>The key a finding reported at the same place would get, so the two can be matched.</summary>
+    private static HashSet<string> Fingerprints(IEnumerable<TestedPlace> tested)
+    {
+        var fingerprints = new HashSet<string>();
+        foreach (var place in tested)
+        {
+            if (Hostname.TryNormalize(place.Asset, out var asset))
+            {
+                fingerprints.Add(FindingFingerprint.Compute(asset, place.Endpoint, place.Parameter, place.TestId));
+            }
+        }
+        return fingerprints;
     }
 
     private Task<Scan?> OwnScanAsync(Guid scanId, CancellationToken ct) =>

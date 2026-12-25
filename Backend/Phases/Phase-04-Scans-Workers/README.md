@@ -16,7 +16,7 @@
 | POST | `/internal/scans/claim` | أقدم فحص في الطابور، ومفيش اتنين workers ياخدوا نفس الفحص |
 | POST | `/internal/scans/{id}/progress` | المرحلة الحالية |
 | POST | `/internal/scans/{id}/findings` | الثغرات على دفعات (بتتخزن في Phase 6) |
-| POST | `/internal/scans/{id}/complete`، `/fail`، `/cancelled` | نهاية الفحص |
+| POST | `/internal/scans/{id}/complete`، `/fail`، `/cancelled` | نهاية الفحص. الـ `complete` لازم يبعت `tested`: قايمة الأماكن اللي اتفحصت فعلا |
 
 ## الداتابيز محتاجة إيه
 

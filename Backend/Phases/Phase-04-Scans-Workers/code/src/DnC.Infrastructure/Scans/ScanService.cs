@@ -15,6 +15,7 @@ public sealed class ScanService(
     TenantContext tenant,
     ScanGate gate,
     ScanResults results,
+    ScanCanceller canceller,
     AuditTrail audit,
     IScanNotifier notifier,
     TimeProvider clock) : IScanService
@@ -65,7 +66,10 @@ public sealed class ScanService(
         return scan is null ? Error.NotFound("Scan") : await ToResponseAsync(scan, ct);
     }
 
-    public async Task<Result<ScanResponse>> CancelAsync(Guid scanId, CancellationToken ct)
+    public Task<Result<ScanResponse>> CancelAsync(Guid scanId, CancellationToken ct) =>
+        canceller.RunWithRetryAsync(() => CancelOnceAsync(scanId, ct), ct);
+
+    private async Task<Result<ScanResponse>> CancelOnceAsync(Guid scanId, CancellationToken ct)
     {
         var scan = await db.Scans.FirstOrDefaultAsync(s => s.Id == scanId, ct);
         if (scan is null)
@@ -83,7 +87,7 @@ public sealed class ScanService(
             db.WorkerCommands.Add(WorkerCommand.Create(workerId, WorkerCommandType.StopScan, scan.Id, tenant.RequiredUserId, now));
         }
         audit.Add("scan.cancel_requested", "scan", scan.Id, scan.OrgId);
-        await db.SaveChangesAsync(ct); // a worker saving the same scan at once → 409, try again
+        await db.SaveChangesAsync(ct); // a worker saving the same scan at once → the retry above starts over
 
         await notifier.ScanChangedAsync(scan.OrgId, scan.ProjectId, scan.Id, scan.Status, scan.Stage, ct);
         return await ToResponseAsync(scan, ct);

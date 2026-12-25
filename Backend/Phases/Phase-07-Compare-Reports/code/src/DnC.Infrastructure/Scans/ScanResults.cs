@@ -34,7 +34,8 @@ public sealed class ScanResults(AppDbContext db)
         select s;
 
     /// <summary>Labels the findings, adds the Fixed rows and completes the scan. The caller saves.</summary>
-    public async Task CompleteAsync(Scan scan, DateTimeOffset now, CancellationToken ct)
+    /// <param name="tested">Fingerprints of the places this scan really tested, as its worker reported them.</param>
+    public async Task CompleteAsync(Scan scan, IReadOnlySet<string> tested, DateTimeOffset now, CancellationToken ct)
     {
         var previous = await PreviousCompletedAsync(scan, ct);
 
@@ -63,10 +64,10 @@ public sealed class ScanResults(AppDbContext db)
             row.SetStatus(FindingComparison.Classify(inPrevious.Contains(row.FindingId), seenBefore.Contains(row.FindingId)));
         }
 
-        // Gone from this scan is "fixed" only if this scan could have found it again.
+        // Gone from this scan is "fixed" only if this scan looked there again.
         var stillThere = currentIds.ToHashSet();
         var missing = previousPresent.Where(p => !stillThere.Contains(p.FindingId)).ToList();
-        var retest = await RetestRuleAsync(scan, missing.Select(m => m.FindingId).ToList(), ct);
+        var retest = await RetestRuleAsync(scan, tested, missing.Select(m => m.FindingId).ToList(), ct);
         var addedRows = missing
             .Select(p => retest(p) ? ScanFinding.FixedIn(scan.Id, p, now) : ScanFinding.CarriedForward(scan.Id, p, now))
             .ToList();
@@ -77,10 +78,11 @@ public sealed class ScanResults(AppDbContext db)
     }
 
     /// <summary>
-    /// Could this scan have reported the finding? Only for automated findings whose test is in the scan's
-    /// methodology version and profile, on a host inside the scan's signed scope.
+    /// Did this scan look for the finding again? Only if the worker says it tested that place. The worker is not
+    /// taken at its word: the finding must be automated, its test in the scan's methodology version and profile,
+    /// and its host inside the scan's signed scope.
     /// </summary>
-    private async Task<Func<ScanFinding, bool>> RetestRuleAsync(Scan scan, List<Guid> findingIds, CancellationToken ct)
+    private async Task<Func<ScanFinding, bool>> RetestRuleAsync(Scan scan, IReadOnlySet<string> tested, List<Guid> findingIds, CancellationToken ct)
     {
         if (findingIds.Count == 0)
         {
@@ -94,12 +96,13 @@ public sealed class ScanResults(AppDbContext db)
         var authorization = await db.ScanAuthorizations.IgnoreQueryFilters().AsNoTracking().FirstAsync(a => a.Id == scan.AuthorizationId, ct);
         var findings = await db.Findings.IgnoreQueryFilters().AsNoTracking()
             .Where(f => findingIds.Contains(f.Id))
-            .Select(f => new { f.Id, f.TestId, f.Asset })
+            .Select(f => new { f.Id, f.TestId, f.Asset, f.Fingerprint })
             .ToDictionaryAsync(f => f.Id, ct);
 
         return row =>
             row.Source == FindingSource.Automated
             && findings.TryGetValue(row.FindingId, out var f)
+            && tested.Contains(f.Fingerprint)
             && tests.TryGetValue(f.TestId, out var advancedOnly)
             && (!advancedOnly || scan.Profile == TestProfile.Advanced)
             && authorization.Covers(f.Asset);

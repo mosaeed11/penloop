@@ -38,8 +38,9 @@ public class ScanFinding : IOrgOwned
     public DateTimeOffset? ValidatedAt { get; private set; }
 
     /// <summary>
-    /// Copied from the previous scan because this scan could not have found it again: its test is not in
-    /// this scan's methodology or profile, its host is outside this scan's scope, or an expert found it by hand.
+    /// Copied from the previous scan because this scan did not test its place again: the worker got no real answer
+    /// there (or the page is gone), its test is not in this scan's methodology or profile, its host is outside
+    /// this scan's scope, or an expert found it by hand.
     /// Missing from such a scan says nothing about whether it was fixed, so it stays open.
     /// </summary>
     public bool NotRetested { get; private set; }

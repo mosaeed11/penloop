@@ -52,8 +52,11 @@ public sealed class TestWorker(HttpClient client, Guid id)
     public Task<HttpResponseMessage> ReportAsync(Guid scanId, params ReportedFinding[] findings) =>
         Client.PostJsonAsync($"/internal/scans/{scanId}/findings", new ReportFindingsRequest(findings));
 
-    public async Task CompleteAsync(Guid scanId) =>
-        Assert.Equal(HttpStatusCode.NoContent, (await Client.PostAsync($"/internal/scans/{scanId}/complete", null)).StatusCode);
+    public async Task CompleteAsync(Guid scanId, params TestedPlace[] tested) =>
+        Assert.Equal(HttpStatusCode.NoContent,
+            (await Client.PostJsonAsync($"/internal/scans/{scanId}/complete", new CompleteScanRequest(tested))).StatusCode);
+
+    public static TestedPlace Place(ReportedFinding finding) => new(finding.TestId, finding.Asset, finding.Endpoint, finding.Parameter);
 
     public static ReportedFinding Finding(string host, string endpoint, string testId = "DNC-CFG-001", Severity severity = Severity.Medium, string? parameter = null) =>
         new(testId, $"{testId} on {endpoint}", severity, host, endpoint, parameter, "GET", "What was found", "What it allows", "How to fix it", null);
@@ -67,8 +70,13 @@ public static class ScanKit
     public static async Task<ScanResponse> GetScanAsync(this SignedInUser owner, Guid scanId) =>
         await (await owner.Client.GetAsync($"/api/scans/{scanId}")).ReadAsync<ScanResponse>();
 
-    /// <summary>Runs a whole scan that finds exactly <paramref name="findings"/>.</summary>
-    public static async Task<ScanResponse> RunScanAsync(this SignedInUser owner, ApiFactory factory, Guid projectId, params ReportedFinding[] findings)
+    /// <summary>Runs a whole scan that finds exactly <paramref name="findings"/> and tests nowhere else.</summary>
+    public static Task<ScanResponse> RunScanAsync(this SignedInUser owner, ApiFactory factory, Guid projectId, params ReportedFinding[] findings) =>
+        owner.RunScanAsync(factory, projectId, findings, retested: []);
+
+    /// <summary>The same, and the places of <paramref name="retested"/> were tested again with nothing found there.</summary>
+    public static async Task<ScanResponse> RunScanAsync(this SignedInUser owner, ApiFactory factory, Guid projectId,
+        ReportedFinding[] findings, ReportedFinding[] retested)
     {
         var scan = await owner.StartScanAsync(projectId);
         var worker = await TestWorker.RegisterAsync(factory);
@@ -79,7 +87,7 @@ public static class ScanKit
             var report = await worker.ReportAsync(scan.Id, findings);
             Assert.Equal(HttpStatusCode.OK, report.StatusCode);
         }
-        await worker.CompleteAsync(scan.Id);
+        await worker.CompleteAsync(scan.Id, [.. findings.Concat(retested).Select(TestWorker.Place)]);
         return await owner.GetScanAsync(scan.Id);
     }
 }

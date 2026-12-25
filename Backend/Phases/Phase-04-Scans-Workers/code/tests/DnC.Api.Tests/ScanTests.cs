@@ -170,7 +170,7 @@ public sealed class ScanTests(ApiFactory factory)
         Assert.Equal(2, first.Summary.New);
 
         // b fixed, c new, a still there
-        var second = await owner.RunScanAsync(factory, project.Id, a, c);
+        var second = await owner.RunScanAsync(factory, project.Id, [a, c], retested: [b]);
         var result = await (await owner.Client.GetAsync($"/api/scans/{second.Id}/result")).ReadAsync<ScanResultResponse>();
         Assert.False(result.IsBaseline);
         Assert.Equal(first.Id, result.PreviousScanId);
@@ -295,6 +295,26 @@ public sealed class ScanTests(ApiFactory factory)
         Assert.True((await worker.ProgressAsync(scan.Id, ScanStage.Testing)).CancelRequested);
         Assert.Equal(HttpStatusCode.NoContent, (await worker.Client.PostAsync($"/internal/scans/{scan.Id}/cancelled", null)).StatusCode);
         Assert.Equal(ScanStatus.Cancelled, (await owner.GetScanAsync(scan.Id)).Status);
+    }
+
+    [Fact]
+    public async Task A_worker_saving_the_scan_at_the_same_moment_does_not_refuse_a_cancel()
+    {
+        var owner = await factory.NewClientAsync();
+        var project = await owner.NewScannableProjectAsync(factory);
+        var scan = await owner.StartScanAsync(project.Id);
+        var worker = await TestWorker.RegisterAsync(factory);
+        await worker.ClaimAsync(scan.Id);
+
+        factory.Conflicts.Arm(times: 1);
+        var response = await owner.Client.PostAsync($"/api/scans/{scan.Id}/cancel", null);
+
+        Assert.Equal(1, factory.Conflicts.Injected);
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal(ScanStatus.Cancelling, (await response.ReadAsync<ScanResponse>()).Status);
+        var heartbeat = await (await worker.Client.PostJsonAsync("/internal/workers/heartbeat", new HeartbeatRequest(null, null, null, null, scan.Id)))
+            .ReadAsync<HeartbeatResponse>();
+        Assert.Single(heartbeat.Commands); // the attempt that clashed left no second command behind
     }
 
     // ---------- permission going away stops scans ----------
@@ -439,6 +459,29 @@ public sealed class ScanTests(ApiFactory factory)
     }
 
     [Fact]
+    public async Task Completing_a_scan_needs_the_list_of_tested_places()
+    {
+        var owner = await factory.NewClientAsync();
+        var project = await owner.NewScannableProjectAsync(factory);
+        var scan = await owner.StartScanAsync(project.Id);
+        var worker = await TestWorker.RegisterAsync(factory);
+        await worker.ClaimAsync(scan.Id);
+        var url = $"/internal/scans/{scan.Id}/complete";
+        var place = new TestedPlace("DNC-CFG-001", project.Domain.Hostname, "/", null);
+
+        Assert.Equal(HttpStatusCode.BadRequest, (await worker.Client.PostAsync(url, null)).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await worker.Client.PostJsonAsync(url, new { })).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await worker.Client.PostJsonAsync(url, new CompleteScanRequest([null!]))).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await worker.Client.PostJsonAsync(url, new CompleteScanRequest([place with { TestId = "" }]))).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await worker.Client.PostJsonAsync(url,
+            new CompleteScanRequest([.. Enumerable.Repeat(place, CompleteScanRequestValidator.MaxTested + 1)]))).StatusCode);
+        Assert.Equal(ScanStatus.Running, (await owner.GetScanAsync(scan.Id)).Status);
+
+        await worker.CompleteAsync(scan.Id); // an empty list is fine: nothing was retested
+        Assert.Equal(ScanStatus.Completed, (await owner.GetScanAsync(scan.Id)).Status);
+    }
+
+    [Fact]
     public async Task Worker_keys_and_user_tokens_each_open_only_their_own_door()
     {
         var owner = await factory.NewClientAsync();
@@ -450,7 +493,7 @@ public sealed class ScanTests(ApiFactory factory)
 
         Assert.Equal(HttpStatusCode.Unauthorized, (await owner.Client.PostAsync("/internal/scans/claim", null)).StatusCode);
         Assert.Equal(HttpStatusCode.Unauthorized, (await worker.Client.GetAsync("/api/projects")).StatusCode);
-        Assert.Equal(HttpStatusCode.NotFound, (await otherWorker.Client.PostAsync($"/internal/scans/{scan.Id}/complete", null)).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await otherWorker.Client.PostJsonAsync($"/internal/scans/{scan.Id}/complete", new CompleteScanRequest([]))).StatusCode);
 
         var anonymous = factory.CreateHttpsClient();
         anonymous.DefaultRequestHeaders.Add("X-Worker-Key", "dncw_made-up");

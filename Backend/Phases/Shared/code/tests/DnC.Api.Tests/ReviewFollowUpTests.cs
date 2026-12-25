@@ -126,11 +126,12 @@ public sealed class ReviewFollowUpTests(ApiFactory factory)
         var owner = await factory.NewClientAsync();
         var project = await owner.NewScannableProjectAsync(factory);
         var host = project.Domain.Hostname;
-        await owner.RunScanAsync(factory, project.Id,
-            TestWorker.Finding($"api.{host}", "/x", severity: Severity.High), TestWorker.Finding(host, "/y", severity: Severity.Low));
+        var onApi = TestWorker.Finding($"api.{host}", "/x", severity: Severity.High);
+        var onSite = TestWorker.Finding(host, "/y", severity: Severity.Low);
+        await owner.RunScanAsync(factory, project.Id, onApi, onSite);
 
         await owner.AuthorizeAsync(project.Id, host, inScope: [host]);
-        var narrow = await owner.RunScanAsync(factory, project.Id, TestWorker.Finding(host, "/y", severity: Severity.Low));
+        var narrow = await owner.RunScanAsync(factory, project.Id, [onSite], retested: [onApi]);
 
         Assert.False(narrow.IsBaseline);
         Assert.Equal(1, narrow.Summary.High);
@@ -149,8 +150,9 @@ public sealed class ReviewFollowUpTests(ApiFactory factory)
             "The same reset link works twice.", null, "Invalidate the token after first use.", null, null);
         var added = await (await expert.Client.PostJsonAsync($"/api/expert/requests/{reviewId}/findings", manual)).ReadAsync<ExpertFindingView>();
 
-        // a scan can't retest it, so it is carried
-        var carried = await owner.RunScanAsync(factory, projectId, TestWorker.Finding(host, "/a", severity: Severity.High));
+        // a scan can't close what an expert found by hand, even at a place it tested: it is carried
+        var carried = await owner.RunScanAsync(factory, projectId, [TestWorker.Finding(host, "/a", severity: Severity.High)],
+            retested: [TestWorker.Finding(host, "/reset", "DNC-CFG-001", parameter: "token")]);
         Assert.Equal(1, carried.Summary.Critical);
 
         var url = $"/api/expert/requests/{reviewId}/fixed";
@@ -184,6 +186,24 @@ public sealed class ReviewFollowUpTests(ApiFactory factory)
             TestWorker.Finding(host, "/reset", "DNC-CFG-001", Severity.Critical, "token"));
         Assert.Equal(1, again.Summary.Regression);
         Assert.Equal(FindingStatus.Regression, (await FindingsAsync(owner, again.Id)).Items.Single(f => f.Endpoint == "/reset").Status);
+    }
+
+    [Fact]
+    public async Task An_expert_closes_an_automated_finding_that_later_scans_can_not_reach()
+    {
+        var (owner, projectId, expert, reviewId, _) = await AssignedReviewAsync();
+        var row = (await (await expert.Client.GetAsync($"/api/expert/requests/{reviewId}")).ReadAsync<ExpertWorkspace>()).Findings.Single();
+
+        // the page was taken down, so no scan tests it again and the finding is carried
+        var carried = await owner.RunScanAsync(factory, projectId);
+        Assert.Equal(1, carried.Summary.High);
+
+        Assert.Equal(HttpStatusCode.NoContent, (await expert.Client.PostJsonAsync($"/api/expert/requests/{reviewId}/fixed",
+            new MarkFindingFixedRequest(row.Id, "The page was taken down; its address answers 404."))).StatusCode);
+
+        // closed in the scan that had carried it too, and the next one has nothing to carry
+        Assert.Equal(0, (await owner.GetScanAsync(carried.Id)).Summary.High);
+        Assert.Equal(0, (await owner.RunScanAsync(factory, projectId)).Summary.High);
     }
 
     [Fact]

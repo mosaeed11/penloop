@@ -39,9 +39,9 @@ public sealed class AdminAndExpertTests(ApiFactory factory)
 
         var project = await owner.NewScannableProjectAsync(factory);
         var host = project.Domain.Hostname;
-        var scan = await owner.RunScanAsync(factory, project.Id,
-            TestWorker.Finding(host, "/login", severity: Severity.High),
-            TestWorker.Finding(host, "/about", severity: Severity.Low));
+        var loginFinding = TestWorker.Finding(host, "/login", severity: Severity.High);
+        var aboutFinding = TestWorker.Finding(host, "/about", severity: Severity.Low);
+        var scan = await owner.RunScanAsync(factory, project.Id, loginFinding, aboutFinding);
 
         // the client dismisses one finding as a false positive before asking for the review
         var list = await (await owner.Client.GetAsync($"/api/scans/{scan.Id}/findings")).ReadAsync<PagedResult<FindingListItem>>();
@@ -123,7 +123,8 @@ public sealed class AdminAndExpertTests(ApiFactory factory)
         Assert.Contains(audit.Items, a => a.Action == "expert_request.completed");
 
         // the next automated scan can't find what the expert found by hand: it stays open, not "fixed"
-        var next = await owner.RunScanAsync(factory, project.Id);
+        var next = await owner.RunScanAsync(factory, project.Id, [],
+            retested: [loginFinding, aboutFinding, TestWorker.Finding(host, "/reset", "DNC-AUTH-001", parameter: "token")]);
         Assert.Equal(1, next.Summary.Critical);
         Assert.Equal(0, next.Summary.High);
         var carried = (await (await owner.Client.GetAsync($"/api/scans/{next.Id}/findings")).ReadAsync<PagedResult<FindingListItem>>()).Items

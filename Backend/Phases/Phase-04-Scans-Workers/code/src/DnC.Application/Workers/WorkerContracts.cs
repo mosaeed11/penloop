@@ -54,13 +54,19 @@ public sealed record ReportFindingsResponse(int Accepted, int Duplicates);
 
 public sealed record FailScanRequest(string Reason);
 
+/// <summary>One place where a test ran and got a real answer from the target, whether or not it found anything.</summary>
+public sealed record TestedPlace(string TestId, string Asset, string Endpoint, string? Parameter);
+
+/// <summary>A missing finding is fixed only if its place is listed here. Anything else was not retested and stays open.</summary>
+public sealed record CompleteScanRequest(IReadOnlyList<TestedPlace> Tested);
+
 public interface IWorkerApi
 {
     Task<HeartbeatResponse> HeartbeatAsync(HeartbeatRequest request, CancellationToken ct);
     Task<ScanJob?> ClaimAsync(CancellationToken ct);
     Task<Result<ProgressResponse>> ProgressAsync(Guid scanId, ProgressRequest request, CancellationToken ct);
     Task<Result<ReportFindingsResponse>> ReportFindingsAsync(Guid scanId, ReportFindingsRequest request, CancellationToken ct);
-    Task<Result> CompleteAsync(Guid scanId, CancellationToken ct);
+    Task<Result> CompleteAsync(Guid scanId, CompleteScanRequest request, CancellationToken ct);
     Task<Result> FailAsync(Guid scanId, FailScanRequest request, CancellationToken ct);
     Task<Result> ConfirmCancelledAsync(Guid scanId, CancellationToken ct);
 }
@@ -91,6 +97,24 @@ public sealed class ReportFindingsRequestValidator : AbstractValidator<ReportFin
             f.RuleFor(x => x.Asset).NotEmpty().MaximumLength(253);
             f.RuleFor(x => x.Endpoint).NotEmpty().MaximumLength(2000);
             f.RuleFor(x => x.Parameter).MaximumLength(200);
+        });
+    }
+}
+
+public sealed class CompleteScanRequestValidator : AbstractValidator<CompleteScanRequest>
+{
+    public const int MaxTested = 10_000;
+
+    public CompleteScanRequestValidator()
+    {
+        RuleFor(x => x.Tested).NotNull().Must(t => t is null || t.Count <= MaxTested)
+            .WithMessage($"Send at most {MaxTested} tested places; an empty list means nothing was retested.");
+        RuleForEach(x => x.Tested).NotNull().ChildRules(t =>
+        {
+            t.RuleFor(x => x.TestId).NotEmpty().MaximumLength(50);
+            t.RuleFor(x => x.Asset).NotEmpty().MaximumLength(253);
+            t.RuleFor(x => x.Endpoint).NotEmpty().MaximumLength(2000);
+            t.RuleFor(x => x.Parameter).MaximumLength(200);
         });
     }
 }

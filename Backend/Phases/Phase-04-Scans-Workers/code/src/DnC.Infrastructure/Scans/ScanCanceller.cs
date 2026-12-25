@@ -20,10 +20,10 @@ public sealed class ScanCanceller(AppDbContext db, AuditTrail audit, IScanNotifi
     private readonly List<Scan> _changed = [];
 
     /// <summary>
-    /// Runs an operation that takes permission away, retrying when a worker saved one of the scans
-    /// at the same moment (row version conflict). A safety stop must not fail just because the scan
-    /// was busy: the attempt starts again from fresh data, up to three times. Browsers are told
-    /// after the attempt that saved.
+    /// Runs an operation that stops scans (permission taken away, or a client's cancel), retrying when a
+    /// worker saved one of them at the same moment (row version conflict). A stop must not fail just
+    /// because the scan was busy: the attempt starts again from fresh data, up to three times. Browsers
+    /// are told after the attempt that saved.
     /// </summary>
     public async Task<T> RunWithRetryAsync<T>(Func<Task<T>> attempt, CancellationToken ct)
     {

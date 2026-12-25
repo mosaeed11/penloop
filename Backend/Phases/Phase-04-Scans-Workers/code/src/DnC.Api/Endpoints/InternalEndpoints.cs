@@ -32,9 +32,10 @@ public static class InternalEndpoints
             .Validate<ReportFindingsRequest>()
             .WithSummary("Send findings in batches of up to 200. Evidence is masked before it is stored");
 
-        api.MapPost("/scans/{id:guid}/complete", async (Guid id, IWorkerApi workers, CancellationToken ct) =>
-                (await workers.CompleteAsync(id, ct)).ToNoContent())
-            .WithSummary("The scan finished: findings are compared with the previous scan and counted");
+        api.MapPost("/scans/{id:guid}/complete", async (Guid id, CompleteScanRequest request, IWorkerApi workers, CancellationToken ct) =>
+                (await workers.CompleteAsync(id, request, ct)).ToNoContent())
+            .Validate<CompleteScanRequest>()
+            .WithSummary("The scan finished. Send every place that was really tested: only those can turn a missing finding into fixed");
 
         api.MapPost("/scans/{id:guid}/fail", async (Guid id, FailScanRequest request, IWorkerApi workers, CancellationToken ct) =>
                 (await workers.FailAsync(id, request, ct)).ToNoContent())

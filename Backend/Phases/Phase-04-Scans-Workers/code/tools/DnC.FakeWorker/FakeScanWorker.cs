@@ -74,7 +74,7 @@ public sealed class FakeScanWorker(HttpClient api, TimeSpan stepDelay, Action<st
             await Task.Delay(stepDelay, ct);
         }
 
-        await PostAsync<object>($"/internal/scans/{job.ScanId}/complete", null, ct);
+        await PostAsync<object>($"/internal/scans/{job.ScanId}/complete", new CompleteScanRequest(PlacesFor(job)), ct);
         log("  completed");
         return job.ScanId;
     }
@@ -94,6 +94,12 @@ public sealed class FakeScanWorker(HttpClient api, TimeSpan stepDelay, Action<st
                 new ReportedEvidence($"GET {s.Endpoint} HTTP/1.1\nHost: {job.Hostname}", "HTTP/1.1 200 OK", null, "Sample evidence", null)))
             .ToList();
     }
+
+    /// <summary>Every sample counts as tested, including the ones left out of the findings: those show as fixed.</summary>
+    private static List<TestedPlace> PlacesFor(ScanJob job) =>
+        Samples.Where(s => job.Tests.Any(t => t.TestId == s.TestId))
+            .Select(s => new TestedPlace(s.TestId, job.Hostname, s.Endpoint, s.Parameter))
+            .ToList();
 
     private async Task<T?> PostAsync<T>(string path, object? body, CancellationToken ct) where T : class
     {

@@ -16,13 +16,13 @@ public sealed class FindingAndReportTests(ApiFactory factory)
         var owner = await factory.NewClientAsync();
         var project = await owner.NewScannableProjectAsync(factory, Domain.Authorizations.TestProfile.Advanced);
         var host = project.Domain.Hostname;
-        await owner.RunScanAsync(factory, project.Id,
-            TestWorker.Finding(host, "/search", "DNC-INJ-001", Severity.Critical, "q"),
-            TestWorker.Finding(host, "/", "DNC-CFG-001", Severity.Low));
+        var sqlInjection = TestWorker.Finding(host, "/search", "DNC-INJ-001", Severity.Critical, "q");
+        var missingHeader = TestWorker.Finding(host, "/", "DNC-CFG-001", Severity.Low);
+        await owner.RunScanAsync(factory, project.Id, sqlInjection, missingHeader);
 
-        // a Basic scan can't run the injection test: gone from it proves nothing
+        // a Basic scan can't run the injection test: gone from it proves nothing, even if the worker says it looked
         await owner.AuthorizeAsync(project.Id, host, Domain.Authorizations.TestProfile.Basic);
-        var basic = await owner.RunScanAsync(factory, project.Id);
+        var basic = await owner.RunScanAsync(factory, project.Id, [], retested: [sqlInjection, missingHeader]);
         Assert.Equal(1, basic.Summary.Critical);
         Assert.Equal(0, basic.Summary.Low);
 
@@ -38,6 +38,38 @@ public sealed class FindingAndReportTests(ApiFactory factory)
         var again = await owner.RunScanAsync(factory, project.Id);
         Assert.Equal(1, again.Summary.Critical);
         Assert.Equal(0, again.Summary.Fixed);
+    }
+
+    [Fact]
+    public async Task A_finding_the_worker_never_tested_again_stays_open()
+    {
+        var owner = await factory.NewClientAsync();
+        var project = await owner.NewScannableProjectAsync(factory);
+        await owner.RunScanAsync(factory, project.Id, TestWorker.Finding(project.Domain.Hostname, "/a", severity: Severity.High));
+
+        var second = await owner.RunScanAsync(factory, project.Id);
+
+        Assert.Equal(1, second.Summary.High);
+        Assert.Equal(0, second.Summary.Fixed);
+        var row = Assert.Single((await (await owner.Client.GetAsync($"/api/scans/{second.Id}/findings")).ReadAsync<PagedResult<FindingListItem>>()).Items);
+        Assert.Equal(FindingStatus.Persistent, row.Status);
+        Assert.True(row.NotRetested);
+    }
+
+    [Fact]
+    public async Task A_tested_place_is_matched_the_way_findings_are()
+    {
+        var owner = await factory.NewClientAsync();
+        var project = await owner.NewScannableProjectAsync(factory);
+        var host = project.Domain.Hostname;
+        await owner.RunScanAsync(factory, project.Id, TestWorker.Finding(host, "/users/17", severity: Severity.High, parameter: "Name"));
+
+        // same endpoint once ids are normalized; host and parameter don't depend on case
+        var second = await owner.RunScanAsync(factory, project.Id, [],
+            retested: [TestWorker.Finding(host.ToUpperInvariant(), "/users/42?page=2", parameter: "name")]);
+
+        Assert.Equal(1, second.Summary.Fixed);
+        Assert.Equal(0, second.Summary.High);
     }
 
     [Fact]
@@ -94,7 +126,7 @@ public sealed class FindingAndReportTests(ApiFactory factory)
         var project = await owner.NewScannableProjectAsync(factory);
         var a = TestWorker.Finding(project.Domain.Hostname, "/a");
         await owner.RunScanAsync(factory, project.Id, a);
-        await owner.RunScanAsync(factory, project.Id);
+        await owner.RunScanAsync(factory, project.Id, [], retested: [a]);
         var third = await owner.RunScanAsync(factory, project.Id, a);
 
         var item = (await (await owner.Client.GetAsync($"/api/scans/{third.Id}/findings")).ReadAsync<PagedResult<FindingListItem>>()).Items[0];
@@ -114,7 +146,7 @@ public sealed class FindingAndReportTests(ApiFactory factory)
         var c = TestWorker.Finding(host, "/c");
 
         var first = await owner.RunScanAsync(factory, project.Id, a, b);
-        var second = await owner.RunScanAsync(factory, project.Id, a);
+        var second = await owner.RunScanAsync(factory, project.Id, [a], retested: [b]);
         var third = await owner.RunScanAsync(factory, project.Id, a, b, c);
 
         // order of the query parameters doesn't matter: the older scan is worked out from the dates

@@ -117,8 +117,8 @@ public sealed class ExpertPanelService(
     }
 
     /// <summary>
-    /// The only way to close a finding no scan can retest (one an expert found by hand, or a host that left
-    /// the scope). Same rules as a verdict: the assigned expert, while the review is open.
+    /// The only way to close a finding no scan can retest (one an expert found by hand, a page that is gone, or a
+    /// host that left the scope). Same rules as a verdict: the assigned expert, while the review is open.
     /// </summary>
     public async Task<Result> MarkFixedAsync(Guid requestId, MarkFindingFixedRequest body, CancellationToken ct)
     {
