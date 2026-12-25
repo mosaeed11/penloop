@@ -68,6 +68,26 @@ class AppColors {
   static const Color regressionSoft = Color(0xFFFAF5FF);
   static const Color regressionBorder = Color(0xFFF3E8FF);
 
+  // Inverse & Fixed Tokens (من Stitch / DESIGN.md - للكروت الداكنة والشارات)
+  static const Color onSurface = Color(0xFF191C1E);
+  static const Color surfaceVariant = Color(0xFFE0E3E5);
+  static const Color inverseSurface = Color(0xFF2D3133);
+  static const Color inverseOnSurface = Color(0xFFEFF1F3);
+  static const Color inversePrimary = Color(0xFF6BD8CB);
+  static const Color primaryFixed = Color(0xFF89F5E7);
+  static const Color primaryFixedDim = Color(0xFF6BD8CB);
+  static const Color onPrimaryFixed = Color(0xFF00201D);
+  static const Color onPrimaryFixedVariant = Color(0xFF005049);
+  static const Color secondaryFixed = Color(0xFF9CF2E8);
+  static const Color secondaryFixedDim = Color(0xFF80D5CB);
+  static const Color onSecondaryFixed = Color(0xFF00201D);
+  static const Color onSecondaryFixedVariant = Color(0xFF00504A);
+  static const Color tertiaryFixedDim = Color(0xFFBEC6E0);
+  static const Color onTertiaryFixed = Color(0xFF131B2E);
+  static const Color onTertiaryFixedVariant = Color(0xFF3F465C);
+  static const Color tertiaryContainer = Color(0xFF6C748B);
+  static const Color onTertiaryContainer = Color(0xFFFEFCFF);
+
   // Error
   static const Color error = Color(0xFFBA1A1A);
   static const Color errorContainer = Color(0xFFFFDAD6);

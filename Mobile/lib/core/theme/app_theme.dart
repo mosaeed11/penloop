@@ -10,28 +10,37 @@ import 'app_colors.dart';
 class AppTypography {
   AppTypography._();
 
-  // عناوين (Plus Jakarta Sans)
+  // عناوين (Plus Jakarta Sans) - القيم مطابقة لـ DESIGN.md
   static TextStyle get displayLg => GoogleFonts.plusJakartaSans(
         fontSize: 48,
         fontWeight: FontWeight.w700,
         height: 56 / 48,
-        letterSpacing: -0.4,
+        letterSpacing: -1.2,
         color: AppColors.textPrimary,
       );
 
   static TextStyle get headlineLg => GoogleFonts.plusJakartaSans(
+        fontSize: 32,
+        fontWeight: FontWeight.w600,
+        height: 40 / 32,
+        letterSpacing: -0.64,
+        color: AppColors.textPrimary,
+      );
+
+  /// عنوان الصفحة على الموبايل (Stitch: headline-lg-mobile = 24px)
+  static TextStyle get headlineLgMobile => GoogleFonts.plusJakartaSans(
         fontSize: 24,
         fontWeight: FontWeight.w600,
         height: 32 / 24,
-        letterSpacing: -0.3,
+        letterSpacing: -0.36,
         color: AppColors.textPrimary,
       );
 
   static TextStyle get headlineMd => GoogleFonts.plusJakartaSans(
-        fontSize: 20,
+        fontSize: 24,
         fontWeight: FontWeight.w600,
-        height: 28 / 20,
-        letterSpacing: -0.2,
+        height: 32 / 24,
+        letterSpacing: -0.36,
         color: AppColors.textPrimary,
       );
 
@@ -39,7 +48,7 @@ class AppTypography {
         fontSize: 18,
         fontWeight: FontWeight.w600,
         height: 26 / 18,
-        letterSpacing: -0.15,
+        letterSpacing: -0.18,
         color: AppColors.textPrimary,
       );
 
@@ -62,6 +71,7 @@ class AppTypography {
         fontSize: 13,
         fontWeight: FontWeight.w400,
         height: 20 / 13,
+        letterSpacing: 0.13,
         color: AppColors.textSecondary,
       );
 
@@ -78,7 +88,7 @@ class AppTypography {
         fontSize: 14,
         fontWeight: FontWeight.w500,
         height: 22 / 14,
-        letterSpacing: -0.1,
+        letterSpacing: -0.14,
         color: AppColors.textPrimary,
       );
 
@@ -135,7 +145,7 @@ class AppTheme {
           .copyWith(
             displayLarge: AppTypography.displayLg,
             headlineLarge: AppTypography.headlineLg,
-            headlineMedium: AppTypography.headlineMd,
+            headlineMedium: AppTypography.headlineLgMobile,
             headlineSmall: AppTypography.headlineSm,
             bodyLarge: AppTypography.bodyLg,
             bodyMedium: AppTypography.bodyMd,

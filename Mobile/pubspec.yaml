@@ -30,3 +30,11 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^4.0.0
+
+# أيقونات Material (Material Symbols Outlined المستخدمة في شاشات Stitch)
+flutter:
+  uses-material-design: true
+  # خطوط التصميم (Plus Jakarta Sans / Inter / JetBrains Mono) مضمّنة محلياً
+  # بنفس أسماء ملفات Google Fonts حتى يقرأها google_fonts بدون إنترنت.
+  assets:
+    - assets/google_fonts/
