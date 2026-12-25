@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DnC.Api/DnC.Api.csproj" />
+    <Project Path="src/DnC.Application/DnC.Application.csproj" />
+    <Project Path="src/DnC.Domain/DnC.Domain.csproj" />
+    <Project Path="src/DnC.Infrastructure/DnC.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DnC.Api.Tests/DnC.Api.Tests.csproj" />
+    <Project Path="tests/DnC.Domain.Tests/DnC.Domain.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/DnC.FakeWorker/DnC.FakeWorker.csproj" />
+  </Folder>
+</Solution>

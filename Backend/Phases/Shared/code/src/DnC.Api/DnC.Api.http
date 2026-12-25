@@ -1,0 +1,50 @@
+### Try the auth endpoints from Visual Studio: click "Send request" above each one.
+### Run the API first (F5, profile "http").
+
+@host = http://localhost:5129
+@email = owner@example.test
+@password = Str0ng!Passw0rd
+
+### Terms version the register form has to send
+GET {{host}}/api/legal/current
+
+### Register (user + organization, the user becomes owner)
+POST {{host}}/api/register
+Content-Type: application/json
+
+{
+  "fullName": "Test Owner",
+  "email": "{{email}}",
+  "password": "{{password}}",
+  "organizationName": "Acme Security",
+  "legalVersion": "dev-1"
+}
+
+### Login: copy accessToken from the answer into @token below
+# @name login
+POST {{host}}/api/login
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "{{password}}"
+}
+
+###
+@token = {{login.response.body.$.accessToken}}
+
+### Current user
+GET {{host}}/api/me
+Authorization: Bearer {{token}}
+
+### Logout (this device only)
+POST {{host}}/api/logout
+Authorization: Bearer {{token}}
+
+### Forgot password: the link shows up in the Output window (no email provider yet)
+POST {{host}}/api/forgot-password
+Content-Type: application/json
+
+{
+  "email": "{{email}}"
+}
