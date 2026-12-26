@@ -19,7 +19,7 @@ internal static class Program
         var key = Environment.GetEnvironmentVariable("DNC_WORKER_KEY");
         if (string.IsNullOrWhiteSpace(key))
         {
-            Console.Error.WriteLine("Set DNC_WORKER_KEY to a worker key (admin panel: POST /api/admin/workers).");
+            Console.Error.WriteLine("Set DNC_WORKER_KEY to a worker key (admin panel: POST /api/v1/admin/workers).");
             return 1;
         }
 

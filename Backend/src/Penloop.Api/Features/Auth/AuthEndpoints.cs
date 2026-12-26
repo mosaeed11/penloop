@@ -11,15 +11,15 @@ public static class AuthEndpoints
     // The refresh token lives in an HttpOnly cookie: JavaScript in the React app can't read it,
     // so an XSS bug can't steal it. The short-lived access token stays in memory on the client.
     private const string RefreshCookie = "dnc_refresh";
-    // Only /api/refresh needs it, so the browser doesn't attach it to every other API call.
-    private const string RefreshCookiePath = "/api/refresh";
+    // Only /api/v1/auth/refresh needs it, so the browser doesn't attach it to every other API call.
+    private const string RefreshCookiePath = "/api/v1/auth/refresh";
 
     public static IEndpointRouteBuilder MapAuthEndpoints(this IEndpointRouteBuilder app)
     {
-        var api = app.MapGroup("/api").WithTags("Auth");
+        var api = app.MapGroup("/api/v1").WithTags("Auth");
 
         // The only endpoints open without a token. Everything else falls under the fallback policy.
-        var publicAuth = api.MapGroup("").AllowAnonymous().RequireRateLimiting(RateLimitPolicy);
+        var publicAuth = api.MapGroup("/auth").AllowAnonymous().RequireRateLimiting(RateLimitPolicy);
 
         publicAuth.MapPost("/register", Register)
             .Validate<RegisterRequest>()
@@ -46,9 +46,9 @@ public static class AuthEndpoints
 
         api.MapGet("/legal/current", CurrentLegalVersion)
             .AllowAnonymous()
-            .WithSummary("The terms version the register form must send");
+            .WithSummary("The terms the register form shows");
 
-        api.MapPost("/logout", Logout)
+        api.MapPost("/auth/logout", Logout)
             .RequireAuthorization()
             .WithSummary("Sign out this device only");
 
@@ -64,7 +64,7 @@ public static class AuthEndpoints
     {
         var result = await auth.RegisterAsync(request, ClientOf(http), ct);
         return result.Succeeded
-            ? Results.Created("/api/me", result.Value)
+            ? Results.Created("/api/v1/me", result.Value)
             : ToProblem(result.Error!.Value, result.Details);
     }
 

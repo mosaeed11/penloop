@@ -85,7 +85,7 @@ public interface IFindingService
     Task<Result<FindingDetails>> GetAsync(Guid scanFindingId, CancellationToken ct);
     Task<Result<FindingDetails>> UpdateAsync(Guid scanFindingId, UpdateFindingRequest request, CancellationToken ct);
     Task<Result<FindingHistory>> HistoryAsync(Guid scanFindingId, CancellationToken ct);
-    Task<Result<CompareResponse>> CompareAsync(Guid projectId, Guid scan1, Guid scan2, CancellationToken ct);
+    Task<Result<CompareResponse>> CompareAsync(Guid scanId, Guid? otherScanId, CancellationToken ct);
 }
 
 // ---- Reports ----

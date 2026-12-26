@@ -8,16 +8,16 @@
 
 | Method | Endpoint | بيعمل إيه |
 |---|---|---|
-| GET | `/api/admin/overview` | أرقام عامة: الـ workers والطابور والفحوصات الفاشلة |
-| GET, POST | `/api/admin/workers` | الـ workers وحالتهم، وتسجيل worker جديد (المفتاح بيظهر مرة واحدة) |
-| GET | `/api/admin/workers/{id}` | استهلاكه، وآخر فحوصاته، وآخر أوامره |
-| POST | `/api/admin/workers/{id}/actions` | أوامر من قايمة ثابتة بس: stop_scan وrestart_worker وdisable_worker وenable_worker |
-| POST | `/api/admin/workers/{id}/rotate-key` | مفتاح جديد، والقديم بيقف فورا |
-| GET | `/api/admin/scans` | فحوصات كل المنظمات |
-| GET, PATCH | `/api/admin/users` | المستخدمين، وتغيير الدور، والإيقاف |
-| GET, POST, PATCH, DELETE | `/api/admin/methodology` | نسخ المنهجية واختباراتها، والنشر. المنشور مابيتعدلش |
-| GET, POST | `/api/admin/expert-requests`، `/{id}/assign` | الطلبات، وتعيين خبير وإشعاره |
-| GET | `/api/admin/audit` | سجل الأحداث، قراءة بس |
+| GET | `/api/v1/admin/overview` | أرقام عامة: الـ workers والطابور والفحوصات الفاشلة |
+| GET, POST | `/api/v1/admin/workers` | الـ workers وحالتهم، وتسجيل worker جديد (المفتاح بيظهر مرة واحدة) |
+| GET | `/api/v1/admin/workers/{id}` | استهلاكه، وآخر فحوصاته، وآخر أوامره |
+| POST | `/api/v1/admin/workers/{id}/actions` | أوامر من قايمة ثابتة بس: stop_scan وrestart_worker وdisable_worker وenable_worker |
+| POST | `/api/v1/admin/workers/{id}/rotate-key` | مفتاح جديد، والقديم بيقف فورا |
+| GET | `/api/v1/admin/scans` | فحوصات كل المنظمات |
+| GET, PATCH | `/api/v1/admin/users` | المستخدمين، وتغيير الدور، والإيقاف |
+| GET, POST, PATCH, DELETE | `/api/v1/admin/methodology` | نسخ المنهجية واختباراتها، والنشر. المنشور مابيتعدلش |
+| GET, POST | `/api/v1/admin/expert-requests`، `/{id}/assign` | الطلبات، وتعيين خبير وإشعاره |
+| GET | `/api/v1/admin/audit` | سجل الأحداث، قراءة بس |
 
 ## الداتابيز محتاجة إيه
 

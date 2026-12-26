@@ -102,8 +102,8 @@ public sealed class ProductionTests(ApiFactory factory)
 
     [Theory]
     [InlineData("/health", HttpStatusCode.OK)]
-    [InlineData("/api/me", HttpStatusCode.Unauthorized)]
-    [InlineData("/api/legal/no-such-page", HttpStatusCode.Unauthorized)] // unknown addresses ask for a token too
+    [InlineData("/api/v1/me", HttpStatusCode.Unauthorized)]
+    [InlineData("/api/v1/legal/no-such-page", HttpStatusCode.Unauthorized)] // unknown addresses ask for a token too
     public async Task Every_answer_has_the_security_headers(string path, HttpStatusCode expected)
     {
         var response = await factory.CreateHttpsClient().GetAsync(path);

@@ -19,10 +19,10 @@ public sealed class DomainAndAuthorizationTests(ApiFactory factory)
         var owner = await factory.NewClientAsync();
         var project = await owner.NewProjectAsync();
 
-        var before = await (await owner.Client.GetAsync($"/api/projects/{project.Id}/verify-domain")).ReadAsync<DomainVerificationInstructions>();
+        var before = await (await owner.Client.GetAsync($"/api/v1/websites/{project.Id}/verify-dns")).ReadAsync<DomainVerificationInstructions>();
         Assert.Null(before.RecordValue);
 
-        var issued = await (await owner.Client.PostAsync($"/api/projects/{project.Id}/verify-domain", null)).ReadAsync<DomainVerificationInstructions>();
+        var issued = await (await owner.Client.PostAsync($"/api/v1/websites/{project.Id}/verify-dns/token", null)).ReadAsync<DomainVerificationInstructions>();
 
         Assert.Equal("TXT", issued.RecordType);
         Assert.Equal($"_dnc-verify.{project.Domain.Hostname}", issued.RecordName);
@@ -35,22 +35,22 @@ public sealed class DomainAndAuthorizationTests(ApiFactory factory)
     {
         var owner = await factory.NewClientAsync();
         var project = await owner.NewProjectAsync();
-        var instructions = await (await owner.Client.PostAsync($"/api/projects/{project.Id}/verify-domain", null))
+        var instructions = await (await owner.Client.PostAsync($"/api/v1/websites/{project.Id}/verify-dns/token", null))
             .ReadAsync<DomainVerificationInstructions>();
         factory.Dns.SetTxt(instructions.RecordName, instructions.RecordValue!);
 
         // the old site's record is right, but the project moves to another site mid-lookup
         var other = ProjectKit.NewDomain();
         factory.Dns.DuringLookup(instructions.RecordName, async () =>
-            Assert.Equal(HttpStatusCode.OK, (await owner.Client.PutJsonAsync($"/api/projects/{project.Id}/domain", new ChangeDomainRequest(other))).StatusCode));
+            Assert.Equal(HttpStatusCode.OK, (await owner.Client.PutJsonAsync($"/api/v1/websites/{project.Id}/domain", new ChangeDomainRequest(other))).StatusCode));
 
-        var check = await owner.Client.PostAsync($"/api/projects/{project.Id}/verify-domain/check", null);
+        var check = await owner.Client.PostAsync($"/api/v1/websites/{project.Id}/verify-dns", null);
         Assert.Equal("domain_changed_during_check", await check.ProblemCodeAsync());
 
-        var after = await (await owner.Client.GetAsync($"/api/projects/{project.Id}/verify-domain")).ReadAsync<DomainVerificationInstructions>();
+        var after = await (await owner.Client.GetAsync($"/api/v1/websites/{project.Id}/verify-dns")).ReadAsync<DomainVerificationInstructions>();
         Assert.Equal(other, after.Hostname);
         Assert.Equal(DomainStatus.Unverified, after.Status);
-        var scan = await owner.Client.PostAsync($"/api/projects/{project.Id}/scans", null);
+        var scan = await owner.Client.PostAsync($"/api/v1/websites/{project.Id}/scans", null);
         Assert.Equal(HttpStatusCode.Forbidden, scan.StatusCode);
     }
 
@@ -62,7 +62,7 @@ public sealed class DomainAndAuthorizationTests(ApiFactory factory)
         var request = await owner.AuthorizationRequestAsync(project.Domain.Hostname);
 
         var responses = await Task.WhenAll(Enumerable.Range(0, 6)
-            .Select(_ => owner.Client.PostJsonAsync($"/api/projects/{project.Id}/authorization", request)));
+            .Select(_ => owner.Client.PutJsonAsync($"/api/v1/websites/{project.Id}/scope", request)));
         Assert.All(responses, r => Assert.True(r.StatusCode is HttpStatusCode.Created or HttpStatusCode.OK or HttpStatusCode.Conflict, r.StatusCode.ToString()));
 
         using var scope = factory.Services.CreateScope();
@@ -76,12 +76,12 @@ public sealed class DomainAndAuthorizationTests(ApiFactory factory)
         var owner = await factory.NewClientAsync();
         var project = await owner.NewVerifiedProjectAsync(factory);
 
-        var noScope = await owner.Client.PostAsync($"/api/projects/{project.Id}/authorization",
+        var noScope = await owner.Client.PutAsync($"/api/v1/websites/{project.Id}/scope",
             new StringContent("""{"profile":"basic","rulesOfEngagement":"x","expiresAt":"2030-01-01T00:00:00Z","policyVersion":"1","accept":true}""",
                 System.Text.Encoding.UTF8, "application/json"));
         Assert.Equal(HttpStatusCode.BadRequest, noScope.StatusCode);
 
-        var hugePage = await owner.Client.GetAsync("/api/projects?page=2147483647&pageSize=100");
+        var hugePage = await owner.Client.GetAsync("/api/v1/websites?page=2147483647&pageSize=100");
         Assert.Equal(HttpStatusCode.OK, hugePage.StatusCode);
     }
 
@@ -91,25 +91,25 @@ public sealed class DomainAndAuthorizationTests(ApiFactory factory)
         var owner = await factory.NewClientAsync();
         var project = await owner.NewProjectAsync();
 
-        var noToken = await (await owner.Client.PostAsync($"/api/projects/{project.Id}/verify-domain/check", null)).ReadAsync<DomainCheckResponse>();
+        var noToken = await (await owner.Client.PostAsync($"/api/v1/websites/{project.Id}/verify-dns", null)).ReadAsync<DomainCheckResponse>();
         Assert.Equal(DomainCheckOutcome.NoTokenIssued, noToken.Outcome);
 
-        var issued = await (await owner.Client.PostAsync($"/api/projects/{project.Id}/verify-domain", null)).ReadAsync<DomainVerificationInstructions>();
+        var issued = await (await owner.Client.PostAsync($"/api/v1/websites/{project.Id}/verify-dns/token", null)).ReadAsync<DomainVerificationInstructions>();
 
-        var missing = await (await owner.Client.PostAsync($"/api/projects/{project.Id}/verify-domain/check", null)).ReadAsync<DomainCheckResponse>();
+        var missing = await (await owner.Client.PostAsync($"/api/v1/websites/{project.Id}/verify-dns", null)).ReadAsync<DomainCheckResponse>();
         Assert.Equal(DomainCheckOutcome.RecordNotFound, missing.Outcome);
         Assert.False(missing.Verified);
 
         factory.Dns.SetTxt(issued.RecordName, "dnc-verify=someone-elses-token");
-        var wrong = await (await owner.Client.PostAsync($"/api/projects/{project.Id}/verify-domain/check", null)).ReadAsync<DomainCheckResponse>();
+        var wrong = await (await owner.Client.PostAsync($"/api/v1/websites/{project.Id}/verify-dns", null)).ReadAsync<DomainCheckResponse>();
         Assert.Equal(DomainCheckOutcome.WrongValue, wrong.Outcome);
 
         factory.Dns.SetTxt(issued.RecordName, issued.RecordValue!);
-        var ok = await (await owner.Client.PostAsync($"/api/projects/{project.Id}/verify-domain/check", null)).ReadAsync<DomainCheckResponse>();
+        var ok = await (await owner.Client.PostAsync($"/api/v1/websites/{project.Id}/verify-dns", null)).ReadAsync<DomainCheckResponse>();
         Assert.True(ok.Verified);
         Assert.Equal(DomainStatus.Verified, ok.Domain.Status);
 
-        var details = await (await owner.Client.GetAsync($"/api/projects/{project.Id}")).ReadAsync<ProjectDetails>();
+        var details = await (await owner.Client.GetAsync($"/api/v1/websites/{project.Id}")).ReadAsync<ProjectDetails>();
         Assert.Equal(NextStep.Authorize, details.NextStep);
 
         // all four attempts are in the audit log
@@ -124,10 +124,10 @@ public sealed class DomainAndAuthorizationTests(ApiFactory factory)
     {
         var owner = await factory.NewClientAsync();
         var project = await owner.NewProjectAsync();
-        var issued = await (await owner.Client.PostAsync($"/api/projects/{project.Id}/verify-domain", null)).ReadAsync<DomainVerificationInstructions>();
+        var issued = await (await owner.Client.PostAsync($"/api/v1/websites/{project.Id}/verify-dns/token", null)).ReadAsync<DomainVerificationInstructions>();
         factory.Dns.Break(issued.RecordName);
 
-        var result = await (await owner.Client.PostAsync($"/api/projects/{project.Id}/verify-domain/check", null)).ReadAsync<DomainCheckResponse>();
+        var result = await (await owner.Client.PostAsync($"/api/v1/websites/{project.Id}/verify-dns", null)).ReadAsync<DomainCheckResponse>();
 
         Assert.Equal(DomainCheckOutcome.LookupFailed, result.Outcome);
     }
@@ -139,7 +139,7 @@ public sealed class DomainAndAuthorizationTests(ApiFactory factory)
         var project = await owner.NewProjectAsync();
         var request = await owner.AuthorizationRequestAsync(project.Domain.Hostname);
 
-        var response = await owner.Client.PostJsonAsync($"/api/projects/{project.Id}/authorization", request);
+        var response = await owner.Client.PutJsonAsync($"/api/v1/websites/{project.Id}/scope", request);
 
         Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
         Assert.Equal("domain_not_verified", await response.ProblemCodeAsync());
@@ -152,7 +152,7 @@ public sealed class DomainAndAuthorizationTests(ApiFactory factory)
         var project = await owner.NewVerifiedProjectAsync(factory);
         var request = await owner.AuthorizationRequestAsync(project.Domain.Hostname, inScope: [project.Domain.Hostname, "evil.com"]);
 
-        var response = await owner.Client.PostJsonAsync($"/api/projects/{project.Id}/authorization", request);
+        var response = await owner.Client.PutJsonAsync($"/api/v1/websites/{project.Id}/scope", request);
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
     }
@@ -165,11 +165,11 @@ public sealed class DomainAndAuthorizationTests(ApiFactory factory)
         var request = await owner.AuthorizationRequestAsync(project.Domain.Hostname);
 
         Assert.Equal(HttpStatusCode.BadRequest,
-            (await owner.Client.PostJsonAsync($"/api/projects/{project.Id}/authorization", request with { Accept = false })).StatusCode);
+            (await owner.Client.PutJsonAsync($"/api/v1/websites/{project.Id}/scope", request with { Accept = false })).StatusCode);
         Assert.Equal(HttpStatusCode.BadRequest,
-            (await owner.Client.PostJsonAsync($"/api/projects/{project.Id}/authorization", request with { PolicyVersion = "old" })).StatusCode);
+            (await owner.Client.PutJsonAsync($"/api/v1/websites/{project.Id}/scope", request with { PolicyVersion = "old" })).StatusCode);
         Assert.Equal(HttpStatusCode.BadRequest,
-            (await owner.Client.PostJsonAsync($"/api/projects/{project.Id}/authorization", request with { ExpiresAt = DateTimeOffset.UtcNow.AddDays(-1) })).StatusCode);
+            (await owner.Client.PutJsonAsync($"/api/v1/websites/{project.Id}/scope", request with { ExpiresAt = DateTimeOffset.UtcNow.AddDays(-1) })).StatusCode);
     }
 
     [Fact]
@@ -187,10 +187,10 @@ public sealed class DomainAndAuthorizationTests(ApiFactory factory)
         Assert.Equal([$"*.{host}"], signed.InScope);
         Assert.Equal(TestProfile.Advanced, signed.Profile);
 
-        var current = await (await owner.Client.GetAsync($"/api/projects/{project.Id}/authorization")).ReadAsync<AuthorizationResponse>();
+        var current = await (await owner.Client.GetAsync($"/api/v1/websites/{project.Id}/scope")).ReadAsync<AuthorizationResponse>();
         Assert.Equal(signed.Id, current.Id);
 
-        var details = await (await owner.Client.GetAsync($"/api/projects/{project.Id}")).ReadAsync<ProjectDetails>();
+        var details = await (await owner.Client.GetAsync($"/api/v1/websites/{project.Id}")).ReadAsync<ProjectDetails>();
         Assert.Equal(NextStep.StartScan, details.NextStep);
         Assert.Equal(signed.Id, details.Authorization!.Id);
     }
@@ -204,7 +204,7 @@ public sealed class DomainAndAuthorizationTests(ApiFactory factory)
 
         var second = await owner.AuthorizeAsync(project.Id, project.Domain.Hostname, inScope: [project.Domain.Hostname]);
 
-        var history = await (await owner.Client.GetAsync($"/api/projects/{project.Id}/authorizations")).ReadAsync<List<AuthorizationResponse>>();
+        var history = await (await owner.Client.GetAsync($"/api/v1/websites/{project.Id}/scope/history")).ReadAsync<List<AuthorizationResponse>>();
         Assert.Equal(2, history.Count);
         var old = history.Single(a => a.Id == first.Id);
         Assert.False(old.IsActive);
@@ -219,14 +219,14 @@ public sealed class DomainAndAuthorizationTests(ApiFactory factory)
         var project = await owner.NewVerifiedProjectAsync(factory);
         await owner.AuthorizeAsync(project.Id, project.Domain.Hostname);
 
-        var changed = await (await owner.Client.PutJsonAsync($"/api/projects/{project.Id}/domain", new ChangeDomainRequest(ProjectKit.NewDomain())))
+        var changed = await (await owner.Client.PutJsonAsync($"/api/v1/websites/{project.Id}/domain", new ChangeDomainRequest(ProjectKit.NewDomain())))
             .ReadAsync<ProjectDetails>();
 
         Assert.Equal(DomainStatus.Unverified, changed.Domain.Status);
         Assert.Null(changed.Authorization);
         Assert.Equal(NextStep.VerifyDomain, changed.NextStep);
 
-        var active = await owner.Client.GetAsync($"/api/projects/{project.Id}/authorization");
+        var active = await owner.Client.GetAsync($"/api/v1/websites/{project.Id}/scope");
         Assert.Equal("null", await active.Content.ReadAsStringAsync());
     }
 
@@ -237,8 +237,8 @@ public sealed class DomainAndAuthorizationTests(ApiFactory factory)
         var project = await owner.NewVerifiedProjectAsync(factory);
         await owner.AuthorizeAsync(project.Id, project.Domain.Hostname);
 
-        Assert.Equal(HttpStatusCode.NoContent, (await owner.Client.DeleteAsync($"/api/projects/{project.Id}/authorization")).StatusCode);
-        Assert.Equal(HttpStatusCode.Conflict, (await owner.Client.DeleteAsync($"/api/projects/{project.Id}/authorization")).StatusCode);
+        Assert.Equal(HttpStatusCode.NoContent, (await owner.Client.DeleteAsync($"/api/v1/websites/{project.Id}/scope")).StatusCode);
+        Assert.Equal(HttpStatusCode.Conflict, (await owner.Client.DeleteAsync($"/api/v1/websites/{project.Id}/scope")).StatusCode);
     }
 
     [Fact]
@@ -249,12 +249,12 @@ public sealed class DomainAndAuthorizationTests(ApiFactory factory)
         var stranger = await factory.NewClientAsync("Other Org");
         var request = await stranger.AuthorizationRequestAsync(project.Domain.Hostname);
 
-        Assert.Equal(HttpStatusCode.NotFound, (await stranger.Client.PostAsync($"/api/projects/{project.Id}/verify-domain", null)).StatusCode);
-        Assert.Equal(HttpStatusCode.NotFound, (await stranger.Client.PostAsync($"/api/projects/{project.Id}/verify-domain/check", null)).StatusCode);
-        Assert.Equal(HttpStatusCode.NotFound, (await stranger.Client.PostJsonAsync($"/api/projects/{project.Id}/authorization", request)).StatusCode);
-        Assert.Equal(HttpStatusCode.NotFound, (await stranger.Client.GetAsync($"/api/projects/{project.Id}/authorization")).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await stranger.Client.PostAsync($"/api/v1/websites/{project.Id}/verify-dns/token", null)).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await stranger.Client.PostAsync($"/api/v1/websites/{project.Id}/verify-dns", null)).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await stranger.Client.PutJsonAsync($"/api/v1/websites/{project.Id}/scope", request)).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await stranger.Client.GetAsync($"/api/v1/websites/{project.Id}/scope")).StatusCode);
         Assert.Equal(HttpStatusCode.NotFound,
-            (await stranger.Client.PutJsonAsync($"/api/projects/{project.Id}/domain", new ChangeDomainRequest(ProjectKit.NewDomain()))).StatusCode);
+            (await stranger.Client.PutJsonAsync($"/api/v1/websites/{project.Id}/domain", new ChangeDomainRequest(ProjectKit.NewDomain()))).StatusCode);
     }
 
     [Fact]

@@ -8,9 +8,9 @@
 
 | Method | Endpoint | بيعمل إيه |
 |---|---|---|
-| POST | `/api/projects/{id}/scans` | بيتأكد من الدومين والتصريح والنطاق والحد الشهري، ولو في حاجة ناقصة بيرفض بـ `403` والسبب. لو تمام الفحص بيدخل الطابور |
-| GET | `/api/scans/{id}` | الحالة والمرحلة: recon ثم enumeration ثم testing ثم reporting |
-| POST | `/api/scans/{id}/cancel` | اللي في الطابور بيقف فورا، والشغال بيقف بأمان |
+| POST | `/api/v1/websites/{id}/scans` | بيتأكد من الدومين والتصريح والنطاق والحد الشهري، ولو في حاجة ناقصة بيرفض بـ `403` والسبب. لو تمام الفحص بيدخل الطابور |
+| GET | `/api/v1/scans/{id}` | الحالة والمرحلة: recon ثم enumeration ثم testing ثم reporting |
+| POST | `/api/v1/scans/{id}/cancel` | اللي في الطابور بيقف فورا، والشغال بيقف بأمان |
 | hub | `/hubs/scans` | SignalR للتحديث اللحظي بدل الـ polling |
 | POST | `/internal/workers/heartbeat` | الـ worker بيقول إنه شغال، وبياخد الأوامر المستنية |
 | POST | `/internal/scans/claim` | أقدم فحص في الطابور، ومفيش اتنين workers ياخدوا نفس الفحص |

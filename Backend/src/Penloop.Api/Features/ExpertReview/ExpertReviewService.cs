@@ -39,29 +39,20 @@ public sealed class ExpertReviewService(
 {
     internal static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
 
-    public async Task<Result<ExpertReviewResponse>> CreateAsync(Guid projectId, CreateExpertReviewRequest request, CancellationToken ct)
+    public async Task<Result<ExpertReviewResponse>> CreateAsync(Guid scanId, CreateExpertReviewRequest request, CancellationToken ct)
     {
-        var project = await db.Projects.AsNoTracking().FirstOrDefaultAsync(p => p.Id == projectId, ct);
-        if (project is null)
-        {
-            return Error.NotFound("Project");
-        }
-
-        var scan = request.ScanId is { } scanId
-            ? await db.Scans.AsNoTracking().FirstOrDefaultAsync(s => s.Id == scanId && s.ProjectId == projectId, ct)
-            : await db.Scans.AsNoTracking().Where(s => s.ProjectId == projectId && s.Status == ScanStatus.Completed)
-                .OrderByDescending(s => s.FinishedAt).FirstOrDefaultAsync(ct);
+        var scan = await db.Scans.AsNoTracking().FirstOrDefaultAsync(s => s.Id == scanId, ct);
         if (scan is null)
         {
-            return request.ScanId is null
-                ? Error.Conflict("no_completed_scan", "Run a scan first; the expert reviews its results.")
-                : Error.NotFound("Scan");
+            return Error.NotFound("Scan");
         }
         if (scan.Status != ScanStatus.Completed)
         {
             return Error.Conflict("scan_not_completed", "An expert can review a scan once it completes.");
         }
 
+        var projectId = scan.ProjectId;
+        var project = await db.Projects.AsNoTracking().FirstAsync(p => p.Id == projectId, ct);
         var now = clock.GetUtcNow();
         var authorization = await db.ScanAuthorizations.AsNoTracking().FirstAsync(a => a.Id == scan.AuthorizationId, ct);
         if (!authorization.IsActive(now))
@@ -105,16 +96,16 @@ public sealed class ExpertReviewService(
         return await GetAsync(expertRequest.Id, ct);
     }
 
-    public async Task<Result<IReadOnlyList<ExpertReviewListItem>>> ListForProjectAsync(Guid projectId, CancellationToken ct)
+    public async Task<Result<IReadOnlyList<ExpertReviewListItem>>> ListAsync(Guid? projectId, CancellationToken ct)
     {
-        if (!await db.Projects.AnyAsync(p => p.Id == projectId, ct))
+        if (projectId is not null && !await db.Projects.AnyAsync(p => p.Id == projectId, ct))
         {
             return Error.NotFound("Project");
         }
         return await db.ExpertRequests.AsNoTracking()
-            .Where(r => r.ProjectId == projectId)
+            .Where(r => projectId == null || r.ProjectId == projectId)
             .OrderByDescending(r => r.CreatedAt)
-            .Select(r => new ExpertReviewListItem(r.Id, r.ScanId, r.Status, r.CreatedAt, r.CompletedAt))
+            .Select(r => new ExpertReviewListItem(r.Id, r.ProjectId, r.ScanId, r.Status, r.CreatedAt, r.CompletedAt))
             .ToListAsync(ct);
     }
 

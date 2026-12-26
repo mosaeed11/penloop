@@ -4,7 +4,7 @@ using Penloop.Infrastructure.Common;
 
 namespace Penloop.Api.Features.ExpertReview;
 
-public sealed record CreateExpertReviewRequest(Guid? ScanId, string? Notes);
+public sealed record CreateExpertReviewRequest(string? Notes);
 
 public sealed record ExpertMessageRequest(string Body);
 
@@ -25,12 +25,12 @@ public sealed record ExpertReviewResponse(
     Guid? FinalReportId,
     IReadOnlyList<ExpertMessageView> Messages);
 
-public sealed record ExpertReviewListItem(Guid Id, Guid ScanId, ExpertRequestStatus Status, DateTimeOffset CreatedAt, DateTimeOffset? CompletedAt);
+public sealed record ExpertReviewListItem(Guid Id, Guid ProjectId, Guid ScanId, ExpertRequestStatus Status, DateTimeOffset CreatedAt, DateTimeOffset? CompletedAt);
 
 public interface IExpertReviewService
 {
-    Task<Result<ExpertReviewResponse>> CreateAsync(Guid projectId, CreateExpertReviewRequest request, CancellationToken ct);
-    Task<Result<IReadOnlyList<ExpertReviewListItem>>> ListForProjectAsync(Guid projectId, CancellationToken ct);
+    Task<Result<ExpertReviewResponse>> CreateAsync(Guid scanId, CreateExpertReviewRequest request, CancellationToken ct);
+    Task<Result<IReadOnlyList<ExpertReviewListItem>>> ListAsync(Guid? projectId, CancellationToken ct);
     Task<Result<ExpertReviewResponse>> GetAsync(Guid requestId, CancellationToken ct);
     Task<Result<ExpertMessageView>> SendMessageAsync(Guid requestId, ExpertMessageRequest request, CancellationToken ct);
     Task<Result> CancelAsync(Guid requestId, CancellationToken ct);

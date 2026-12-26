@@ -10,19 +10,19 @@ public static class DomainEndpoints
 
     public static IEndpointRouteBuilder MapDomainEndpoints(this IEndpointRouteBuilder app)
     {
-        var project = app.MapGroup("/api/projects/{id:guid}").WithTags("Domain & authorization")
+        var project = app.MapGroup("/api/v1/websites/{id:guid}").WithTags("Domain & authorization")
             .RequireAuthorization(AuthPolicies.OrgMember);
 
-        project.MapGet("/verify-domain", async (Guid id, IDomainVerificationService domains, CancellationToken ct) =>
+        project.MapGet("/verify-dns", async (Guid id, IDomainVerificationService domains, CancellationToken ct) =>
                 (await domains.GetInstructionsAsync(id, ct)).ToOk())
             .WithSummary("The TXT record the client has to add (value is null until generated)");
 
-        project.MapPost("/verify-domain", async (Guid id, IDomainVerificationService domains, CancellationToken ct) =>
+        project.MapPost("/verify-dns/token", async (Guid id, IDomainVerificationService domains, CancellationToken ct) =>
                 (await domains.IssueTokenAsync(id, ct)).ToOk())
             .RequireAuthorization(AuthPolicies.OrgManager)
             .WithSummary("Generate the DNS TXT token. Calling it again replaces the token");
 
-        project.MapPost("/verify-domain/check", async (Guid id, IDomainVerificationService domains, CancellationToken ct) =>
+        project.MapPost("/verify-dns", async (Guid id, IDomainVerificationService domains, CancellationToken ct) =>
                 (await domains.CheckAsync(id, ct)).ToOk())
             .RequireAuthorization(AuthPolicies.OrgManager)
             .RequireRateLimiting(DomainCheckRateLimit)
@@ -34,7 +34,7 @@ public static class DomainEndpoints
             .Validate<ChangeDomainRequest>()
             .WithSummary("Change the domain: back to unverified, and the authorization is revoked");
 
-        project.MapGet("/authorization", async (Guid id, IScanAuthorizationService authorizations, CancellationToken ct) =>
+        project.MapGet("/scope", async (Guid id, IScanAuthorizationService authorizations, CancellationToken ct) =>
             {
                 var result = await authorizations.GetActiveAsync(id, ct);
                 // null in the body means "no valid authorization, sign a new one" (spec, Phase 3)
@@ -46,17 +46,17 @@ public static class DomainEndpoints
             })
             .WithSummary("The active authorization, or null when a new one is needed");
 
-        project.MapGet("/authorizations", async (Guid id, IScanAuthorizationService authorizations, CancellationToken ct) =>
+        project.MapGet("/scope/history", async (Guid id, IScanAuthorizationService authorizations, CancellationToken ct) =>
                 (await authorizations.HistoryAsync(id, ct)).ToOk())
             .WithSummary("Every authorization ever signed for the project, newest first");
 
-        project.MapPost("/authorization", async (Guid id, SignAuthorizationRequest request, IScanAuthorizationService authorizations, CancellationToken ct) =>
-                (await authorizations.SignAsync(id, request, ct)).ToCreated(a => $"/api/projects/{id}/authorization"))
+        project.MapPut("/scope", async (Guid id, SignAuthorizationRequest request, IScanAuthorizationService authorizations, CancellationToken ct) =>
+                (await authorizations.SignAsync(id, request, ct)).ToCreated(a => $"/api/v1/websites/{id}/scope"))
             .RequireAuthorization(AuthPolicies.OrgManager)
             .Validate<SignAuthorizationRequest>()
             .WithSummary("Sign the authorization (scope, profile, rules, expiry). Replaces the previous one");
 
-        project.MapDelete("/authorization", async (Guid id, IScanAuthorizationService authorizations, CancellationToken ct) =>
+        project.MapDelete("/scope", async (Guid id, IScanAuthorizationService authorizations, CancellationToken ct) =>
                 (await authorizations.RevokeAsync(id, ct)).ToNoContent())
             .RequireAuthorization(AuthPolicies.OrgManager)
             .WithSummary("Revoke the active authorization. Running scans are stopped");

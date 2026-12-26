@@ -131,20 +131,38 @@ public sealed class FindingService(
         return new FindingHistory(f.Id, f.FirstSeenAt, f.LastSeenAt, f.IsFalsePositive, f.FalsePositiveReason, f.FalsePositiveMarkedAt, entries);
     }
 
-    public async Task<Result<CompareResponse>> CompareAsync(Guid projectId, Guid scan1, Guid scan2, CancellationToken ct)
+    public async Task<Result<CompareResponse>> CompareAsync(Guid scanId, Guid? otherScanId, CancellationToken ct)
     {
-        if (scan1 == scan2)
+        if (scanId == otherScanId)
         {
-            return Error.Validation("scan2", "Choose two different scans.");
+            return Error.Validation("with", "Choose two different scans.");
         }
 
-        var scans = await db.Scans.AsNoTracking()
-            .Where(s => s.ProjectId == projectId && (s.Id == scan1 || s.Id == scan2))
-            .ToListAsync(ct);
-        if (scans.Count != 2)
+        var scan = await db.Scans.AsNoTracking().FirstOrDefaultAsync(s => s.Id == scanId, ct);
+        if (scan is null)
         {
             return Error.NotFound("Scan");
         }
+
+        var projectId = scan.ProjectId;
+        var other = otherScanId is null
+            ? await db.Scans.AsNoTracking()
+                .Where(s => s.ProjectId == projectId && s.Status == ScanStatus.Completed && s.FinishedAt < scan.FinishedAt)
+                .OrderByDescending(s => s.FinishedAt)
+                .FirstOrDefaultAsync(ct)
+            : await db.Scans.AsNoTracking().FirstOrDefaultAsync(s => s.Id == otherScanId && s.ProjectId == projectId, ct);
+        if (other is null)
+        {
+            if (otherScanId is not null)
+            {
+                return Error.NotFound("Scan");
+            }
+            return scan.Status == ScanStatus.Completed
+                ? Error.Conflict("no_previous_scan", "This is the first completed scan, so there is nothing to compare it with.")
+                : Error.Conflict("scan_not_completed", "Only completed scans can be compared.");
+        }
+
+        Scan[] scans = [scan, other];
         if (scans.Any(s => s.Status != ScanStatus.Completed))
         {
             return Error.Conflict("scan_not_completed", "Only completed scans can be compared.");

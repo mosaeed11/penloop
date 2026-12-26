@@ -48,7 +48,7 @@ public sealed class AuthResult<T>
         new(default, error, details);
 }
 
-/// <summary>What /api/login and /api/login/mfa give back: tokens, or a pending MFA step.</summary>
+/// <summary>What /api/v1/auth/login and /api/v1/auth/login/mfa give back: tokens, or a pending MFA step.</summary>
 public sealed record LoginOutcome(IssuedTokens? Tokens, string? MfaToken);
 
 public interface IAuthService

@@ -8,18 +8,18 @@ public static class ReportEndpoints
 {
     public static IEndpointRouteBuilder MapReportEndpoints(this IEndpointRouteBuilder app)
     {
-        var api = app.MapGroup("/api").WithTags("Findings & reports").RequireAuthorization(AuthPolicies.OrgMember);
+        var api = app.MapGroup("/api/v1").WithTags("Findings & reports").RequireAuthorization(AuthPolicies.OrgMember);
 
         api.MapPost("/scans/{id:guid}/report/generate", async (Guid id, IReportService reports, CancellationToken ct) =>
             {
                 var result = await reports.RequestAsync(id, ct);
                 return result.Succeeded
-                    ? Results.Accepted($"/api/scans/{id}/report", result.Value)
+                    ? Results.Accepted($"/api/v1/scans/{id}/report/pdf", result.Value)
                     : result.Error!.ToProblem();
             })
-            .WithSummary("Build the PDF in the background. Poll GET .../report");
+            .WithSummary("Build the PDF in the background. Poll GET .../report/pdf");
 
-        api.MapGet("/scans/{id:guid}/report", async (Guid id, IReportService reports, CancellationToken ct) =>
+        api.MapGet("/scans/{id:guid}/report/pdf", async (Guid id, IReportService reports, CancellationToken ct) =>
             {
                 var result = await reports.DownloadAsync(id, ct);
                 if (!result.Succeeded)

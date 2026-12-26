@@ -8,11 +8,11 @@
 
 | Method | Endpoint | بيعمل إيه |
 |---|---|---|
-| GET | `/api/dashboard` | ملخص كل مشاريع المنظمة: آخر فحص، وعدد الثغرات حسب الخطورة، والـ regressions |
-| GET | `/api/projects` | مشاريع المنظمة بس، ومعاها بحث وصفحات |
-| POST | `/api/projects` | مشروع جديد، والدومين بتاعه بيبدأ unverified |
-| GET | `/api/projects/{id}` | التفاصيل والخط الزمني، و`nextStep` بيقول الخطوة الجاية: verify أو authorize أو scan أو wait_for_scan |
-| PATCH | `/api/projects/{id}` | الاسم والملاحظات بس. الدومين ليه endpoint لوحده في Phase 3 |
+| GET | `/api/v1/dashboard` | ملخص كل مشاريع المنظمة: آخر فحص، وعدد الثغرات حسب الخطورة، والـ regressions |
+| GET | `/api/v1/websites` | مشاريع المنظمة بس، ومعاها بحث وصفحات |
+| POST | `/api/v1/websites` | مشروع جديد، والدومين بتاعه بيبدأ unverified |
+| GET | `/api/v1/websites/{id}` | التفاصيل والخط الزمني، و`nextStep` بيقول الخطوة الجاية: verify أو authorize أو scan أو wait_for_scan |
+| PATCH | `/api/v1/websites/{id}` | الاسم والملاحظات بس. الدومين ليه endpoint لوحده في Phase 3 |
 
 ## الداتابيز محتاجة إيه
 

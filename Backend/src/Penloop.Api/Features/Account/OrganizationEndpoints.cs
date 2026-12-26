@@ -11,7 +11,7 @@ public static class OrganizationEndpoints
 {
     public static IEndpointRouteBuilder MapOrganizationEndpoints(this IEndpointRouteBuilder app)
     {
-        var org = app.MapGroup("/api/organization").WithTags("Organization members").RequireAuthorization(AuthPolicies.OrgMember);
+        var org = app.MapGroup("/api/v1/organization").WithTags("Organization members").RequireAuthorization(AuthPolicies.OrgMember);
 
         org.MapGet("/members", async (IOrganizationService svc, CancellationToken ct) => Results.Ok(await svc.MembersAsync(ct)))
             .WithSummary("Everyone in the organization with their role");
@@ -27,7 +27,7 @@ public static class OrganizationEndpoints
         org.MapGet("/invitations", async (IOrganizationService svc, CancellationToken ct) => Results.Ok(await svc.InvitationsAsync(ct)))
             .RequireAuthorization(AuthPolicies.OrgManager)
             .WithSummary("Invitations not yet accepted, revoked or expired");
-        org.MapPost("/invitations", async (InviteMemberRequest request, IOrganizationService svc, CancellationToken ct) =>
+        org.MapPost("/members/invite", async (InviteMemberRequest request, IOrganizationService svc, CancellationToken ct) =>
                 (await svc.InviteAsync(request, ct)).ToOk())
             .RequireAuthorization(AuthPolicies.OrgManager)
             .RequireRateLimiting(AuthEndpoints.RateLimitPolicy)
@@ -39,7 +39,7 @@ public static class OrganizationEndpoints
             .WithSummary("The link stops working");
 
         // The person opening the link has no account yet.
-        var join = app.MapGroup("/api/invitations").WithTags("Organization members").AllowAnonymous()
+        var join = app.MapGroup("/api/v1/invitations").WithTags("Organization members").AllowAnonymous()
             .RequireRateLimiting(AuthEndpoints.RateLimitPolicy);
         join.MapPost("/preview", async (InvitationTokenRequest request, IOrganizationService svc, CancellationToken ct) =>
                 (await svc.PreviewAsync(request.Token, ct)).ToOk())
@@ -51,7 +51,7 @@ public static class OrganizationEndpoints
             .WithSummary("Creates the account with the invited email and role. Sign in afterwards. 409 email_registered: sign in and use /join");
 
         // Signed in, but not an OrgMember yet: that is what this call changes.
-        app.MapPost("/api/invitations/join", async (JoinWithAccountRequest request, IOrganizationService svc, CancellationToken ct) =>
+        app.MapPost("/api/v1/invitations/join", async (JoinWithAccountRequest request, IOrganizationService svc, CancellationToken ct) =>
                 (await svc.JoinWithAccountAsync(request, ct)).ToOk())
             .WithTags("Organization members")
             .RequireAuthorization()

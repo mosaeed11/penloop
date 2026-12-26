@@ -8,10 +8,10 @@
 
 | Method | Endpoint | بيعمل إيه |
 |---|---|---|
-| GET | `/api/scans/{id}/findings` | Critical الأول، بفلاتر `severity` و`status` و`endpoint` |
-| GET | `/api/findings/{id}` | التفاصيل والدليل المتغطي وخطوات الإصلاح |
-| PATCH | `/api/findings/{id}` | تعليم false positive بسبب، وبس. بيتسجل في الـ audit |
-| GET | `/api/findings/{id}/history` | ظهرت إمتى، واتصلحت إمتى، ورجعت إمتى |
+| GET | `/api/v1/scans/{id}/findings` | Critical الأول، بفلاتر `severity` و`status` و`endpoint` |
+| GET | `/api/v1/findings/{id}` | التفاصيل والدليل المتغطي وخطوات الإصلاح |
+| PATCH | `/api/v1/findings/{id}` | تعليم false positive بسبب، وبس. بيتسجل في الـ audit |
+| GET | `/api/v1/findings/{id}/history` | ظهرت إمتى، واتصلحت إمتى، ورجعت إمتى |
 
 ## الداتابيز محتاجة إيه
 

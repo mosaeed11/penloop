@@ -9,7 +9,7 @@ public static class ExpertPanelEndpoints
 {
     public static IEndpointRouteBuilder MapExpertPanelEndpoints(this IEndpointRouteBuilder app)
     {
-        var expert = app.MapGroup("/api/expert").WithTags("Expert").RequireAuthorization(AuthPolicies.Expert);
+        var expert = app.MapGroup("/api/v1/expert").WithTags("Expert").RequireAuthorization(AuthPolicies.Expert);
 
         expert.MapGet("/requests", async (EnumQuery<ExpertRequestStatus>? status, IExpertPanelService svc, CancellationToken ct) =>
                 Results.Ok(await svc.RequestsAsync(status?.Value, ct)))

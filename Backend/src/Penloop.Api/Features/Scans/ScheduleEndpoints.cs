@@ -8,9 +8,9 @@ public static class ScheduleEndpoints
 {
     public static IEndpointRouteBuilder MapScheduleEndpoints(this IEndpointRouteBuilder app)
     {
-        var api = app.MapGroup("/api").WithTags("Schedules & expert review").RequireAuthorization(AuthPolicies.OrgMember);
+        var api = app.MapGroup("/api/v1").WithTags("Schedules & expert review").RequireAuthorization(AuthPolicies.OrgMember);
 
-        api.MapGet("/projects/{id:guid}/schedule", async (Guid id, IScheduleService schedules, CancellationToken ct) =>
+        api.MapGet("/websites/{id:guid}/schedule", async (Guid id, IScheduleService schedules, CancellationToken ct) =>
             {
                 var result = await schedules.GetForProjectAsync(id, ct);
                 if (!result.Succeeded)
@@ -21,8 +21,8 @@ public static class ScheduleEndpoints
             })
             .WithSummary("The project's schedule, or null");
 
-        api.MapPost("/projects/{id:guid}/schedule", async (Guid id, CreateScheduleRequest request, IScheduleService schedules, CancellationToken ct) =>
-                (await schedules.CreateAsync(id, request, ct)).ToCreated(s => $"/api/projects/{id}/schedule"))
+        api.MapPost("/websites/{id:guid}/schedule", async (Guid id, CreateScheduleRequest request, IScheduleService schedules, CancellationToken ct) =>
+                (await schedules.CreateAsync(id, request, ct)).ToCreated(s => $"/api/v1/websites/{id}/schedule"))
             .RequireAuthorization(AuthPolicies.OrgManager)
             .Validate<CreateScheduleRequest>()
             .WithSummary("Scan daily, weekly or monthly. Every run checks domain, authorization, scope and limit again");

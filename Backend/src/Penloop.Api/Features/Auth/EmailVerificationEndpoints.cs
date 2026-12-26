@@ -7,7 +7,7 @@ public static class EmailVerificationEndpoints
 {
     public static IEndpointRouteBuilder MapEmailVerificationEndpoints(this IEndpointRouteBuilder app)
     {
-        app.MapPost("/api/verify-email", async (VerifyEmailRequest request, IEmailVerificationService svc, CancellationToken ct) =>
+        app.MapPost("/api/v1/auth/verify-email", async (VerifyEmailRequest request, IEmailVerificationService svc, CancellationToken ct) =>
                 (await svc.VerifyAsync(request, ct)).ToNoContent())
             .WithTags("Auth")
             .AllowAnonymous()

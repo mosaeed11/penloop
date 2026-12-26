@@ -25,12 +25,12 @@ public sealed class ScanTests(ApiFactory factory)
         var owner = await factory.NewClientAsync();
         var project = await owner.NewProjectAsync();
 
-        var unverified = await owner.Client.PostAsync($"/api/projects/{project.Id}/scans", null);
+        var unverified = await owner.Client.PostAsync($"/api/v1/websites/{project.Id}/scans", null);
         Assert.Equal(HttpStatusCode.Forbidden, unverified.StatusCode);
         Assert.Equal("domain_not_verified", await unverified.ProblemCodeAsync());
 
         await owner.VerifyAsync(factory, project.Id);
-        var unauthorized = await owner.Client.PostAsync($"/api/projects/{project.Id}/scans", null);
+        var unauthorized = await owner.Client.PostAsync($"/api/v1/websites/{project.Id}/scans", null);
         Assert.Equal(HttpStatusCode.Forbidden, unauthorized.StatusCode);
         Assert.Equal("no_active_authorization", await unauthorized.ProblemCodeAsync());
     }
@@ -45,11 +45,11 @@ public sealed class ScanTests(ApiFactory factory)
         Assert.Equal(ScanStatus.Queued, scan.Status);
         Assert.Equal(await LatestReleasedMethodologyAsync(), scan.MethodologyVersion);
 
-        var second = await owner.Client.PostAsync($"/api/projects/{project.Id}/scans", null);
+        var second = await owner.Client.PostAsync($"/api/v1/websites/{project.Id}/scans", null);
         Assert.Equal(HttpStatusCode.Conflict, second.StatusCode);
         Assert.Equal("scan_already_running", await second.ProblemCodeAsync());
 
-        var details = await (await owner.Client.GetAsync($"/api/projects/{project.Id}")).ReadAsync<ProjectDetails>();
+        var details = await (await owner.Client.GetAsync($"/api/v1/websites/{project.Id}")).ReadAsync<ProjectDetails>();
         Assert.Equal(NextStep.WaitForScan, details.NextStep);
         Assert.Equal(scan.Id, details.LastScan!.Id);
     }
@@ -119,9 +119,9 @@ public sealed class ScanTests(ApiFactory factory)
         var worker = await TestWorker.RegisterAsync(factory);
         await worker.ClaimAsync(scan.Id);
 
-        var finding = TestWorker.Finding(project.Domain.Hostname, "/api/me") with
+        var finding = TestWorker.Finding(project.Domain.Hostname, "/api/v1/me") with
         {
-            Evidence = new ReportedEvidence("GET /api/me\nAuthorization: Bearer abc.def.ghi\nCookie: session=secret123", null, null, null, null)
+            Evidence = new ReportedEvidence("GET /api/v1/me\nAuthorization: Bearer abc.def.ghi\nCookie: session=secret123", null, null, null, null)
         };
         Assert.Equal(HttpStatusCode.OK, (await worker.ReportAsync(scan.Id, finding)).StatusCode);
 
@@ -170,7 +170,7 @@ public sealed class ScanTests(ApiFactory factory)
 
         // b fixed, c new, a still there
         var second = await owner.RunScanAsync(factory, project.Id, [a, c], retested: [b]);
-        var result = await (await owner.Client.GetAsync($"/api/scans/{second.Id}/result")).ReadAsync<ScanResultResponse>();
+        var result = await (await owner.Client.GetAsync($"/api/v1/scans/{second.Id}/result")).ReadAsync<ScanResultResponse>();
         Assert.False(result.IsBaseline);
         Assert.Equal(first.Id, result.PreviousScanId);
         Assert.Equal(1, result.Persistent);
@@ -182,14 +182,14 @@ public sealed class ScanTests(ApiFactory factory)
         // b comes back: a regression
         var third = await owner.RunScanAsync(factory, project.Id, a, b, c);
         Assert.Equal(1, third.Summary.Regression);
-        var thirdResult = await (await owner.Client.GetAsync($"/api/scans/{third.Id}/result")).ReadAsync<ScanResultResponse>();
+        var thirdResult = await (await owner.Client.GetAsync($"/api/v1/scans/{third.Id}/result")).ReadAsync<ScanResultResponse>();
         Assert.Equal("/b", Assert.Single(thirdResult.Regressions).Endpoint);
 
-        var history = await (await owner.Client.GetAsync($"/api/projects/{project.Id}/scans")).ReadAsync<PagedResult<ScanListItem>>();
+        var history = await (await owner.Client.GetAsync($"/api/v1/websites/{project.Id}/scans")).ReadAsync<PagedResult<ScanListItem>>();
         Assert.Equal([third.Id, second.Id, first.Id], history.Items.Select(s => s.Id));
         Assert.True(history.Items[^1].IsBaseline);
 
-        var dashboard = await (await owner.Client.GetAsync("/api/dashboard")).ReadAsync<DashboardResponse>();
+        var dashboard = await (await owner.Client.GetAsync("/api/v1/dashboard")).ReadAsync<DashboardResponse>();
         Assert.Equal(1, dashboard.Critical);
         Assert.Equal(1, dashboard.Regressions);
     }
@@ -221,13 +221,13 @@ public sealed class ScanTests(ApiFactory factory)
 
         foreach (var bad in new[] { "?status=done", "?status=1", "?from=yesterday" })
         {
-            Assert.Equal(HttpStatusCode.BadRequest, (await owner.Client.GetAsync($"/api/projects/{project.Id}/scans{bad}")).StatusCode);
+            Assert.Equal(HttpStatusCode.BadRequest, (await owner.Client.GetAsync($"/api/v1/websites/{project.Id}/scans{bad}")).StatusCode);
         }
 
         async Task<Guid> CancelledScanAsync(string queuedAt)
         {
             var scan = await owner.StartScanAsync(project.Id);
-            await owner.Client.PostAsync($"/api/scans/{scan.Id}/cancel", null);
+            await owner.Client.PostAsync($"/api/v1/scans/{scan.Id}/cancel", null);
             await QueuedAtAsync(scan.Id, queuedAt);
             return scan.Id;
         }
@@ -242,7 +242,7 @@ public sealed class ScanTests(ApiFactory factory)
         }
 
         async Task<PagedResult<ScanListItem>> PageAsync(string query) =>
-            await (await owner.Client.GetAsync($"/api/projects/{project.Id}/scans{query}")).ReadAsync<PagedResult<ScanListItem>>();
+            await (await owner.Client.GetAsync($"/api/v1/websites/{project.Id}/scans{query}")).ReadAsync<PagedResult<ScanListItem>>();
 
         async Task<Guid[]> HistoryAsync(string query) => [.. (await PageAsync(query)).Items.Select(s => s.Id)];
     }
@@ -254,7 +254,7 @@ public sealed class ScanTests(ApiFactory factory)
         var project = await owner.NewScannableProjectAsync(factory);
         var scan = await owner.StartScanAsync(project.Id);
 
-        var response = await owner.Client.GetAsync($"/api/scans/{scan.Id}/result");
+        var response = await owner.Client.GetAsync($"/api/v1/scans/{scan.Id}/result");
         Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
     }
 
@@ -267,10 +267,10 @@ public sealed class ScanTests(ApiFactory factory)
         var project = await owner.NewScannableProjectAsync(factory);
         var scan = await owner.StartScanAsync(project.Id);
 
-        var cancelled = await (await owner.Client.PostAsync($"/api/scans/{scan.Id}/cancel", null)).ReadAsync<ScanResponse>();
+        var cancelled = await (await owner.Client.PostAsync($"/api/v1/scans/{scan.Id}/cancel", null)).ReadAsync<ScanResponse>();
 
         Assert.Equal(ScanStatus.Cancelled, cancelled.Status);
-        Assert.Equal(HttpStatusCode.Conflict, (await owner.Client.PostAsync($"/api/scans/{scan.Id}/cancel", null)).StatusCode);
+        Assert.Equal(HttpStatusCode.Conflict, (await owner.Client.PostAsync($"/api/v1/scans/{scan.Id}/cancel", null)).StatusCode);
     }
 
     [Fact]
@@ -282,7 +282,7 @@ public sealed class ScanTests(ApiFactory factory)
         var worker = await TestWorker.RegisterAsync(factory);
         await worker.ClaimAsync(scan.Id);
 
-        var cancelling = await (await owner.Client.PostAsync($"/api/scans/{scan.Id}/cancel", null)).ReadAsync<ScanResponse>();
+        var cancelling = await (await owner.Client.PostAsync($"/api/v1/scans/{scan.Id}/cancel", null)).ReadAsync<ScanResponse>();
         Assert.Equal(ScanStatus.Cancelling, cancelling.Status);
 
         var heartbeat = await (await worker.Client.PostJsonAsync("/internal/workers/heartbeat", new HeartbeatRequest(10, 5, 512, "1.0", scan.Id)))
@@ -306,7 +306,7 @@ public sealed class ScanTests(ApiFactory factory)
         await worker.ClaimAsync(scan.Id);
 
         factory.Conflicts.Arm(times: 1);
-        var response = await owner.Client.PostAsync($"/api/scans/{scan.Id}/cancel", null);
+        var response = await owner.Client.PostAsync($"/api/v1/scans/{scan.Id}/cancel", null);
 
         Assert.Equal(1, factory.Conflicts.Injected);
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
@@ -336,7 +336,7 @@ public sealed class ScanTests(ApiFactory factory)
 
         Assert.Equal(ScanStatus.Cancelled, (await owner.GetScanAsync(scan.Id)).Status);
         Assert.Equal(ScanStatus.Queued, (await owner.GetScanAsync(untouched.Id)).Status);
-        await owner.Client.PostAsync($"/api/scans/{untouched.Id}/cancel", null);
+        await owner.Client.PostAsync($"/api/v1/scans/{untouched.Id}/cancel", null);
     }
 
     [Theory]
@@ -386,14 +386,14 @@ public sealed class ScanTests(ApiFactory factory)
         var scan = await owner.StartScanAsync(project.Id);
 
         factory.Conflicts.Arm(times: 3);
-        var response = await owner.Client.DeleteAsync($"/api/projects/{project.Id}/authorization");
+        var response = await owner.Client.DeleteAsync($"/api/v1/websites/{project.Id}/scope");
         factory.Conflicts.Arm(times: 0);
 
         Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
         Assert.Equal("concurrent_update", await response.ProblemCodeAsync());
         Assert.Equal(ScanStatus.Queued, (await owner.GetScanAsync(scan.Id)).Status);
-        Assert.NotEqual("null", await (await owner.Client.GetAsync($"/api/projects/{project.Id}/authorization")).Content.ReadAsStringAsync());
-        await owner.Client.PostAsync($"/api/scans/{scan.Id}/cancel", null);
+        Assert.NotEqual("null", await (await owner.Client.GetAsync($"/api/v1/websites/{project.Id}/scope")).Content.ReadAsStringAsync());
+        await owner.Client.PostAsync($"/api/v1/scans/{scan.Id}/cancel", null);
     }
 
     [Fact]
@@ -450,11 +450,11 @@ public sealed class ScanTests(ApiFactory factory)
         var scan = await owner.StartScanAsync(project.Id);
         var stranger = await factory.NewClientAsync("Other Org");
 
-        Assert.Equal(HttpStatusCode.NotFound, (await stranger.Client.GetAsync($"/api/scans/{scan.Id}")).StatusCode);
-        Assert.Equal(HttpStatusCode.NotFound, (await stranger.Client.PostAsync($"/api/scans/{scan.Id}/cancel", null)).StatusCode);
-        Assert.Equal(HttpStatusCode.NotFound, (await stranger.Client.PostAsync($"/api/projects/{project.Id}/scans", null)).StatusCode);
-        Assert.Equal(HttpStatusCode.NotFound, (await stranger.Client.GetAsync($"/api/projects/{project.Id}/scans")).StatusCode);
-        await owner.Client.PostAsync($"/api/scans/{scan.Id}/cancel", null);
+        Assert.Equal(HttpStatusCode.NotFound, (await stranger.Client.GetAsync($"/api/v1/scans/{scan.Id}")).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await stranger.Client.PostAsync($"/api/v1/scans/{scan.Id}/cancel", null)).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await stranger.Client.PostAsync($"/api/v1/websites/{project.Id}/scans", null)).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await stranger.Client.GetAsync($"/api/v1/websites/{project.Id}/scans")).StatusCode);
+        await owner.Client.PostAsync($"/api/v1/scans/{scan.Id}/cancel", null);
     }
 
     [Fact]
@@ -491,7 +491,7 @@ public sealed class ScanTests(ApiFactory factory)
         await worker.ClaimAsync(scan.Id);
 
         Assert.Equal(HttpStatusCode.Unauthorized, (await owner.Client.PostAsync("/internal/scans/claim", null)).StatusCode);
-        Assert.Equal(HttpStatusCode.Unauthorized, (await worker.Client.GetAsync("/api/projects")).StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, (await worker.Client.GetAsync("/api/v1/websites")).StatusCode);
         Assert.Equal(HttpStatusCode.NotFound, (await otherWorker.Client.PostJsonAsync($"/internal/scans/{scan.Id}/complete", new CompleteScanRequest([]))).StatusCode);
 
         var anonymous = factory.CreateHttpsClient();
@@ -516,17 +516,17 @@ public sealed class ScanTests(ApiFactory factory)
         }
 
         Assert.Equal(ScanStatus.Queued, (await owner.GetScanAsync(scan.Id)).Status);
-        await owner.Client.PostAsync($"/api/scans/{scan.Id}/cancel", null);
+        await owner.Client.PostAsync($"/api/v1/scans/{scan.Id}/cancel", null);
     }
 
     private async Task LosePermissionAsync(SignedInUser owner, ProjectDetails project, PermissionLoss loss)
     {
         var response = loss switch
         {
-            PermissionLoss.Revoked => await owner.Client.DeleteAsync($"/api/projects/{project.Id}/authorization"),
-            PermissionLoss.Replaced => await owner.Client.PostJsonAsync($"/api/projects/{project.Id}/authorization",
+            PermissionLoss.Revoked => await owner.Client.DeleteAsync($"/api/v1/websites/{project.Id}/scope"),
+            PermissionLoss.Replaced => await owner.Client.PutJsonAsync($"/api/v1/websites/{project.Id}/scope",
                 await owner.AuthorizationRequestAsync(project.Domain.Hostname, inScope: [project.Domain.Hostname])),
-            _ => await owner.Client.PutJsonAsync($"/api/projects/{project.Id}/domain", new ChangeDomainRequest(ProjectKit.NewDomain()))
+            _ => await owner.Client.PutJsonAsync($"/api/v1/websites/{project.Id}/domain", new ChangeDomainRequest(ProjectKit.NewDomain()))
         };
         Assert.True(response.IsSuccessStatusCode, await response.Content.ReadAsStringAsync());
     }

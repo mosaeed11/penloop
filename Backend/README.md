@@ -85,11 +85,20 @@ Backend/
 | الموضوع | المكتوب | الموجود في الكود |
 |---|---|---|
 | الداتابيز | MySQL | SQL Server |
-| بداية المسارات | `/api/v1` | `/api` |
-| المواقع | `/websites` | `/projects` |
-| الدخول والتسجيل | `/auth/login`، `/auth/register` | `/login`، `/register` |
 | إعادة فحص ثغرة | `/findings/{id}/retest` | مش موجود، بيتعمل فحص جديد للموقع |
-| التقرير | PDF وJSON | PDF بس |
+| التقرير | `/report` و`/report/pdf` و`/report/json` | `/report/pdf` بس |
 | الباقات | `/billing` | مش موجودة |
 
-للفرونت والموبايل: الـ refresh token بيرجع في cookie اسمها `dnc_refresh` (HttpOnly وSecure)، مش في الـ JSON.
+باقي المسارات زي المكتوب في `ARCHITECTURE.md`، و`ContractTests` بيتأكد منها. اسم المشروع في الـ JSON لسه `projectId`.
+
+## للفرونت والموبايل
+
+شغّل الـ API، وبعدها في `Website/.env.local` اكتب السطر ده وشغّل الموقع على port 5173:
+
+```
+VITE_API_URL=http://localhost:5129/api/v1
+```
+
+كل رد فيه خطأ معاه `message`، جملة واحدة جاهزة للعرض للمستخدم.
+
+الـ refresh token بيرجع في cookie اسمها `dnc_refresh` (HttpOnly وSecure)، مش في الـ JSON.

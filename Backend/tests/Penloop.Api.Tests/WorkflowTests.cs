@@ -26,18 +26,18 @@ public sealed class WorkflowTests(ApiFactory factory)
     {
         var owner = await factory.NewClientAsync();
         var unverified = await owner.NewProjectAsync();
-        var refused = await owner.Client.PostJsonAsync($"/api/projects/{unverified.Id}/schedule", new CreateScheduleRequest(ScheduleFrequency.Weekly, null));
+        var refused = await owner.Client.PostJsonAsync($"/api/v1/websites/{unverified.Id}/schedule", new CreateScheduleRequest(ScheduleFrequency.Weekly, null));
         Assert.Equal(HttpStatusCode.Forbidden, refused.StatusCode);
 
         var project = await owner.NewScannableProjectAsync(factory);
-        var created = await (await owner.Client.PostJsonAsync($"/api/projects/{project.Id}/schedule", new CreateScheduleRequest(ScheduleFrequency.Weekly, null)))
+        var created = await (await owner.Client.PostJsonAsync($"/api/v1/websites/{project.Id}/schedule", new CreateScheduleRequest(ScheduleFrequency.Weekly, null)))
             .ReadAsync<ScheduleResponse>();
         Assert.True(created.IsActive);
         Assert.True(created.NextRunAt > DateTimeOffset.UtcNow.AddDays(6));
 
         Assert.Equal(HttpStatusCode.Conflict,
-            (await owner.Client.PostJsonAsync($"/api/projects/{project.Id}/schedule", new CreateScheduleRequest(ScheduleFrequency.Daily, null))).StatusCode);
-        await owner.Client.DeleteAsync($"/api/schedules/{created.Id}");
+            (await owner.Client.PostJsonAsync($"/api/v1/websites/{project.Id}/schedule", new CreateScheduleRequest(ScheduleFrequency.Daily, null))).StatusCode);
+        await owner.Client.DeleteAsync($"/api/v1/schedules/{created.Id}");
     }
 
     [Fact]
@@ -45,29 +45,29 @@ public sealed class WorkflowTests(ApiFactory factory)
     {
         var owner = await factory.NewClientAsync();
         var project = await owner.NewScannableProjectAsync(factory);
-        var schedule = await (await owner.Client.PostJsonAsync($"/api/projects/{project.Id}/schedule", new CreateScheduleRequest(ScheduleFrequency.Daily, null)))
+        var schedule = await (await owner.Client.PostJsonAsync($"/api/v1/websites/{project.Id}/schedule", new CreateScheduleRequest(ScheduleFrequency.Daily, null)))
             .ReadAsync<ScheduleResponse>();
 
         // due now
-        await owner.Client.PatchJsonAsync($"/api/schedules/{schedule.Id}", new UpdateScheduleRequest(null, DateTimeOffset.UtcNow.AddDays(-1), null));
+        await owner.Client.PatchJsonAsync($"/api/v1/schedules/{schedule.Id}", new UpdateScheduleRequest(null, DateTimeOffset.UtcNow.AddDays(-1), null));
         await RunSchedulerAsync();
 
-        var after = await (await owner.Client.GetAsync($"/api/projects/{project.Id}/schedule")).ReadAsync<ScheduleResponse>();
+        var after = await (await owner.Client.GetAsync($"/api/v1/websites/{project.Id}/schedule")).ReadAsync<ScheduleResponse>();
         Assert.Equal(ScheduleRunOutcome.Started, after.LastRunOutcome);
         Assert.True(after.NextRunAt > DateTimeOffset.UtcNow);
         var scan = await owner.GetScanAsync(after.LastScanId!.Value);
         Assert.Equal(ScanTrigger.Schedule, scan.Trigger);
 
         // permission revoked: the next run is skipped and the managers are told why
-        await owner.Client.DeleteAsync($"/api/projects/{project.Id}/authorization");
-        await owner.Client.PatchJsonAsync($"/api/schedules/{schedule.Id}", new UpdateScheduleRequest(null, DateTimeOffset.UtcNow.AddMinutes(-1), null));
+        await owner.Client.DeleteAsync($"/api/v1/websites/{project.Id}/scope");
+        await owner.Client.PatchJsonAsync($"/api/v1/schedules/{schedule.Id}", new UpdateScheduleRequest(null, DateTimeOffset.UtcNow.AddMinutes(-1), null));
         await RunSchedulerAsync();
 
-        var skipped = await (await owner.Client.GetAsync($"/api/projects/{project.Id}/schedule")).ReadAsync<ScheduleResponse>();
+        var skipped = await (await owner.Client.GetAsync($"/api/v1/websites/{project.Id}/schedule")).ReadAsync<ScheduleResponse>();
         Assert.Equal(ScheduleRunOutcome.Skipped, skipped.LastRunOutcome);
-        var notifications = await (await owner.Client.GetAsync("/api/notifications")).ReadAsync<NotificationList>();
+        var notifications = await (await owner.Client.GetAsync("/api/v1/notifications")).ReadAsync<NotificationList>();
         Assert.Contains(notifications.Page.Items, n => n.Type == NotificationType.ScheduledScanSkipped);
-        await owner.Client.DeleteAsync($"/api/schedules/{schedule.Id}");
+        await owner.Client.DeleteAsync($"/api/v1/schedules/{schedule.Id}");
     }
 
     [Fact]
@@ -75,16 +75,16 @@ public sealed class WorkflowTests(ApiFactory factory)
     {
         var owner = await factory.NewClientAsync();
         var project = await owner.NewScannableProjectAsync(factory);
-        var schedule = await (await owner.Client.PostJsonAsync($"/api/projects/{project.Id}/schedule", new CreateScheduleRequest(ScheduleFrequency.Daily, null)))
+        var schedule = await (await owner.Client.PostJsonAsync($"/api/v1/websites/{project.Id}/schedule", new CreateScheduleRequest(ScheduleFrequency.Daily, null)))
             .ReadAsync<ScheduleResponse>();
-        await owner.Client.PatchJsonAsync($"/api/schedules/{schedule.Id}", new UpdateScheduleRequest(null, DateTimeOffset.UtcNow.AddDays(-1), false));
+        await owner.Client.PatchJsonAsync($"/api/v1/schedules/{schedule.Id}", new UpdateScheduleRequest(null, DateTimeOffset.UtcNow.AddDays(-1), false));
 
         await RunSchedulerAsync();
 
-        var after = await (await owner.Client.GetAsync($"/api/projects/{project.Id}/schedule")).ReadAsync<ScheduleResponse>();
+        var after = await (await owner.Client.GetAsync($"/api/v1/websites/{project.Id}/schedule")).ReadAsync<ScheduleResponse>();
         Assert.False(after.IsActive);
         Assert.Null(after.LastRunAt);
-        await owner.Client.DeleteAsync($"/api/schedules/{schedule.Id}");
+        await owner.Client.DeleteAsync($"/api/v1/schedules/{schedule.Id}");
     }
 
     // ---------- notifications ----------
@@ -96,16 +96,16 @@ public sealed class WorkflowTests(ApiFactory factory)
         var project = await owner.NewScannableProjectAsync(factory);
         await owner.RunScanAsync(factory, project.Id, TestWorker.Finding(project.Domain.Hostname, "/x"));
 
-        var list = await (await owner.Client.GetAsync("/api/notifications?unreadOnly=true")).ReadAsync<NotificationList>();
+        var list = await (await owner.Client.GetAsync("/api/v1/notifications?unreadOnly=true")).ReadAsync<NotificationList>();
         var completed = Assert.Single(list.Page.Items, n => n.Type == NotificationType.ScanCompleted);
         Assert.True(list.Unread >= 1);
 
-        Assert.Equal(HttpStatusCode.NoContent, (await owner.Client.PatchAsync($"/api/notifications/{completed.Id}/read", null)).StatusCode);
+        Assert.Equal(HttpStatusCode.NoContent, (await owner.Client.PatchAsync($"/api/v1/notifications/{completed.Id}/read", null)).StatusCode);
         var stranger = await factory.NewClientAsync("Other Org");
-        Assert.Equal(HttpStatusCode.NotFound, (await stranger.Client.PatchAsync($"/api/notifications/{completed.Id}/read", null)).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await stranger.Client.PatchAsync($"/api/v1/notifications/{completed.Id}/read", null)).StatusCode);
 
-        await owner.Client.PostAsync("/api/notifications/read-all", null);
-        Assert.Equal(0, (await (await owner.Client.GetAsync("/api/notifications")).ReadAsync<NotificationList>()).Unread);
+        await owner.Client.PostAsync("/api/v1/notifications/read-all", null);
+        Assert.Equal(0, (await (await owner.Client.GetAsync("/api/v1/notifications")).ReadAsync<NotificationList>()).Unread);
     }
 
     // ---------- expert review, client side ----------
@@ -117,25 +117,34 @@ public sealed class WorkflowTests(ApiFactory factory)
         var project = await owner.NewScannableProjectAsync(factory);
         var scan = await owner.RunScanAsync(factory, project.Id, TestWorker.Finding(project.Domain.Hostname, "/x"));
 
-        var review = await (await owner.Client.PostJsonAsync($"/api/projects/{project.Id}/expert-review", new CreateExpertReviewRequest(null, "Please check the login flow")))
+        var review = await (await owner.Client.PostJsonAsync($"/api/v1/scans/{scan.Id}/expert-review", new CreateExpertReviewRequest("Please check the login flow")))
             .ReadAsync<ExpertReviewResponse>();
         Assert.Equal(scan.Id, review.ScanId);
         Assert.Equal(ExpertRequestStatus.Open, review.Status);
         Assert.True((await owner.GetScanAsync(scan.Id)).WaitingForHumanReview);
 
-        var again = await owner.Client.PostJsonAsync($"/api/projects/{project.Id}/expert-review", new CreateExpertReviewRequest(scan.Id, null));
+        var again = await owner.Client.PostJsonAsync($"/api/v1/scans/{scan.Id}/expert-review", new CreateExpertReviewRequest(null));
         Assert.Equal(HttpStatusCode.Conflict, again.StatusCode);
 
-        var message = await (await owner.Client.PostJsonAsync($"/api/expert-reviews/{review.Id}/messages", new ExpertMessageRequest("Staging login: use the test account")))
+        var message = await (await owner.Client.PostJsonAsync($"/api/v1/expert-reviews/{review.Id}/messages", new ExpertMessageRequest("Staging login: use the test account")))
             .ReadAsync<ExpertMessageView>();
         Assert.Equal(MessageSenderRole.Client, message.SenderRole);
-        Assert.Single((await (await owner.Client.GetAsync($"/api/expert-reviews/{review.Id}")).ReadAsync<ExpertReviewResponse>()).Messages);
+        Assert.Single((await (await owner.Client.GetAsync($"/api/v1/expert-reviews/{review.Id}")).ReadAsync<ExpertReviewResponse>()).Messages);
 
-        Assert.Equal(HttpStatusCode.NoContent, (await owner.Client.PostAsync($"/api/expert-reviews/{review.Id}/cancel", null)).StatusCode);
+        Assert.Equal(HttpStatusCode.NoContent, (await owner.Client.PostAsync($"/api/v1/expert-reviews/{review.Id}/cancel", null)).StatusCode);
         Assert.False((await owner.GetScanAsync(scan.Id)).WaitingForHumanReview);
 
+        var listed = await (await owner.Client.GetAsync("/api/v1/expert-reviews")).ReadAsync<List<ExpertReviewListItem>>();
+        Assert.Equal((review.Id, project.Id), (Assert.Single(listed).Id, listed[0].ProjectId));
+        var otherSite = await owner.NewProjectAsync();
+        Assert.Empty(await (await owner.Client.GetAsync($"/api/v1/expert-reviews?websiteId={otherSite.Id}")).ReadAsync<List<ExpertReviewListItem>>());
+
         var stranger = await factory.NewClientAsync("Other Org");
-        Assert.Equal(HttpStatusCode.NotFound, (await stranger.Client.GetAsync($"/api/expert-reviews/{review.Id}")).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await stranger.Client.GetAsync($"/api/v1/expert-reviews/{review.Id}")).StatusCode);
+        Assert.Empty(await (await stranger.Client.GetAsync("/api/v1/expert-reviews")).ReadAsync<List<ExpertReviewListItem>>());
+        Assert.Equal(HttpStatusCode.NotFound, (await stranger.Client.GetAsync($"/api/v1/expert-reviews?websiteId={project.Id}")).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound,
+            (await stranger.Client.PostJsonAsync($"/api/v1/scans/{scan.Id}/expert-review", new CreateExpertReviewRequest(null))).StatusCode);
     }
 
     [Fact]
@@ -143,9 +152,12 @@ public sealed class WorkflowTests(ApiFactory factory)
     {
         var owner = await factory.NewClientAsync();
         var project = await owner.NewScannableProjectAsync(factory);
-        var response = await owner.Client.PostJsonAsync($"/api/projects/{project.Id}/expert-review", new CreateExpertReviewRequest(null, null));
+        var queued = await (await owner.Client.PostAsync($"/api/v1/websites/{project.Id}/scans", null)).ReadAsync<ScanResponse>();
+        var response = await owner.Client.PostJsonAsync($"/api/v1/scans/{queued.Id}/expert-review", new CreateExpertReviewRequest(null));
         Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
-        Assert.Equal("no_completed_scan", await response.ProblemCodeAsync());
+        Assert.Equal("scan_not_completed", await response.ProblemCodeAsync());
+        Assert.Equal(HttpStatusCode.NotFound,
+            (await owner.Client.PostJsonAsync($"/api/v1/scans/{Guid.NewGuid()}/expert-review", new CreateExpertReviewRequest(null))).StatusCode);
     }
 
     // ---------- account ----------
@@ -154,11 +166,11 @@ public sealed class WorkflowTests(ApiFactory factory)
     public async Task Account_profile_can_be_read_and_renamed()
     {
         var owner = await factory.NewClientAsync("Rename Org");
-        var account = await (await owner.Client.GetAsync("/api/account")).ReadAsync<AccountResponse>();
+        var account = await (await owner.Client.GetAsync("/api/v1/account/profile")).ReadAsync<AccountResponse>();
         Assert.Equal("Rename Org", account.OrganizationName);
         Assert.Equal("owner", account.OrganizationRole);
 
-        var renamed = await (await owner.Client.PatchJsonAsync("/api/account", new UpdateAccountRequest("  New Name "))).ReadAsync<AccountResponse>();
+        var renamed = await (await owner.Client.PutJsonAsync("/api/v1/account/profile", new UpdateAccountRequest("  New Name "))).ReadAsync<AccountResponse>();
         Assert.Equal("New Name", renamed.FullName);
     }
 
@@ -166,25 +178,25 @@ public sealed class WorkflowTests(ApiFactory factory)
     public async Task Mfa_turns_on_only_after_a_correct_code_and_is_then_required_at_login()
     {
         var owner = await factory.NewClientAsync();
-        var setup = await (await owner.Client.PostAsync("/api/account/mfa/enable", null)).ReadAsync<MfaSetupResponse>();
+        var setup = await (await owner.Client.PostAsync("/api/v1/account/2fa/configure", null)).ReadAsync<MfaSetupResponse>();
         Assert.StartsWith("otpauth://totp/", setup.AuthenticatorUri);
 
-        Assert.Equal(HttpStatusCode.BadRequest, (await owner.Client.PostJsonAsync("/api/account/mfa/confirm", new MfaCodeRequest("000000"))).StatusCode);
-        Assert.False((await (await owner.Client.GetAsync("/api/account")).ReadAsync<AccountResponse>()).MfaEnabled);
+        Assert.Equal(HttpStatusCode.BadRequest, (await owner.Client.PostJsonAsync("/api/v1/account/2fa/confirm", new MfaCodeRequest("000000"))).StatusCode);
+        Assert.False((await (await owner.Client.GetAsync("/api/v1/account/profile")).ReadAsync<AccountResponse>()).MfaEnabled);
 
-        var enabled = await (await owner.Client.PostJsonAsync("/api/account/mfa/confirm", new MfaCodeRequest(Totp.Compute(setup.SharedKey.Replace(" ", "").ToUpperInvariant(), DateTimeOffset.UtcNow))))
+        var enabled = await (await owner.Client.PostJsonAsync("/api/v1/account/2fa/confirm", new MfaCodeRequest(Totp.Compute(setup.SharedKey.Replace(" ", "").ToUpperInvariant(), DateTimeOffset.UtcNow))))
             .ReadAsync<MfaEnabledResponse>();
         Assert.Equal(10, enabled.RecoveryCodes.Count);
 
         // new recovery codes need a code from the app, and replace the old ones
-        Assert.Equal(HttpStatusCode.BadRequest, (await owner.Client.PostJsonAsync("/api/account/mfa/recovery-codes", new MfaCodeRequest("000000"))).StatusCode);
-        var fresh = await (await owner.Client.PostJsonAsync("/api/account/mfa/recovery-codes",
+        Assert.Equal(HttpStatusCode.BadRequest, (await owner.Client.PostJsonAsync("/api/v1/account/2fa/recovery-codes", new MfaCodeRequest("000000"))).StatusCode);
+        var fresh = await (await owner.Client.PostJsonAsync("/api/v1/account/2fa/recovery-codes",
                 new MfaCodeRequest(Totp.Compute(setup.SharedKey.Replace(" ", "").ToUpperInvariant(), DateTimeOffset.UtcNow.AddSeconds(30)))))
             .ReadAsync<MfaEnabledResponse>();
         Assert.Equal(10, fresh.RecoveryCodes.Count);
         Assert.Empty(fresh.RecoveryCodes.Intersect(enabled.RecoveryCodes));
 
-        var login = await factory.CreateHttpsClient().PostJsonAsync("/api/login", new LoginRequest(owner.Email, owner.Password));
+        var login = await factory.CreateHttpsClient().PostJsonAsync("/api/v1/auth/login", new LoginRequest(owner.Email, owner.Password));
         var outcome = await login.ReadAsync<LoginResponse>();
         Assert.True(outcome.MfaRequired);
         Assert.Null(outcome.AccessToken);
@@ -197,19 +209,19 @@ public sealed class WorkflowTests(ApiFactory factory)
         var laptop = factory.CreateHttpsClient();
         await Accounts.SignInAsync(laptop, owner.Email, owner.Password);
 
-        var sessions = await (await owner.Client.GetAsync("/api/account/sessions")).ReadAsync<List<SessionView>>();
+        var sessions = await (await owner.Client.GetAsync("/api/v1/account/sessions")).ReadAsync<List<SessionView>>();
         Assert.Equal(2, sessions.Count);
         var other = Assert.Single(sessions, s => !s.IsCurrent);
 
-        Assert.Equal(HttpStatusCode.NoContent, (await owner.Client.DeleteAsync($"/api/account/sessions/{other.Id}")).StatusCode);
-        Assert.Equal(HttpStatusCode.Unauthorized, (await laptop.GetAsync("/api/account")).StatusCode);
+        Assert.Equal(HttpStatusCode.NoContent, (await owner.Client.DeleteAsync($"/api/v1/account/sessions/{other.Id}")).StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, (await laptop.GetAsync("/api/v1/account/profile")).StatusCode);
 
         var phone = factory.CreateHttpsClient();
         await Accounts.SignInAsync(phone, owner.Email, owner.Password);
         Assert.Equal(HttpStatusCode.NoContent,
-            (await owner.Client.PostJsonAsync("/api/account/password", new ChangePasswordRequest(owner.Password, "An0ther!Passw0rd"))).StatusCode);
-        Assert.Equal(HttpStatusCode.Unauthorized, (await phone.GetAsync("/api/account")).StatusCode);
-        Assert.Equal(HttpStatusCode.OK, (await owner.Client.GetAsync("/api/account")).StatusCode);
+            (await owner.Client.PostJsonAsync("/api/v1/account/password", new ChangePasswordRequest(owner.Password, "An0ther!Passw0rd"))).StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, (await phone.GetAsync("/api/v1/account/profile")).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await owner.Client.GetAsync("/api/v1/account/profile")).StatusCode);
     }
 
     // ---------- database rules ----------

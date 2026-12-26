@@ -58,8 +58,8 @@ public static class Accounts
     {
         var client = factory.CreateHttpsClient();
         var email = NewEmail();
-        var legal = await client.GetFromJsonAsync<LegalVersionResponse>("/api/legal/current");
-        var registered = await client.PostAsJsonAsync("/api/register",
+        var legal = await client.GetFromJsonAsync<LegalVersionResponse>("/api/v1/legal/current");
+        var registered = await client.PostAsJsonAsync("/api/v1/auth/register",
             new RegisterRequest("Test User", email, Password, organization, legal!.Version));
         var ids = await registered.ReadAsync<RegisterResponse>();
 
@@ -85,7 +85,7 @@ public static class Accounts
 
     public static async Task SignInAsync(HttpClient client, string email, string password)
     {
-        var login = await client.PostAsJsonAsync("/api/login", new LoginRequest(email, password));
+        var login = await client.PostAsJsonAsync("/api/v1/auth/login", new LoginRequest(email, password));
         Assert.Equal(HttpStatusCode.OK, login.StatusCode);
         var body = await login.Content.ReadFromJsonAsync<LoginResponse>();
         client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", body!.AccessToken);

@@ -10,7 +10,7 @@ public static class AdminEndpoints
 {
     public static IEndpointRouteBuilder MapAdminEndpoints(this IEndpointRouteBuilder app)
     {
-        var admin = app.MapGroup("/api/admin").WithTags("Admin").RequireAuthorization(AuthPolicies.PlatformAdmin);
+        var admin = app.MapGroup("/api/v1/admin").WithTags("Admin").RequireAuthorization(AuthPolicies.PlatformAdmin);
 
         admin.MapGet("/overview", async (IAdminService svc, CancellationToken ct) => Results.Ok(await svc.OverviewAsync(ct)))
             .WithSummary("Workers, queue, failures and waiting expert requests at a glance");
@@ -20,7 +20,7 @@ public static class AdminEndpoints
             .WithSummary("Workers with online/offline state from their heartbeats");
         admin.MapGet("/workers/{id:guid}", async (Guid id, IAdminService svc, CancellationToken ct) => (await svc.WorkerAsync(id, ct)).ToOk());
         admin.MapPost("/workers", async (RegisterWorkerRequest request, IAdminService svc, CancellationToken ct) =>
-                (await svc.RegisterWorkerAsync(request, ct)).ToCreated(w => $"/api/admin/workers/{w.WorkerId}"))
+                (await svc.RegisterWorkerAsync(request, ct)).ToCreated(w => $"/api/v1/admin/workers/{w.WorkerId}"))
             .Validate<RegisterWorkerRequest>()
             .WithSummary("Register a worker. The API key is in this response only");
         admin.MapPost("/workers/{id:guid}/rotate-key", async (Guid id, IAdminService svc, CancellationToken ct) =>
@@ -46,7 +46,7 @@ public static class AdminEndpoints
         admin.MapGet("/methodology", async (IMethodologyAdminService svc, CancellationToken ct) => Results.Ok(await svc.VersionsAsync(ct)));
         admin.MapGet("/methodology/{id:guid}", async (Guid id, IMethodologyAdminService svc, CancellationToken ct) => (await svc.VersionAsync(id, ct)).ToOk());
         admin.MapPost("/methodology", async (CreateMethodologyVersionRequest request, IMethodologyAdminService svc, CancellationToken ct) =>
-                (await svc.CreateVersionAsync(request, ct)).ToCreated(v => $"/api/admin/methodology/{v.Id}"))
+                (await svc.CreateVersionAsync(request, ct)).ToCreated(v => $"/api/v1/admin/methodology/{v.Id}"))
             .Validate<CreateMethodologyVersionRequest>()
             .WithSummary("Start a draft version, optionally copying the tests of an earlier one");
         admin.MapPost("/methodology/{id:guid}/release", async (Guid id, IMethodologyAdminService svc, CancellationToken ct) =>

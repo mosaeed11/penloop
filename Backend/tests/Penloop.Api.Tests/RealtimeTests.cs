@@ -28,7 +28,7 @@ public sealed class RealtimeTests(ApiFactory factory)
         await hub.StartAsync();
         Assert.Equal(HubConnectionState.Connected, hub.State);
 
-        Assert.Equal(HttpStatusCode.NoContent, (await owner.Client.PostAsync("/api/logout", null)).StatusCode);
+        Assert.Equal(HttpStatusCode.NoContent, (await owner.Client.PostAsync("/api/v1/auth/logout", null)).StatusCode);
 
         var finished = await Task.WhenAny(closed.Task, Task.Delay(TimeSpan.FromSeconds(15)));
         Assert.Same(closed.Task, finished);

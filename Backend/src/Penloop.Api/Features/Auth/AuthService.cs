@@ -39,9 +39,9 @@ internal sealed class AuthService(
         var now = clock.GetUtcNow();
         var emailAddress = request.Email.Trim();
 
-        // The user must have accepted the version that is current right now, not an older one.
+        // A client that says which version it showed must have shown the current one, not an older one.
         var legal = await CurrentLegalVersionQuery().FirstOrDefaultAsync(ct);
-        if (legal is null || legal.Version != request.LegalVersion.Trim())
+        if (legal is null || (!string.IsNullOrWhiteSpace(request.LegalVersion) && legal.Version != request.LegalVersion.Trim()))
         {
             return AuthResult<RegisterResponse>.Fail(AuthError.LegalVersionMismatch);
         }
@@ -131,7 +131,7 @@ internal sealed class AuthService(
 
         if (user.TwoFactorEnabled)
         {
-            // The attempt is recorded at /api/login/mfa, once we know if the code is right.
+            // The attempt is recorded at /api/v1/auth/login/mfa, once we know if the code is right.
             var ticket = mfaTokens.Create(user.Id, await users.GetSecurityStampAsync(user));
             return AuthResult<LoginOutcome>.Ok(new LoginOutcome(null, ticket));
         }
@@ -258,7 +258,7 @@ internal sealed class AuthService(
         var roles = (await users.GetRolesAsync(user)).Order().ToList();
 
         // One organization per user for now (TBD with the team). If that changes,
-        // /api/me returns the first one and a separate endpoint lists the rest.
+        // /api/v1/me returns the first one and a separate endpoint lists the rest.
         var membership = await (
                 from m in db.OrgMembers
                 join o in db.Organizations on m.OrgId equals o.Id

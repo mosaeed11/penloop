@@ -8,9 +8,9 @@
 
 | Method | Endpoint | بيعمل إيه |
 |---|---|---|
-| GET | `/api/projects/{id}/compare?scan1=&scan2=` | فحصين جنب بعض: new وfixed وpersistent وreopened وregression |
-| POST | `/api/scans/{id}/report/generate` | بيبدأ بناء الـ PDF في الخلفية |
-| GET | `/api/scans/{id}/report` | تحميل الـ PDF لأعضاء المنظمة بس، أو `202` لو لسه بيتجهز |
+| GET | `/api/v1/scans/{id}/compare?with=` | الفحص جنب فحص تاني، أو جنب اللي قبله لو `with` مش مبعوت: new وfixed وpersistent وreopened وregression |
+| POST | `/api/v1/scans/{id}/report/generate` | بيبدأ بناء الـ PDF في الخلفية |
+| GET | `/api/v1/scans/{id}/report/pdf` | تحميل الـ PDF لأعضاء المنظمة بس، أو `202` لو لسه بيتجهز |
 
 ## الداتابيز محتاجة إيه
 

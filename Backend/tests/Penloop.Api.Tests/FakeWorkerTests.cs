@@ -38,7 +38,7 @@ public sealed class FakeWorkerTests(ApiFactory factory)
         Assert.True(await worker.HeartbeatAsync(null, CancellationToken.None));
 
         // the next heartbeat is the one inside the scan
-        var asked = await admin.Client.PostJsonAsync($"/api/admin/workers/{connection.Id}/actions", new WorkerActionRequest(WorkerAction.RestartWorker, "update"));
+        var asked = await admin.Client.PostJsonAsync($"/api/v1/admin/workers/{connection.Id}/actions", new WorkerActionRequest(WorkerAction.RestartWorker, "update"));
         Assert.True(asked.IsSuccessStatusCode);
         for (var i = 0; i < 100 && await worker.RunNextAsync(CancellationToken.None) is { } done && done != scan.Id; i++)
         {

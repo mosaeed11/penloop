@@ -27,7 +27,7 @@ public sealed class FindingAndReportTests(ApiFactory factory)
         Assert.Equal(1, basic.Summary.Critical);
         Assert.Equal(0, basic.Summary.Low);
 
-        var rows = (await (await owner.Client.GetAsync($"/api/scans/{basic.Id}/findings")).ReadAsync<PagedResult<FindingListItem>>()).Items;
+        var rows = (await (await owner.Client.GetAsync($"/api/v1/scans/{basic.Id}/findings")).ReadAsync<PagedResult<FindingListItem>>()).Items;
         var injection = Assert.Single(rows, r => r.TestId == "DNC-INJ-001");
         Assert.Equal(FindingStatus.Persistent, injection.Status);
         Assert.True(injection.NotRetested);
@@ -52,7 +52,7 @@ public sealed class FindingAndReportTests(ApiFactory factory)
 
         Assert.Equal(1, second.Summary.High);
         Assert.Equal(0, second.Summary.Fixed);
-        var row = Assert.Single((await (await owner.Client.GetAsync($"/api/scans/{second.Id}/findings")).ReadAsync<PagedResult<FindingListItem>>()).Items);
+        var row = Assert.Single((await (await owner.Client.GetAsync($"/api/v1/scans/{second.Id}/findings")).ReadAsync<PagedResult<FindingListItem>>()).Items);
         Assert.Equal(FindingStatus.Persistent, row.Status);
         Assert.True(row.NotRetested);
     }
@@ -85,14 +85,14 @@ public sealed class FindingAndReportTests(ApiFactory factory)
             TestWorker.Finding(host, "/medium", severity: Severity.Medium),
             TestWorker.Finding(host, "/high", severity: Severity.High));
 
-        var all = await (await owner.Client.GetAsync($"/api/scans/{scan.Id}/findings")).ReadAsync<PagedResult<FindingListItem>>();
+        var all = await (await owner.Client.GetAsync($"/api/v1/scans/{scan.Id}/findings")).ReadAsync<PagedResult<FindingListItem>>();
         Assert.Equal(["/critical", "/high", "/medium", "/low"], all.Items.Select(f => f.Endpoint));
 
-        var filtered = await (await owner.Client.GetAsync($"/api/scans/{scan.Id}/findings?severity=high&severity=critical&endpoint=CRIT"))
+        var filtered = await (await owner.Client.GetAsync($"/api/v1/scans/{scan.Id}/findings?severity=high&severity=critical&endpoint=CRIT"))
             .ReadAsync<PagedResult<FindingListItem>>();
         Assert.Equal("/critical", Assert.Single(filtered.Items).Endpoint);
 
-        Assert.Equal(HttpStatusCode.BadRequest, (await owner.Client.GetAsync($"/api/scans/{scan.Id}/findings?severity=huge")).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await owner.Client.GetAsync($"/api/v1/scans/{scan.Id}/findings?severity=huge")).StatusCode);
     }
 
     [Fact]
@@ -102,21 +102,21 @@ public sealed class FindingAndReportTests(ApiFactory factory)
         var project = await owner.NewScannableProjectAsync(factory);
         var scan = await owner.RunScanAsync(factory, project.Id, TestWorker.Finding(project.Domain.Hostname, "/x", severity: Severity.High));
         Assert.Equal(1, scan.Summary.High);
-        var item = (await (await owner.Client.GetAsync($"/api/scans/{scan.Id}/findings")).ReadAsync<PagedResult<FindingListItem>>()).Items[0];
+        var item = (await (await owner.Client.GetAsync($"/api/v1/scans/{scan.Id}/findings")).ReadAsync<PagedResult<FindingListItem>>()).Items[0];
 
         Assert.Equal(HttpStatusCode.BadRequest,
-            (await owner.Client.PatchJsonAsync($"/api/findings/{item.Id}", new UpdateFindingRequest(true, null))).StatusCode);
+            (await owner.Client.PatchJsonAsync($"/api/v1/findings/{item.Id}", new UpdateFindingRequest(true, null))).StatusCode);
 
-        var marked = await (await owner.Client.PatchJsonAsync($"/api/findings/{item.Id}", new UpdateFindingRequest(true, "Test page, not reachable in production")))
+        var marked = await (await owner.Client.PatchJsonAsync($"/api/v1/findings/{item.Id}", new UpdateFindingRequest(true, "Test page, not reachable in production")))
             .ReadAsync<FindingDetails>();
         Assert.True(marked.IsFalsePositive);
         Assert.Equal(0, (await owner.GetScanAsync(scan.Id)).Summary.High);
 
         // hidden from the list unless asked for
-        Assert.Empty((await (await owner.Client.GetAsync($"/api/scans/{scan.Id}/findings")).ReadAsync<PagedResult<FindingListItem>>()).Items);
-        Assert.Single((await (await owner.Client.GetAsync($"/api/scans/{scan.Id}/findings?includeFalsePositives=true")).ReadAsync<PagedResult<FindingListItem>>()).Items);
+        Assert.Empty((await (await owner.Client.GetAsync($"/api/v1/scans/{scan.Id}/findings")).ReadAsync<PagedResult<FindingListItem>>()).Items);
+        Assert.Single((await (await owner.Client.GetAsync($"/api/v1/scans/{scan.Id}/findings?includeFalsePositives=true")).ReadAsync<PagedResult<FindingListItem>>()).Items);
 
-        await owner.Client.PatchJsonAsync($"/api/findings/{item.Id}", new UpdateFindingRequest(false, null));
+        await owner.Client.PatchJsonAsync($"/api/v1/findings/{item.Id}", new UpdateFindingRequest(false, null));
         Assert.Equal(1, (await owner.GetScanAsync(scan.Id)).Summary.High);
     }
 
@@ -130,8 +130,8 @@ public sealed class FindingAndReportTests(ApiFactory factory)
         await owner.RunScanAsync(factory, project.Id, [], retested: [a]);
         var third = await owner.RunScanAsync(factory, project.Id, a);
 
-        var item = (await (await owner.Client.GetAsync($"/api/scans/{third.Id}/findings")).ReadAsync<PagedResult<FindingListItem>>()).Items[0];
-        var history = await (await owner.Client.GetAsync($"/api/findings/{item.Id}/history")).ReadAsync<FindingHistory>();
+        var item = (await (await owner.Client.GetAsync($"/api/v1/scans/{third.Id}/findings")).ReadAsync<PagedResult<FindingListItem>>()).Items[0];
+        var history = await (await owner.Client.GetAsync($"/api/v1/findings/{item.Id}/history")).ReadAsync<FindingHistory>();
 
         Assert.Equal([FindingStatus.Regression, FindingStatus.Fixed, FindingStatus.New], history.Scans.Select(s => s.Status));
     }
@@ -150,8 +150,8 @@ public sealed class FindingAndReportTests(ApiFactory factory)
         var second = await owner.RunScanAsync(factory, project.Id, [a], retested: [b]);
         var third = await owner.RunScanAsync(factory, project.Id, a, b, c);
 
-        // order of the query parameters doesn't matter: the older scan is worked out from the dates
-        var compare = await (await owner.Client.GetAsync($"/api/projects/{project.Id}/compare?scan1={third.Id}&scan2={second.Id}"))
+        // it doesn't matter which of the two is in the path: the older scan is worked out from the dates
+        var compare = await (await owner.Client.GetAsync($"/api/v1/scans/{third.Id}/compare?with={second.Id}"))
             .ReadAsync<CompareResponse>();
 
         Assert.Equal(second.Id, compare.OlderScanId);
@@ -160,9 +160,17 @@ public sealed class FindingAndReportTests(ApiFactory factory)
         Assert.Equal("/b", Assert.Single(compare.Regression).Endpoint);
         Assert.Empty(compare.Fixed);
 
-        var reverse = await (await owner.Client.GetAsync($"/api/projects/{project.Id}/compare?scan1={first.Id}&scan2={second.Id}"))
+        var reverse = await (await owner.Client.GetAsync($"/api/v1/scans/{first.Id}/compare?with={second.Id}"))
             .ReadAsync<CompareResponse>();
         Assert.Equal("/b", Assert.Single(reverse.Fixed).Endpoint);
+
+        // without ?with= it is compared with the scan before it, and the first scan has none
+        var previous = await (await owner.Client.GetAsync($"/api/v1/scans/{third.Id}/compare")).ReadAsync<CompareResponse>();
+        Assert.Equal((second.Id, third.Id), (previous.OlderScanId, previous.NewerScanId));
+        Assert.Equal("no_previous_scan", await (await owner.Client.GetAsync($"/api/v1/scans/{first.Id}/compare")).ProblemCodeAsync());
+
+        var stranger = await factory.NewClientAsync("Other Org");
+        Assert.Equal(HttpStatusCode.NotFound, (await stranger.Client.GetAsync($"/api/v1/scans/{third.Id}/compare")).StatusCode);
     }
 
     [Fact]
@@ -176,22 +184,22 @@ public sealed class FindingAndReportTests(ApiFactory factory)
             Evidence = new ReportedEvidence("POST /login\npassword=hunter2", "HTTP/1.1 200", null, null, null)
         });
 
-        Assert.Equal(HttpStatusCode.NotFound, (await owner.Client.GetAsync($"/api/scans/{scan.Id}/report")).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await owner.Client.GetAsync($"/api/v1/scans/{scan.Id}/report/pdf")).StatusCode);
 
-        var requested = await owner.Client.PostAsync($"/api/scans/{scan.Id}/report/generate", null);
+        var requested = await owner.Client.PostAsync($"/api/v1/scans/{scan.Id}/report/generate", null);
         Assert.Equal(HttpStatusCode.Accepted, requested.StatusCode);
         var status = await requested.ReadAsync<ReportStatusResponse>();
         Assert.Equal(ReportStatus.Ready, status.Status); // jobs run inline in tests
 
-        var download = await owner.Client.GetAsync($"/api/scans/{scan.Id}/report");
+        var download = await owner.Client.GetAsync($"/api/v1/scans/{scan.Id}/report/pdf");
         Assert.Equal(HttpStatusCode.OK, download.StatusCode);
         Assert.Equal("application/pdf", download.Content.Headers.ContentType!.MediaType);
         var bytes = await download.Content.ReadAsByteArrayAsync();
         Assert.Equal("%PDF", System.Text.Encoding.ASCII.GetString(bytes, 0, 4));
 
         var stranger = await factory.NewClientAsync("Other Org");
-        Assert.Equal(HttpStatusCode.NotFound, (await stranger.Client.GetAsync($"/api/scans/{scan.Id}/report")).StatusCode);
-        Assert.Equal(HttpStatusCode.NotFound, (await stranger.Client.PostAsync($"/api/scans/{scan.Id}/report/generate", null)).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await stranger.Client.GetAsync($"/api/v1/scans/{scan.Id}/report/pdf")).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await stranger.Client.PostAsync($"/api/v1/scans/{scan.Id}/report/generate", null)).StatusCode);
     }
 
     [Fact]
@@ -201,8 +209,8 @@ public sealed class FindingAndReportTests(ApiFactory factory)
         var project = await owner.NewScannableProjectAsync(factory);
         var scan = await owner.StartScanAsync(project.Id);
 
-        Assert.Equal(HttpStatusCode.Conflict, (await owner.Client.PostAsync($"/api/scans/{scan.Id}/report/generate", null)).StatusCode);
-        await owner.Client.PostAsync($"/api/scans/{scan.Id}/cancel", null);
+        Assert.Equal(HttpStatusCode.Conflict, (await owner.Client.PostAsync($"/api/v1/scans/{scan.Id}/report/generate", null)).StatusCode);
+        await owner.Client.PostAsync($"/api/v1/scans/{scan.Id}/cancel", null);
     }
 
     [Fact]
@@ -211,13 +219,13 @@ public sealed class FindingAndReportTests(ApiFactory factory)
         var owner = await factory.NewClientAsync();
         var project = await owner.NewScannableProjectAsync(factory);
         var scan = await owner.RunScanAsync(factory, project.Id, TestWorker.Finding(project.Domain.Hostname, "/x"));
-        var item = (await (await owner.Client.GetAsync($"/api/scans/{scan.Id}/findings")).ReadAsync<PagedResult<FindingListItem>>()).Items[0];
+        var item = (await (await owner.Client.GetAsync($"/api/v1/scans/{scan.Id}/findings")).ReadAsync<PagedResult<FindingListItem>>()).Items[0];
         var stranger = await factory.NewClientAsync("Other Org");
 
-        Assert.Equal(HttpStatusCode.NotFound, (await stranger.Client.GetAsync($"/api/scans/{scan.Id}/findings")).StatusCode);
-        Assert.Equal(HttpStatusCode.NotFound, (await stranger.Client.GetAsync($"/api/findings/{item.Id}")).StatusCode);
-        Assert.Equal(HttpStatusCode.NotFound, (await stranger.Client.GetAsync($"/api/findings/{item.Id}/history")).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await stranger.Client.GetAsync($"/api/v1/scans/{scan.Id}/findings")).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await stranger.Client.GetAsync($"/api/v1/findings/{item.Id}")).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await stranger.Client.GetAsync($"/api/v1/findings/{item.Id}/history")).StatusCode);
         Assert.Equal(HttpStatusCode.NotFound,
-            (await stranger.Client.PatchJsonAsync($"/api/findings/{item.Id}", new UpdateFindingRequest(true, "mine now"))).StatusCode);
+            (await stranger.Client.PatchJsonAsync($"/api/v1/findings/{item.Id}", new UpdateFindingRequest(true, "mine now"))).StatusCode);
     }
 }

@@ -36,8 +36,9 @@ public sealed class AuthHardeningTests(ApiFactory factory)
 
         Assert.Equal(
             [
-                "api/forgot-password", "api/invitations/accept", "api/invitations/preview", "api/legal/current",
-                "api/login", "api/login/mfa", "api/refresh", "api/register", "api/reset-password", "api/verify-email"
+                "api/v1/auth/forgot-password", "api/v1/auth/login", "api/v1/auth/login/mfa", "api/v1/auth/refresh",
+                "api/v1/auth/register", "api/v1/auth/reset-password", "api/v1/auth/verify-email",
+                "api/v1/invitations/accept", "api/v1/invitations/preview", "api/v1/legal/current"
             ],
             anonymous);
     }
@@ -65,8 +66,8 @@ public sealed class AuthHardeningTests(ApiFactory factory)
     public async Task Weak_password_errors_stay_under_password_and_not_email()
     {
         var client = factory.CreateHttpsClient();
-        var legal = await client.GetFromJsonAsync<LegalVersionResponse>("/api/legal/current");
-        var response = await client.PostAsJsonAsync("/api/register",
+        var legal = await client.GetFromJsonAsync<LegalVersionResponse>("/api/v1/legal/current");
+        var response = await client.PostAsJsonAsync("/api/v1/auth/register",
             new RegisterRequest("Test User", NewEmail(), "short", "Acme", legal!.Version));
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
@@ -94,7 +95,7 @@ public sealed class AuthHardeningTests(ApiFactory factory)
             await db.SaveChangesAsync();
         }
 
-        var login = await client.PostAsJsonAsync("/api/login", new LoginRequest(email, Password));
+        var login = await client.PostAsJsonAsync("/api/v1/auth/login", new LoginRequest(email, Password));
         Assert.Equal(HttpStatusCode.TooManyRequests, login.StatusCode);
     }
 
@@ -105,10 +106,10 @@ public sealed class AuthHardeningTests(ApiFactory factory)
         var email = NewEmail();
         await RegisterAsync(client, email);
 
-        var login = await client.PostAsJsonAsync("/api/login", new LoginRequest(email, Password));
+        var login = await client.PostAsJsonAsync("/api/v1/auth/login", new LoginRequest(email, Password));
         var cookie = login.Headers.GetValues("Set-Cookie").Single(h => h.StartsWith("dnc_refresh="));
 
-        Assert.Contains("path=/api/refresh", cookie, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("path=/api/v1/auth/refresh", cookie, StringComparison.OrdinalIgnoreCase);
         Assert.Contains("samesite=strict", cookie, StringComparison.OrdinalIgnoreCase);
     }
 
@@ -145,8 +146,8 @@ public sealed class AuthHardeningTests(ApiFactory factory)
 
     private static async Task<HttpResponseMessage> RegisterAsync(HttpClient client, string email)
     {
-        var legal = await client.GetFromJsonAsync<LegalVersionResponse>("/api/legal/current");
-        return await client.PostAsJsonAsync("/api/register",
+        var legal = await client.GetFromJsonAsync<LegalVersionResponse>("/api/v1/legal/current");
+        return await client.PostAsJsonAsync("/api/v1/auth/register",
             new RegisterRequest("Test User", email, Password, "Acme Security", legal!.Version));
     }
 

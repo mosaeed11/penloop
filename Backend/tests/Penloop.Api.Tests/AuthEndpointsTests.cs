@@ -53,7 +53,7 @@ public sealed class AuthEndpointsTests(ApiFactory factory)
     {
         var client = factory.CreateHttpsClient();
 
-        var response = await client.PostAsJsonAsync("/api/register",
+        var response = await client.PostAsJsonAsync("/api/v1/auth/register",
             new RegisterRequest("Test User", NewEmail(), Password, "Acme Security", "not-the-current-version"));
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
@@ -63,9 +63,9 @@ public sealed class AuthEndpointsTests(ApiFactory factory)
     public async Task Register_with_weak_password_returns_field_errors()
     {
         var client = factory.CreateHttpsClient();
-        var legal = await client.GetFromJsonAsync<LegalVersionResponse>("/api/legal/current");
+        var legal = await client.GetFromJsonAsync<LegalVersionResponse>("/api/v1/legal/current");
 
-        var response = await client.PostAsJsonAsync("/api/register",
+        var response = await client.PostAsJsonAsync("/api/v1/auth/register",
             new RegisterRequest("Test User", NewEmail(), "short", "Acme Security", legal!.Version));
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
@@ -80,8 +80,8 @@ public sealed class AuthEndpointsTests(ApiFactory factory)
         var email = NewEmail();
         await RegisterAsync(client, email);
 
-        var wrongPassword = await client.PostAsJsonAsync("/api/login", new LoginRequest(email, "Wrong!Passw0rd"));
-        var unknownEmail = await client.PostAsJsonAsync("/api/login", new LoginRequest(NewEmail(), Password));
+        var wrongPassword = await client.PostAsJsonAsync("/api/v1/auth/login", new LoginRequest(email, "Wrong!Passw0rd"));
+        var unknownEmail = await client.PostAsJsonAsync("/api/v1/auth/login", new LoginRequest(NewEmail(), Password));
 
         Assert.Equal(HttpStatusCode.Unauthorized, wrongPassword.StatusCode);
         Assert.Equal(HttpStatusCode.Unauthorized, unknownEmail.StatusCode);
@@ -97,11 +97,11 @@ public sealed class AuthEndpointsTests(ApiFactory factory)
 
         for (var i = 0; i < 5; i++)
         {
-            var failed = await client.PostAsJsonAsync("/api/login", new LoginRequest(email, "Wrong!Passw0rd"));
+            var failed = await client.PostAsJsonAsync("/api/v1/auth/login", new LoginRequest(email, "Wrong!Passw0rd"));
             Assert.Equal(HttpStatusCode.Unauthorized, failed.StatusCode);
         }
 
-        var blocked = await client.PostAsJsonAsync("/api/login", new LoginRequest(email, Password));
+        var blocked = await client.PostAsJsonAsync("/api/v1/auth/login", new LoginRequest(email, Password));
         Assert.Equal(HttpStatusCode.TooManyRequests, blocked.StatusCode);
     }
 
@@ -116,17 +116,17 @@ public sealed class AuthEndpointsTests(ApiFactory factory)
         var laptopToken = await LoginForTokenAsync(laptop, email, Password);
         var phoneToken = await LoginForTokenAsync(phone, email, Password);
 
-        var logout = await SendAuthorizedAsync(laptop, HttpMethod.Post, "/api/logout", laptopToken);
+        var logout = await SendAuthorizedAsync(laptop, HttpMethod.Post, "/api/v1/auth/logout", laptopToken);
         Assert.Equal(HttpStatusCode.NoContent, logout.StatusCode);
 
-        var laptopMe = await SendAuthorizedAsync(laptop, HttpMethod.Get, "/api/me", laptopToken);
-        var phoneMe = await SendAuthorizedAsync(phone, HttpMethod.Get, "/api/me", phoneToken);
+        var laptopMe = await SendAuthorizedAsync(laptop, HttpMethod.Get, "/api/v1/me", laptopToken);
+        var phoneMe = await SendAuthorizedAsync(phone, HttpMethod.Get, "/api/v1/me", phoneToken);
 
         Assert.Equal(HttpStatusCode.Unauthorized, laptopMe.StatusCode);
         Assert.Equal(HttpStatusCode.OK, phoneMe.StatusCode);
 
         // the refresh cookie of the signed-out device is dead too
-        var refresh = await laptop.PostAsync("/api/refresh", null);
+        var refresh = await laptop.PostAsync("/api/v1/auth/refresh", null);
         Assert.Equal(HttpStatusCode.Unauthorized, refresh.StatusCode);
     }
 
@@ -137,10 +137,10 @@ public sealed class AuthEndpointsTests(ApiFactory factory)
         var email = NewEmail();
         await RegisterAsync(client, email);
 
-        var login = await client.PostAsJsonAsync("/api/login", new LoginRequest(email, Password));
+        var login = await client.PostAsJsonAsync("/api/v1/auth/login", new LoginRequest(email, Password));
         var oldCookie = RefreshCookieOf(login);
 
-        var refreshed = await client.PostAsync("/api/refresh", null);
+        var refreshed = await client.PostAsync("/api/v1/auth/refresh", null);
         Assert.Equal(HttpStatusCode.OK, refreshed.StatusCode);
         var body = await refreshed.Content.ReadFromJsonAsync<LoginResponse>();
         Assert.False(string.IsNullOrEmpty(body!.AccessToken));
@@ -151,7 +151,7 @@ public sealed class AuthEndpointsTests(ApiFactory factory)
         Assert.Equal(HttpStatusCode.Unauthorized, replayed.StatusCode);
 
         // inside the grace window the real session is left alone
-        var stillWorks = await SendAuthorizedAsync(client, HttpMethod.Get, "/api/me", body.AccessToken!);
+        var stillWorks = await SendAuthorizedAsync(client, HttpMethod.Get, "/api/v1/me", body.AccessToken!);
         Assert.Equal(HttpStatusCode.OK, stillWorks.StatusCode);
     }
 
@@ -165,9 +165,9 @@ public sealed class AuthEndpointsTests(ApiFactory factory)
         await RegisterAsync(victim, email);
 
         // the attacker copies the cookie, then the real user refreshes normally
-        var login = await victim.PostAsJsonAsync("/api/login", new LoginRequest(email, Password));
+        var login = await victim.PostAsJsonAsync("/api/v1/auth/login", new LoginRequest(email, Password));
         var stolenCookie = RefreshCookieOf(login);
-        var refreshed = await victim.PostAsync("/api/refresh", null);
+        var refreshed = await victim.PostAsync("/api/v1/auth/refresh", null);
         var victimToken = (await refreshed.Content.ReadFromJsonAsync<LoginResponse>())!.AccessToken!;
 
         // later the attacker tries the copy
@@ -176,9 +176,9 @@ public sealed class AuthEndpointsTests(ApiFactory factory)
         Assert.Equal(HttpStatusCode.Unauthorized, attempt.StatusCode);
 
         // the session is gone for everyone: access token and the newest refresh cookie
-        var me = await SendAuthorizedAsync(victim, HttpMethod.Get, "/api/me", victimToken);
+        var me = await SendAuthorizedAsync(victim, HttpMethod.Get, "/api/v1/me", victimToken);
         Assert.Equal(HttpStatusCode.Unauthorized, me.StatusCode);
-        var victimRefresh = await victim.PostAsync("/api/refresh", null);
+        var victimRefresh = await victim.PostAsync("/api/v1/auth/refresh", null);
         Assert.Equal(HttpStatusCode.Unauthorized, victimRefresh.StatusCode);
     }
 
@@ -188,7 +188,7 @@ public sealed class AuthEndpointsTests(ApiFactory factory)
         var client = factory.CreateHttpsClient();
         var email = NewEmail();
         await RegisterAsync(client, email);
-        var login = await client.PostAsJsonAsync("/api/login", new LoginRequest(email, Password));
+        var login = await client.PostAsJsonAsync("/api/v1/auth/login", new LoginRequest(email, Password));
         var cookie = RefreshCookieOf(login);
 
         // what React StrictMode or two parallel 401s would do
@@ -201,7 +201,7 @@ public sealed class AuthEndpointsTests(ApiFactory factory)
         Assert.Single(results, r => r.StatusCode == HttpStatusCode.Unauthorized);
 
         var token = (await winners[0].Content.ReadFromJsonAsync<LoginResponse>())!.AccessToken!;
-        var me = await SendAuthorizedAsync(client, HttpMethod.Get, "/api/me", token);
+        var me = await SendAuthorizedAsync(client, HttpMethod.Get, "/api/v1/me", token);
         Assert.Equal(HttpStatusCode.OK, me.StatusCode);
     }
 
@@ -209,7 +209,7 @@ public sealed class AuthEndpointsTests(ApiFactory factory)
     public async Task Me_without_token_returns_401()
     {
         var client = factory.CreateHttpsClient();
-        var response = await client.GetAsync("/api/me");
+        var response = await client.GetAsync("/api/v1/me");
         Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
     }
 
@@ -220,8 +220,8 @@ public sealed class AuthEndpointsTests(ApiFactory factory)
         var email = NewEmail();
         await RegisterAsync(client, email);
 
-        var known = await client.PostAsJsonAsync("/api/forgot-password", new ForgotPasswordRequest(email));
-        var unknown = await client.PostAsJsonAsync("/api/forgot-password", new ForgotPasswordRequest(NewEmail()));
+        var known = await client.PostAsJsonAsync("/api/v1/auth/forgot-password", new ForgotPasswordRequest(email));
+        var unknown = await client.PostAsJsonAsync("/api/v1/auth/forgot-password", new ForgotPasswordRequest(NewEmail()));
 
         Assert.Equal(HttpStatusCode.Accepted, known.StatusCode);
         Assert.Equal(HttpStatusCode.Accepted, unknown.StatusCode);
@@ -236,24 +236,24 @@ public sealed class AuthEndpointsTests(ApiFactory factory)
         await RegisterAsync(client, email);
         var oldToken = await LoginForTokenAsync(client, email, Password);
 
-        await client.PostAsJsonAsync("/api/forgot-password", new ForgotPasswordRequest(email));
+        await client.PostAsJsonAsync("/api/v1/auth/forgot-password", new ForgotPasswordRequest(email));
         var (userId, resetToken) = ResetLinkSentTo(email);
 
         const string newPassword = "N3w!Passw0rd-x";
-        var reset = await client.PostAsJsonAsync("/api/reset-password",
+        var reset = await client.PostAsJsonAsync("/api/v1/auth/reset-password",
             new ResetPasswordRequest(userId, resetToken, newPassword));
         Assert.Equal(HttpStatusCode.NoContent, reset.StatusCode);
 
-        var oldSession = await SendAuthorizedAsync(client, HttpMethod.Get, "/api/me", oldToken);
+        var oldSession = await SendAuthorizedAsync(client, HttpMethod.Get, "/api/v1/me", oldToken);
         Assert.Equal(HttpStatusCode.Unauthorized, oldSession.StatusCode);
 
-        var oldPassword = await client.PostAsJsonAsync("/api/login", new LoginRequest(email, Password));
+        var oldPassword = await client.PostAsJsonAsync("/api/v1/auth/login", new LoginRequest(email, Password));
         Assert.Equal(HttpStatusCode.Unauthorized, oldPassword.StatusCode);
 
         await LoginForTokenAsync(client, email, newPassword);
 
         // the same link can't be used twice
-        var again = await client.PostAsJsonAsync("/api/reset-password",
+        var again = await client.PostAsJsonAsync("/api/v1/auth/reset-password",
             new ResetPasswordRequest(userId, resetToken, "An0ther!Passw0rd"));
         Assert.Equal(HttpStatusCode.BadRequest, again.StatusCode);
     }
@@ -266,18 +266,18 @@ public sealed class AuthEndpointsTests(ApiFactory factory)
         await RegisterAsync(client, email);
         var authenticatorKey = await EnableMfaAsync(email);
 
-        var first = await client.PostAsJsonAsync("/api/login", new LoginRequest(email, Password));
+        var first = await client.PostAsJsonAsync("/api/v1/auth/login", new LoginRequest(email, Password));
         Assert.Equal(HttpStatusCode.OK, first.StatusCode);
         var step = await first.Content.ReadFromJsonAsync<LoginResponse>();
         Assert.True(step!.MfaRequired);
         Assert.Null(step.AccessToken);
         Assert.False(first.Headers.Contains("Set-Cookie"));
 
-        var wrong = await client.PostAsJsonAsync("/api/login/mfa", new LoginMfaRequest(step.MfaToken!, "000000", null));
+        var wrong = await client.PostAsJsonAsync("/api/v1/auth/login/mfa", new LoginMfaRequest(step.MfaToken!, "000000", null));
         Assert.Equal(HttpStatusCode.Unauthorized, wrong.StatusCode);
 
         var code = Totp.Compute(authenticatorKey, DateTimeOffset.UtcNow);
-        var right = await client.PostAsJsonAsync("/api/login/mfa", new LoginMfaRequest(step.MfaToken!, code, null));
+        var right = await client.PostAsJsonAsync("/api/v1/auth/login/mfa", new LoginMfaRequest(step.MfaToken!, code, null));
         Assert.Equal(HttpStatusCode.OK, right.StatusCode);
 
         var signedIn = await right.Content.ReadFromJsonAsync<LoginResponse>();
@@ -289,7 +289,7 @@ public sealed class AuthEndpointsTests(ApiFactory factory)
     public async Task Tampered_mfa_token_is_rejected()
     {
         var client = factory.CreateHttpsClient();
-        var response = await client.PostAsJsonAsync("/api/login/mfa", new LoginMfaRequest("not-a-real-ticket", "123456", null));
+        var response = await client.PostAsJsonAsync("/api/v1/auth/login/mfa", new LoginMfaRequest("not-a-real-ticket", "123456", null));
         Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
     }
 
@@ -299,14 +299,14 @@ public sealed class AuthEndpointsTests(ApiFactory factory)
 
     private static async Task<HttpResponseMessage> RegisterAsync(HttpClient client, string email)
     {
-        var legal = await client.GetFromJsonAsync<LegalVersionResponse>("/api/legal/current");
-        return await client.PostAsJsonAsync("/api/register",
+        var legal = await client.GetFromJsonAsync<LegalVersionResponse>("/api/v1/legal/current");
+        return await client.PostAsJsonAsync("/api/v1/auth/register",
             new RegisterRequest("Test User", email, Password, "Acme Security", legal!.Version));
     }
 
     private static async Task<string> LoginForTokenAsync(HttpClient client, string email, string password)
     {
-        var response = await client.PostAsJsonAsync("/api/login", new LoginRequest(email, password));
+        var response = await client.PostAsJsonAsync("/api/v1/auth/login", new LoginRequest(email, password));
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         var body = await response.Content.ReadFromJsonAsync<LoginResponse>();
         Assert.False(body!.MfaRequired);
@@ -315,7 +315,7 @@ public sealed class AuthEndpointsTests(ApiFactory factory)
 
     private static async Task<MeResponse> GetMeAsync(HttpClient client, string token)
     {
-        var response = await SendAuthorizedAsync(client, HttpMethod.Get, "/api/me", token);
+        var response = await SendAuthorizedAsync(client, HttpMethod.Get, "/api/v1/me", token);
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         return (await response.Content.ReadFromJsonAsync<MeResponse>())!;
     }
@@ -329,7 +329,7 @@ public sealed class AuthEndpointsTests(ApiFactory factory)
 
     private static Task<HttpResponseMessage> RefreshWithCookieAsync(HttpClient client, string refreshToken)
     {
-        var request = new HttpRequestMessage(HttpMethod.Post, "/api/refresh");
+        var request = new HttpRequestMessage(HttpMethod.Post, "/api/v1/auth/refresh");
         request.Headers.Add("Cookie", $"dnc_refresh={refreshToken}");
         return client.SendAsync(request);
     }

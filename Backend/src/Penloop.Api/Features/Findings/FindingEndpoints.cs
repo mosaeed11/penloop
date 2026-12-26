@@ -7,7 +7,7 @@ public static class FindingEndpoints
 {
     public static IEndpointRouteBuilder MapFindingEndpoints(this IEndpointRouteBuilder app)
     {
-        var api = app.MapGroup("/api").WithTags("Findings & reports").RequireAuthorization(AuthPolicies.OrgMember);
+        var api = app.MapGroup("/api/v1").WithTags("Findings & reports").RequireAuthorization(AuthPolicies.OrgMember);
 
         api.MapGet("/scans/{id:guid}/findings", async (Guid id, [AsParameters] FindingQuery query, IFindingService findings, CancellationToken ct) =>
                 (await findings.ListForScanAsync(id, query, ct)).ToOk())
@@ -27,9 +27,9 @@ public static class FindingEndpoints
                 (await findings.HistoryAsync(id, ct)).ToOk())
             .WithSummary("How this finding appeared across the project's scans");
 
-        api.MapGet("/projects/{id:guid}/compare", async (Guid id, Guid scan1, Guid scan2, IFindingService findings, CancellationToken ct) =>
-                (await findings.CompareAsync(id, scan1, scan2, ct)).ToOk())
-            .WithSummary("Two completed scans side by side: new, fixed, persistent, reopened, regression");
+        api.MapGet("/scans/{id:guid}/compare", async (Guid id, Guid? with, IFindingService findings, CancellationToken ct) =>
+                (await findings.CompareAsync(id, with, ct)).ToOk())
+            .WithSummary("This scan next to another completed one (?with=, the one before it when empty): new, fixed, persistent, reopened, regression");
 
         return app;
     }

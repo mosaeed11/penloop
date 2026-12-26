@@ -8,13 +8,13 @@
 
 | Method | Endpoint | بيعمل إيه |
 |---|---|---|
-| GET | `/api/expert/requests` | الطلبات المتعيّنة له بس |
-| GET | `/api/expert/requests/{id}` | الملف كله في مكان واحد. كل فتحة بتتسجل في الـ audit |
-| POST | `/api/expert/requests/{id}/validate` | confirmed أو false_positive، ومعاه ملاحظة |
-| POST | `/api/expert/requests/{id}/findings` | ثغرة يدوية بنفس شكل الآلية، و`source = manual` |
-| POST | `/api/expert/requests/{id}/fixed` | الخبير اتأكد بنفسه إنها اتصلحت |
-| POST | `/api/expert/requests/{id}/messages` | رسالة للعميل |
-| POST | `/api/expert/requests/{id}/report` | التقرير النهائي: الآلي واليدوي مع بعض، والطلب بيتقفل والعميل بيوصله إشعار |
+| GET | `/api/v1/expert/requests` | الطلبات المتعيّنة له بس |
+| GET | `/api/v1/expert/requests/{id}` | الملف كله في مكان واحد. كل فتحة بتتسجل في الـ audit |
+| POST | `/api/v1/expert/requests/{id}/validate` | confirmed أو false_positive، ومعاه ملاحظة |
+| POST | `/api/v1/expert/requests/{id}/findings` | ثغرة يدوية بنفس شكل الآلية، و`source = manual` |
+| POST | `/api/v1/expert/requests/{id}/fixed` | الخبير اتأكد بنفسه إنها اتصلحت |
+| POST | `/api/v1/expert/requests/{id}/messages` | رسالة للعميل |
+| POST | `/api/v1/expert/requests/{id}/report` | التقرير النهائي: الآلي واليدوي مع بعض، والطلب بيتقفل والعميل بيوصله إشعار |
 
 ## الداتابيز محتاجة إيه
 

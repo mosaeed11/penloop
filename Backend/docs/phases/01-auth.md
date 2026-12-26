@@ -8,16 +8,16 @@
 
 | Method | Endpoint | بيعمل إيه |
 |---|---|---|
-| POST | `/api/register` | بيعمل المستخدم والمنظمة مع بعض في transaction واحدة، والمستخدم بيبقى owner، وبيتسجل رقم نسخة الشروط اللي وافق عليها |
-| POST | `/api/login` | access token، أو `mfaRequired` ومعاه `mfaToken` لو الـ MFA شغال. كل محاولة بتتسجل، و5 محاولات غلط من نفس الإيميل والـ IP بيقفلوا 15 دقيقة |
-| POST | `/api/login/mfa` | الخطوة التانية بكود التطبيق أو recovery code |
-| POST | `/api/refresh` | access token جديد من الـ cookie، والـ refresh token بيتغير كل مرة |
-| POST | `/api/logout` | بيقفل الجهاز الحالي بس |
-| GET | `/api/me` | المستخدم ومنظمته ودوره، عشان الفرونت يختار الواجهة |
-| POST | `/api/forgot-password` | رابط صالح 30 دقيقة، والرد واحد سواء الإيميل موجود أو لأ |
-| POST | `/api/reset-password` | باسورد جديد وخروج من كل الأجهزة |
-| POST | `/api/verify-email` | تأكيد الإيميل من الرابط اللي بيوصل |
-| GET | `/api/legal/current` | نسخة الشروط اللي فورم التسجيل يبعتها |
+| POST | `/api/v1/auth/register` | بيعمل المستخدم والمنظمة مع بعض في transaction واحدة، والمستخدم بيبقى owner، وبيتسجل رقم نسخة الشروط اللي وافق عليها. `legalVersion` اختياري: لو مش مبعوت بتتسجل النسخة المنشورة ساعتها |
+| POST | `/api/v1/auth/login` | access token، أو `mfaRequired` ومعاه `mfaToken` لو الـ MFA شغال. كل محاولة بتتسجل، و5 محاولات غلط من نفس الإيميل والـ IP بيقفلوا 15 دقيقة |
+| POST | `/api/v1/auth/login/mfa` | الخطوة التانية بكود التطبيق أو recovery code |
+| POST | `/api/v1/auth/refresh` | access token جديد من الـ cookie، والـ refresh token بيتغير كل مرة |
+| POST | `/api/v1/auth/logout` | بيقفل الجهاز الحالي بس |
+| GET | `/api/v1/me` | المستخدم ومنظمته ودوره، عشان الفرونت يختار الواجهة |
+| POST | `/api/v1/auth/forgot-password` | رابط صالح 30 دقيقة، والرد واحد سواء الإيميل موجود أو لأ |
+| POST | `/api/v1/auth/reset-password` | باسورد جديد وخروج من كل الأجهزة |
+| POST | `/api/v1/auth/verify-email` | تأكيد الإيميل من الرابط اللي بيوصل |
+| GET | `/api/v1/legal/current` | نسخة الشروط الحالية عشان فورم التسجيل يعرضها |
 
 ## الداتابيز محتاجة إيه
 

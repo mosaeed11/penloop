@@ -8,14 +8,14 @@
 
 | Method | Endpoint | بيعمل إيه |
 |---|---|---|
-| POST | `/api/projects/{id}/verify-domain` | بيطلّع TXT record فريد للمشروع |
-| GET | `/api/projects/{id}/verify-domain` | الـ record المطلوب إضافته |
-| POST | `/api/projects/{id}/verify-domain/check` | DNS lookup حقيقي، والرد فيه السبب لو فشل. كل محاولة في الـ audit |
-| PUT | `/api/projects/{id}/domain` | تغيير الدومين: بيرجع unverified والتصريح بيتلغي |
-| POST | `/api/projects/{id}/authorization` | توقيع التصريح: النطاق، والنوع Basic أو Advanced، وقواعد الاشتباك، وتاريخ الانتهاء |
-| GET | `/api/projects/{id}/authorization` | التصريح الساري، أو null |
-| GET | `/api/projects/{id}/authorizations` | كل التصاريح القديمة |
-| DELETE | `/api/projects/{id}/authorization` | سحب التصريح، والفحص الشغال بيقف |
+| POST | `/api/v1/websites/{id}/verify-dns/token` | بيطلّع TXT record فريد للمشروع |
+| GET | `/api/v1/websites/{id}/verify-dns` | الـ record المطلوب إضافته |
+| POST | `/api/v1/websites/{id}/verify-dns` | DNS lookup حقيقي، والرد فيه السبب لو فشل. كل محاولة في الـ audit |
+| PUT | `/api/v1/websites/{id}/domain` | تغيير الدومين: بيرجع unverified والتصريح بيتلغي |
+| PUT | `/api/v1/websites/{id}/scope` | توقيع التصريح: النطاق، والنوع Basic أو Advanced، وقواعد الاشتباك، وتاريخ الانتهاء |
+| GET | `/api/v1/websites/{id}/scope` | التصريح الساري، أو null |
+| GET | `/api/v1/websites/{id}/scope/history` | كل التصاريح القديمة |
+| DELETE | `/api/v1/websites/{id}/scope` | سحب التصريح، والفحص الشغال بيقف |
 
 ## الداتابيز محتاجة إيه
 

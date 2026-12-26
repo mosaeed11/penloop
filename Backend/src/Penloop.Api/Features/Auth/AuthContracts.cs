@@ -4,22 +4,23 @@ using Penloop.Infrastructure.Common;
 
 namespace Penloop.Api.Features.Auth;
 
-// Request and response bodies for /api auth endpoints.
+// Request and response bodies for the /api/v1/auth endpoints.
 // These are the shapes the React app sends and receives, so renaming a property is a breaking change.
 
+/// <summary>LegalVersion can be left out: the terms published at that moment are recorded as the accepted ones.</summary>
 public sealed record RegisterRequest(
     string FullName,
     string Email,
     string Password,
     string OrganizationName,
-    string LegalVersion);
+    string? LegalVersion = null);
 
 public sealed record RegisterResponse(Guid UserId, Guid OrganizationId);
 
 public sealed record LoginRequest(string Email, string Password);
 
 /// <summary>
-/// Either MfaRequired is true and MfaToken is set (call /api/login/mfa next),
+/// Either MfaRequired is true and MfaToken is set (call /api/v1/auth/login/mfa next),
 /// or AccessToken is set and the refresh token went out as an HttpOnly cookie.
 /// </summary>
 public sealed record LoginResponse(

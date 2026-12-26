@@ -8,21 +8,22 @@
 
 | Method | Endpoint | بيعمل إيه |
 |---|---|---|
-| POST, GET | `/api/projects/{id}/schedule` | فحص يومي أو أسبوعي أو شهري |
-| PATCH, DELETE | `/api/schedules/{id}` | تفعيل، وإيقاف، وتغيير الموعد، ومسح |
-| POST | `/api/projects/{id}/expert-review` | طلب خبير لفحص خلص، ومعاه نسخة ثابتة من النطاق والثغرات والأدلة |
-| GET | `/api/projects/{id}/expert-reviews`، `/api/expert-reviews/{id}` | الطلبات، وحالة الطلب ورسايله |
-| POST | `/api/expert-reviews/{id}/messages`، `/cancel` | رسالة للخبير، أو إلغاء قبل ما يبدأ |
-| GET | `/api/notifications` | إشعارات المستخدم وعدد اللي ما اتقرتش |
-| PATCH, POST | `/api/notifications/{id}/read`، `/read-all` | تعليم كمقروء |
-| GET, PATCH | `/api/account` | بيانات الحساب وتعديلها |
-| POST | `/api/account/password` | تغيير الباسورد وخروج من باقي الأجهزة |
-| POST | `/api/account/mfa/enable`، `/confirm`، `/recovery-codes`، `/disable` | الـ MFA بيتفعّل بعد تأكيد أول كود |
-| POST | `/api/account/email/confirmation` | إرسال رابط تأكيد الإيميل تاني |
-| GET, DELETE | `/api/account/sessions` | الأجهزة المفتوحة، وإنهاء أي جهاز |
-| GET, PATCH, DELETE | `/api/organization/members` | أعضاء المنظمة وأدوارهم |
-| GET, POST, DELETE | `/api/organization/invitations` | دعوة بالإيميل صالحة 7 أيام |
-| POST | `/api/invitations/preview`، `/accept`، `/join` | اللي وصلته الدعوة يشوفها، ويقبلها بحساب جديد أو بحسابه |
+| POST, GET | `/api/v1/websites/{id}/schedule` | فحص يومي أو أسبوعي أو شهري |
+| PATCH, DELETE | `/api/v1/schedules/{id}` | تفعيل، وإيقاف، وتغيير الموعد، ومسح |
+| POST | `/api/v1/scans/{id}/expert-review` | طلب خبير لفحص خلص، ومعاه نسخة ثابتة من النطاق والثغرات والأدلة |
+| GET | `/api/v1/expert-reviews?websiteId=`، `/api/v1/expert-reviews/{id}` | طلبات المنظمة أو موقع واحد، وحالة الطلب ورسايله |
+| POST | `/api/v1/expert-reviews/{id}/messages`، `/cancel` | رسالة للخبير، أو إلغاء قبل ما يبدأ |
+| GET | `/api/v1/notifications` | إشعارات المستخدم وعدد اللي ما اتقرتش |
+| PATCH, POST | `/api/v1/notifications/{id}/read`، `/read-all` | تعليم كمقروء |
+| GET, PUT | `/api/v1/account/profile` | بيانات الحساب وتعديلها |
+| POST | `/api/v1/account/password` | تغيير الباسورد وخروج من باقي الأجهزة |
+| POST | `/api/v1/account/2fa/configure`، `/confirm`، `/recovery-codes`، `/disable` | الـ MFA بيتفعّل بعد تأكيد أول كود |
+| POST | `/api/v1/account/email/confirmation` | إرسال رابط تأكيد الإيميل تاني |
+| GET, DELETE | `/api/v1/account/sessions` | الأجهزة المفتوحة، وإنهاء أي جهاز |
+| GET, PATCH, DELETE | `/api/v1/organization/members` | أعضاء المنظمة وأدوارهم |
+| POST | `/api/v1/organization/members/invite` | دعوة بالإيميل صالحة 7 أيام |
+| GET, DELETE | `/api/v1/organization/invitations` | الدعوات اللي لسه ما اتقبلتش، وإلغاء دعوة |
+| POST | `/api/v1/invitations/preview`، `/accept`، `/join` | اللي وصلته الدعوة يشوفها، ويقبلها بحساب جديد أو بحسابه |
 
 ## الداتابيز محتاجة إيه
 

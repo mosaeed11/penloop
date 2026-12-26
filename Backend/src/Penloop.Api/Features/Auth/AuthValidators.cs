@@ -14,7 +14,7 @@ public sealed class RegisterRequestValidator : AbstractValidator<RegisterRequest
         RuleFor(x => x.Email).NotEmpty().DeliverableEmail().MaximumLength(256);
         RuleFor(x => x.Password).NotEmpty().MaximumLength(128);
         RuleFor(x => x.OrganizationName).NotEmpty().MaximumLength(200);
-        RuleFor(x => x.LegalVersion).NotEmpty().MaximumLength(20);
+        RuleFor(x => x.LegalVersion).MaximumLength(20);
     }
 }
 

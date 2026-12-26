@@ -8,7 +8,7 @@ public static class NotificationEndpoints
 {
     public static IEndpointRouteBuilder MapNotificationEndpoints(this IEndpointRouteBuilder app)
     {
-        var api = app.MapGroup("/api").WithTags("Notifications & account").RequireAuthorization();
+        var api = app.MapGroup("/api/v1").WithTags("Notifications & account").RequireAuthorization();
 
         api.MapGet("/notifications", async (bool? unreadOnly, int? page, int? pageSize, INotificationService notifications, CancellationToken ct) =>
                 Results.Ok(await notifications.ListAsync(unreadOnly == true, new PageQuery(page, pageSize), ct)))

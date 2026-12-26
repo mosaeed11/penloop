@@ -11,7 +11,7 @@ public static class ProjectKit
     public static string NewDomain() => $"site-{Guid.NewGuid():N}.example.test";
 
     public static async Task<ProjectDetails> NewProjectAsync(this SignedInUser owner, string? domain = null) =>
-        await (await owner.Client.PostJsonAsync("/api/projects", new CreateProjectRequest("Shop", domain ?? NewDomain(), null)))
+        await (await owner.Client.PostJsonAsync("/api/v1/websites", new CreateProjectRequest("Shop", domain ?? NewDomain(), null)))
             .ReadAsync<ProjectDetails>();
 
     public static async Task<ProjectDetails> NewVerifiedProjectAsync(this SignedInUser owner, ApiFactory factory)
@@ -23,10 +23,10 @@ public static class ProjectKit
 
     public static async Task VerifyAsync(this SignedInUser owner, ApiFactory factory, Guid projectId)
     {
-        var instructions = await (await owner.Client.PostAsync($"/api/projects/{projectId}/verify-domain", null))
+        var instructions = await (await owner.Client.PostAsync($"/api/v1/websites/{projectId}/verify-dns/token", null))
             .ReadAsync<DomainVerificationInstructions>();
         factory.Dns.SetTxt(instructions.RecordName, "v=spf1 -all", instructions.RecordValue!);
-        var check = await (await owner.Client.PostAsync($"/api/projects/{projectId}/verify-domain/check", null))
+        var check = await (await owner.Client.PostAsync($"/api/v1/websites/{projectId}/verify-dns", null))
             .ReadAsync<DomainCheckResponse>();
         Assert.True(check.Verified, check.Message);
     }
@@ -36,14 +36,14 @@ public static class ProjectKit
         string[]? inScope = null, string[]? outOfScope = null)
     {
         var request = await owner.AuthorizationRequestAsync(hostname, profile, inScope, outOfScope);
-        return await (await owner.Client.PostJsonAsync($"/api/projects/{projectId}/authorization", request))
+        return await (await owner.Client.PutJsonAsync($"/api/v1/websites/{projectId}/scope", request))
             .ReadAsync<AuthorizationResponse>();
     }
 
     public static async Task<SignAuthorizationRequest> AuthorizationRequestAsync(
         this SignedInUser owner, string hostname, TestProfile profile = TestProfile.Basic, string[]? inScope = null, string[]? outOfScope = null)
     {
-        var legal = await owner.Client.GetFromJsonAsync<LegalVersionResponse>("/api/legal/current");
+        var legal = await owner.Client.GetFromJsonAsync<LegalVersionResponse>("/api/v1/legal/current");
         return new SignAuthorizationRequest(
             inScope ?? [hostname, $"*.{hostname}"],
             outOfScope ?? [],
@@ -59,6 +59,6 @@ public static class ProjectKit
     {
         var project = await owner.NewVerifiedProjectAsync(factory);
         await owner.AuthorizeAsync(project.Id, project.Domain.Hostname, profile);
-        return await (await owner.Client.GetAsync($"/api/projects/{project.Id}")).ReadAsync<ProjectDetails>();
+        return await (await owner.Client.GetAsync($"/api/v1/websites/{project.Id}")).ReadAsync<ProjectDetails>();
     }
 }

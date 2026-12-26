@@ -64,10 +64,10 @@ public sealed class TestWorker(HttpClient client, Guid id)
 public static class ScanKit
 {
     public static async Task<ScanResponse> StartScanAsync(this SignedInUser owner, Guid projectId) =>
-        await (await owner.Client.PostAsync($"/api/projects/{projectId}/scans", null)).ReadAsync<ScanResponse>();
+        await (await owner.Client.PostAsync($"/api/v1/websites/{projectId}/scans", null)).ReadAsync<ScanResponse>();
 
     public static async Task<ScanResponse> GetScanAsync(this SignedInUser owner, Guid scanId) =>
-        await (await owner.Client.GetAsync($"/api/scans/{scanId}")).ReadAsync<ScanResponse>();
+        await (await owner.Client.GetAsync($"/api/v1/scans/{scanId}")).ReadAsync<ScanResponse>();
 
     /// <summary>Runs a whole scan that finds exactly <paramref name="findings"/> and tests nowhere else.</summary>
     public static Task<ScanResponse> RunScanAsync(this SignedInUser owner, ApiFactory factory, Guid projectId, params ReportedFinding[] findings) =>
