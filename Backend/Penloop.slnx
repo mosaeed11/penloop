@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Penloop.Api/Penloop.Api.csproj" />
+    <Project Path="src/Penloop.Domain/Penloop.Domain.csproj" />
+    <Project Path="src/Penloop.Infrastructure/Penloop.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Penloop.Api.Tests/Penloop.Api.Tests.csproj" />
+    <Project Path="tests/Penloop.Domain.Tests/Penloop.Domain.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/Penloop.FakeWorker/Penloop.FakeWorker.csproj" />
+  </Folder>
+</Solution>

@@ -1,12 +1,35 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
-  <!-- طبقة الـ Web API: تحتوي على Controllers/Services مقسمة Features (Vertical Slices) -->
+
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>6cd0b3c7-14a5-49e4-8c97-c0b13bcae470</UserSecretsId>
   </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="DnsClient" Version="1.8.0" />
+    <PackageReference Include="FluentValidation" Version="12.2.0" />
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="12.2.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.16" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.16" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <!-- JwtBearer pulls 10.0.2, which has a known vulnerability (GHSA-jhxf-6qff-p2jg). Remove once it brings a fixed one. -->
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
+    <PackageReference Include="QuestPDF" Version="2026.9.2" />
+    <PackageReference Include="Scalar.AspNetCore" Version="3.6.0" />
+  </ItemGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\Penloop.Domain\Penloop.Domain.csproj" />
     <ProjectReference Include="..\Penloop.Infrastructure\Penloop.Infrastructure.csproj" />
   </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Penloop.Api.Tests" />
+  </ItemGroup>
+
 </Project>
