@@ -1,7 +1,8 @@
-// ==============================================================================
-// نقطة البداية لتطبيق React (Entry Point)
-// يُكتب هنا:
-// - استيراد ملفات الـ CSS الأساسية (tokens.css)
-// - تغليف <App /> بـ BrowserRouter و AuthProvider
-// - عمل Render في عنصر #root
-// ==============================================================================
+import { createRoot } from 'react-dom/client';
+import { BrowserRouter } from 'react-router-dom';
+import App from './App';
+import './core/theme/tokens.css';
+
+createRoot(document.getElementById('root')).render(
+  <BrowserRouter><App /></BrowserRouter>
+);

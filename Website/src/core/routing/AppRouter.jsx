@@ -1,7 +1,12 @@
-// ==============================================================================
-// موجه الصفحات المركزي (React Router Routes)
-// يُكتب هنا:
-// - ربط كل مسار (URL) بصفحة الفيتشر المقابلة (17 شاشة)
-// - حماية الصفحات الخاصة عبر ProtectedRoute
-// قاعدة للفريق: عند إضافة صفحة جديدة، أضف الـ Route هنا فقط.
-// ==============================================================================
+import { Routes, Route, Navigate } from 'react-router-dom';
+import AuthPage from '../../features/auth/presentation/pages/AuthPage';
+
+export default function AppRouter() {
+  return (
+    <Routes>
+      <Route path="/signup" element={<AuthPage mode="signup" />} />
+      <Route path="/login" element={<AuthPage mode="login" />} />
+      <Route path="*" element={<Navigate to="/signup" replace />} />
+    </Routes>
+  );
+}
