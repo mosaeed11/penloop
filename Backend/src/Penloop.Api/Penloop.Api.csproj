@@ -4,7 +4,11 @@
     <TargetFramework>net8.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>penloop-api</UserSecretsId>
   </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.9.0" />
+  </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Penloop.Domain\Penloop.Domain.csproj" />
     <ProjectReference Include="..\Penloop.Infrastructure\Penloop.Infrastructure.csproj" />

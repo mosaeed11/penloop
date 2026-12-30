@@ -1,6 +1,68 @@
-// ==============================================================================
-// Feature: Auth | Controller
-// ماذا يُكتب في هذا الملف؟
-// استقبال طلبات HTTP الخاصة بفيتشر Auth، التحقق من الصلاحيات، واستدعاء AuthService.
-// النطاق: المصادقة: POST /api/v1/auth/register (إنشاء مؤسسة ومستخدم)، /login، /refresh، /logout.
-// ==============================================================================
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
+using Penloop.Api.Common;
+
+namespace Penloop.Api.Features.Auth;
+
+[ApiController]
+[Route("api/v1/auth")]
+[EnableRateLimiting(RateLimits.Auth)]
+public sealed class AuthController(AuthService auth, IWebHostEnvironment environment) : ControllerBase
+{
+    private const string RefreshCookie = "penloop_refresh";
+
+    [HttpPost("register")]
+    public async Task<ActionResult<ApiResponse<AuthResponse>>> Register(RegisterRequest request, CancellationToken ct) =>
+        StatusCode(StatusCodes.Status201Created, Respond(await auth.RegisterAsync(request, Device, ct)));
+
+    [HttpPost("accept-invitation")]
+    public async Task<ActionResult<ApiResponse<AuthResponse>>> AcceptInvitation(AcceptInvitationRequest request, CancellationToken ct) =>
+        StatusCode(StatusCodes.Status201Created, Respond(await auth.AcceptInvitationAsync(request, Device, ct)));
+
+    [HttpPost("login")]
+    public async Task<ActionResult<ApiResponse<AuthResponse>>> Login(LoginRequest request, CancellationToken ct)
+    {
+        var signedIn = await auth.LoginAsync(request, Device, ct);
+        return Ok(signedIn is null
+            ? ApiResponse.Ok(new AuthResponse(TwoFactorRequired: true), "Enter the code from your authenticator app.")
+            : Respond(signedIn));
+    }
+
+    [HttpPost("refresh")]
+    public async Task<ActionResult<ApiResponse<AuthResponse>>> Refresh(RefreshRequest? request, CancellationToken ct) =>
+        Ok(Respond(await auth.RefreshAsync(request?.RefreshToken ?? Request.Cookies[RefreshCookie], ct)));
+
+    [HttpPost("logout")]
+    public async Task<ActionResult<ApiResponse<object>>> Logout(RefreshRequest? request, CancellationToken ct)
+    {
+        await auth.LogoutAsync(request?.RefreshToken ?? Request.Cookies[RefreshCookie], ct);
+        Response.Cookies.Delete(RefreshCookie, CookieOptions(null));
+        return Ok(ApiResponse.Done("Signed out."));
+    }
+
+    private Device Device => new(Request.Headers.UserAgent.ToString(), HttpContext.Connection.RemoteIpAddress?.ToString());
+
+    private ApiResponse<AuthResponse> Respond(SignedIn signedIn)
+    {
+        // A script in a browser must not be able to read the refresh token. The mobile app has no cookies, so it gets it in the body.
+        var isMobile = Request.Headers["X-Client"] == "mobile";
+        if (!isMobile)
+        {
+            Response.Cookies.Append(RefreshCookie, signedIn.RefreshToken, CookieOptions(signedIn.RefreshTokenExpiresAt));
+        }
+
+        var user = signedIn.User;
+        return ApiResponse.Ok(new AuthResponse(
+            false, signedIn.AccessToken, signedIn.AccessTokenExpiresAt, isMobile ? signedIn.RefreshToken : null,
+            new AuthUser(user.Id, user.FullName, user.Email, user.Role, user.OrganizationId, user.Organization!.Name)));
+    }
+
+    private CookieOptions CookieOptions(DateTime? expires) => new()
+    {
+        HttpOnly = true,
+        Secure = Request.IsHttps || !environment.IsDevelopment(),
+        SameSite = SameSiteMode.Lax,
+        Path = "/api/v1/auth",
+        Expires = expires
+    };
+}

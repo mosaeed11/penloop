@@ -1,6 +1,184 @@
-// ==============================================================================
-// Feature: Auth | Business Logic Service
-// ماذا يُكتب في هذا الملف؟
-// منطق العمل (Business Logic) والتعامل مع PenloopDbContext لفيتشر Auth.
-// النطاق: المصادقة: POST /api/v1/auth/register (إنشاء مؤسسة ومستخدم)، /login، /refresh، /logout.
-// ==============================================================================
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+using Penloop.Api.Common;
+using Penloop.Domain.Entities;
+using Penloop.Domain.Enums;
+using Penloop.Infrastructure.Persistence;
+using Penloop.Infrastructure.Security;
+
+namespace Penloop.Api.Features.Auth;
+
+public sealed record SignedIn(User User, string AccessToken, DateTime AccessTokenExpiresAt, string RefreshToken, DateTime RefreshTokenExpiresAt);
+
+public sealed record Device(string? Name, string? IpAddress);
+
+public sealed class AuthService(
+    PenloopDbContext db, JwtTokenService tokens, TwoFactorService twoFactor, IPasswordHasher<User> passwords, LoginGuard guard, TimeProvider clock)
+{
+    private const string WrongLogin = "The email or password is not correct.";
+
+    // Verified against when the email does not exist, so both cases take the same time.
+    private static readonly string DummyHash = new PasswordHasher<User>().HashPassword(null!, Guid.NewGuid().ToString());
+
+    private DateTime Now => clock.GetUtcNow().UtcDateTime;
+
+    public async Task<SignedIn> RegisterAsync(RegisterRequest request, Device device, CancellationToken ct)
+    {
+        var organization = new Organization { Name = request.OrganizationName.Trim(), CreatedAt = Now };
+        var user = NewUser(organization, request.FullName, request.Email, request.Password, UserRole.Owner);
+        db.Add(organization);
+        return await SaveNewUserAsync(user, device, ct);
+    }
+
+    public async Task<SignedIn> AcceptInvitationAsync(AcceptInvitationRequest request, Device device, CancellationToken ct)
+    {
+        var hash = SecretHasher.Hash(request.Token.Trim());
+        var invitation = await db.OrganizationInvitations.Include(i => i.Organization)
+            .FirstOrDefaultAsync(i => i.Token == hash && i.Status == InvitationStatus.Pending && i.ExpiresAt > Now, ct)
+            ?? throw ApiException.NotFound("This invitation");
+
+        invitation.Status = InvitationStatus.Accepted;
+        var user = NewUser(invitation.Organization!, request.FullName, invitation.Email, request.Password, invitation.Role);
+        return await SaveNewUserAsync(user, device, ct);
+    }
+
+    /// <returns>Null when the password is right but a 2FA code is still needed.</returns>
+    public async Task<SignedIn?> LoginAsync(LoginRequest request, Device device, CancellationToken ct)
+    {
+        var email = NormalizeEmail(request.Email);
+        guard.EnsureAllowed(email);
+
+        var user = await db.Users.Include(u => u.Organization).FirstOrDefaultAsync(u => u.Email == email, ct);
+        var check = passwords.VerifyHashedPassword(user!, user?.PasswordHash ?? DummyHash, request.Password);
+        if (user is null || check == PasswordVerificationResult.Failed)
+        {
+            guard.Failed(email);
+            throw ApiException.Unauthorized(WrongLogin);
+        }
+
+        if (user.TwoFactorEnabled)
+        {
+            if (string.IsNullOrWhiteSpace(request.TwoFactorCode))
+            {
+                return null;
+            }
+            await CheckSecondFactorAsync(user, request.TwoFactorCode, ct);
+        }
+
+        if (check == PasswordVerificationResult.SuccessRehashNeeded)
+        {
+            user.PasswordHash = passwords.HashPassword(user, request.Password);
+        }
+
+        guard.Succeeded(email);
+        var signedIn = StartSession(user, device);
+        await db.SaveChangesAsync(ct);
+        return signedIn;
+    }
+
+    public async Task<SignedIn> RefreshAsync(string? refreshToken, CancellationToken ct)
+    {
+        var expired = ApiException.Unauthorized("Your session has ended. Please sign in again.");
+        if (string.IsNullOrWhiteSpace(refreshToken))
+        {
+            throw expired;
+        }
+
+        var oldHash = SecretHasher.Hash(refreshToken);
+        var session = await db.UserSessions.AsNoTracking().Include(s => s.User!.Organization)
+            .FirstOrDefaultAsync(s => s.RefreshToken == oldHash && !s.IsRevoked && s.ExpiresAt > Now, ct) ?? throw expired;
+
+        // Each refresh token works once. If two requests bring the same one, only the first changes the row.
+        var (token, hash, expiresAt) = tokens.CreateRefreshToken();
+        var changed = await db.UserSessions
+            .Where(s => s.Id == session.Id && s.RefreshToken == oldHash && !s.IsRevoked)
+            .ExecuteUpdateAsync(s => s.SetProperty(x => x.RefreshToken, hash).SetProperty(x => x.ExpiresAt, expiresAt), ct);
+        if (changed == 0)
+        {
+            throw expired;
+        }
+
+        var (access, accessExpiresAt) = tokens.CreateAccessToken(session.User!, session.Id);
+        return new SignedIn(session.User!, access, accessExpiresAt, token, expiresAt);
+    }
+
+    public async Task LogoutAsync(string? refreshToken, CancellationToken ct)
+    {
+        if (!string.IsNullOrWhiteSpace(refreshToken))
+        {
+            var hash = SecretHasher.Hash(refreshToken);
+            await db.UserSessions.Where(s => s.RefreshToken == hash).ExecuteUpdateAsync(s => s.SetProperty(x => x.IsRevoked, true), ct);
+        }
+    }
+
+    public static string NormalizeEmail(string email) => email.Trim().ToLowerInvariant();
+
+    private async Task CheckSecondFactorAsync(User user, string code, CancellationToken ct)
+    {
+        var (lastStep, recoveryCodes) = (user.TwoFactorLastStep, user.TwoFactorRecoveryCodes);
+        if (twoFactor.VerifyCode(user, code) || twoFactor.UseRecoveryCode(user, code))
+        {
+            // Mark the code as used only if nobody used one since we read the user: a code works once.
+            var used = await db.Users
+                .Where(u => u.Id == user.Id && u.TwoFactorLastStep == lastStep && u.TwoFactorRecoveryCodes == recoveryCodes)
+                .ExecuteUpdateAsync(s => s
+                    .SetProperty(u => u.TwoFactorLastStep, user.TwoFactorLastStep)
+                    .SetProperty(u => u.TwoFactorRecoveryCodes, user.TwoFactorRecoveryCodes), ct);
+            if (used == 1)
+            {
+                return;
+            }
+        }
+
+        guard.Failed(user.Email);
+        throw ApiException.Unauthorized("The code is not correct.");
+    }
+
+    private User NewUser(Organization organization, string fullName, string email, string password, UserRole role)
+    {
+        var user = new User
+        {
+            OrganizationId = organization.Id,
+            Organization = organization,
+            FullName = fullName.Trim(),
+            Email = NormalizeEmail(email),
+            Role = role,
+            CreatedAt = Now
+        };
+        user.PasswordHash = passwords.HashPassword(user, password);
+        return user;
+    }
+
+    private async Task<SignedIn> SaveNewUserAsync(User user, Device device, CancellationToken ct)
+    {
+        db.Users.Add(user);
+        var signedIn = StartSession(user, device);
+        try
+        {
+            await db.SaveChangesAsync(ct);
+        }
+        catch (DbUpdateException ex) when (ex.IsDuplicate())
+        {
+            throw ApiException.Conflict("An account with this email already exists.");
+        }
+        return signedIn;
+    }
+
+    private SignedIn StartSession(User user, Device device)
+    {
+        var (token, hash, expiresAt) = tokens.CreateRefreshToken();
+        var session = new UserSession
+        {
+            UserId = user.Id,
+            RefreshToken = hash,
+            DeviceInfo = device.Name is { Length: > 255 } name ? name[..255] : device.Name,
+            IpAddress = device.IpAddress,
+            ExpiresAt = expiresAt,
+            CreatedAt = Now
+        };
+        db.UserSessions.Add(session);
+
+        var (access, accessExpiresAt) = tokens.CreateAccessToken(user, session.Id);
+        return new SignedIn(user, access, accessExpiresAt, token, expiresAt);
+    }
+}
