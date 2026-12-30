@@ -1,5 +1,3 @@
-using System.Net;
-using System.Text;
 using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.WebUtilities;
 using Penloop.Domain.Entities;
@@ -8,7 +6,7 @@ using Penloop.Domain.Rules;
 
 namespace Penloop.Infrastructure.Services;
 
-public sealed record ScanTarget(string Domain, ScopeRules Scope, TestLevel Level, IReadOnlyCollection<string> KnownAssets);
+public sealed record ScanTarget(string Domain, ScopeRules Scope, TestLevel Level, DateTime AuthorizedUntil, IReadOnlyCollection<string> KnownAssets);
 
 public sealed record ScanOutput(IReadOnlyList<Finding> Findings, IReadOnlySet<string> TestedAssets);
 
@@ -26,11 +24,10 @@ public sealed class ScanStoppedException(string message) : Exception(message);
 /// checks CORS. Aggressive reads more pages, faster, and tries the parameters it finds in links and search
 /// forms: one quote for SQL injection and one harmless marker for XSS.
 /// </summary>
-public sealed partial class WebScanEngine(IHttpClientFactory clients) : IScanEngine
+public sealed partial class WebScanEngine(IHttpClientFactory clients, TimeProvider clock) : IScanEngine
 {
     public const string HttpClientName = "scanner";
 
-    private const int MaxBodyBytes = 512 * 1024;
     private const int MaxServerErrors = 5;
     private const int MaxParameters = 40;
     private const int MaxAssetLength = 500;
@@ -38,12 +35,12 @@ public sealed partial class WebScanEngine(IHttpClientFactory clients) : IScanEng
     public async Task<ScanOutput> RunAsync(ScanTarget target, Func<int, Task> reportProgress, CancellationToken ct)
     {
         using var http = clients.CreateClient(HttpClientName);
-        var run = new Run(http, target, reportProgress);
+        var run = new Run(http, clock, target, reportProgress);
         await run.ExecuteAsync(ct);
         return new ScanOutput(run.Findings, run.Tested);
     }
 
-    private sealed class Run(HttpClient http, ScanTarget target, Func<int, Task> reportProgress)
+    private sealed class Run(HttpClient http, TimeProvider clock, ScanTarget target, Func<int, Task> reportProgress)
     {
         private readonly (int MaxPages, TimeSpan Delay) _limits = target.Level switch
         {
@@ -187,7 +184,7 @@ public sealed partial class WebScanEngine(IHttpClientFactory clients) : IScanEng
 
         // ---- checks ----
 
-        private void CheckHeaders(Page page)
+        private void CheckHeaders(ScannedPage page)
         {
             var asset = WholeHost(page.Url);
 
@@ -236,7 +233,7 @@ public sealed partial class WebScanEngine(IHttpClientFactory clients) : IScanEng
             }
         }
 
-        private void CheckCookies(Page page)
+        private void CheckCookies(ScannedPage page)
         {
             foreach (var cookie in page.Cookies)
             {
@@ -367,7 +364,7 @@ public sealed partial class WebScanEngine(IHttpClientFactory clients) : IScanEng
             }
         }
 
-        private async Task<Page?> GetFileAsync(Uri url, CancellationToken ct)
+        private async Task<ScannedPage?> GetFileAsync(Uri url, CancellationToken ct)
         {
             if (!target.Scope.Allows(url))
             {
@@ -402,9 +399,9 @@ public sealed partial class WebScanEngine(IHttpClientFactory clients) : IScanEng
 
         // ---- requests ----
 
-        /// <summary>Every request goes through here: the scope is checked again and the speed limit applied.</summary>
+        /// <summary>Every request goes through here: the scope and the authorization are checked again and the speed limit applied.</summary>
         /// <param name="isProbe">A server error is then an answer to our value, not a sign that the site is in trouble.</param>
-        private async Task<Page?> GetAsync(Uri url, string? origin, CancellationToken ct, bool isProbe = false)
+        private async Task<ScannedPage?> GetAsync(Uri url, string? origin, CancellationToken ct, bool isProbe = false)
         {
             if (!target.Scope.Allows(url))
             {
@@ -412,6 +409,10 @@ public sealed partial class WebScanEngine(IHttpClientFactory clients) : IScanEng
             }
 
             await Task.Delay(_limits.Delay, ct);
+            if (clock.GetUtcNow().UtcDateTime >= target.AuthorizedUntil)
+            {
+                throw new ScanStoppedException("The scan stopped because the authorization ended while it was running.");
+            }
 
             using var request = new HttpRequestMessage(HttpMethod.Get, url);
             if (origin is not null)
@@ -419,11 +420,15 @@ public sealed partial class WebScanEngine(IHttpClientFactory clients) : IScanEng
                 request.Headers.Add("Origin", origin);
             }
 
-            Page page;
+            // HttpClient.Timeout ends with the headers. This one covers the body too, for a page that never finishes.
+            using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
+            timeout.CancelAfter(http.Timeout);
+
+            ScannedPage page;
             try
             {
-                using var response = await http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, ct);
-                page = await Page.ReadAsync(url, response, ct);
+                using var response = await http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, timeout.Token);
+                page = await ScannedPage.ReadAsync(url, response, timeout.Token);
             }
             catch (Exception ex) when (ex is HttpRequestException or IOException || (ex is OperationCanceledException && !ct.IsCancellationRequested))
             {
@@ -452,94 +457,6 @@ public sealed partial class WebScanEngine(IHttpClientFactory clients) : IScanEng
             new KeyValuePair<string, string?>(p.Key, p.Key == Name && value is not null ? value : p.Value))));
     }
 
-    private sealed record Page(Uri Url, int Status, Dictionary<string, string> Headers, IReadOnlyList<string> Cookies, string Body)
-    {
-        public bool IsHtml => Header("Content-Type")?.Contains("html", StringComparison.OrdinalIgnoreCase) == true;
-
-        public string? Header(string name) => Headers.GetValueOrDefault(name);
-
-        public IEnumerable<Uri> Links
-        {
-            get
-            {
-                var links = IsHtml ? Matches(Href(), Body).Select(m => WebUtility.HtmlDecode(m.Groups[1].Value)) : [];
-                foreach (var link in Header("Location") is { } location ? links.Prepend(location) : links)
-                {
-                    if (Uri.TryCreate(Url, link, out var url))
-                    {
-                        yield return url;
-                    }
-                }
-            }
-        }
-
-        /// <summary>GET forms as links, with the values they start with. A form with a password is a login and is left alone.</summary>
-        public IEnumerable<Uri> SearchForms
-        {
-            get
-            {
-                foreach (var form in IsHtml ? Matches(Form(), Body) : [])
-                {
-                    var (tag, content) = (form.Groups[1].Value, form.Groups[2].Value);
-                    var inputs = Matches(Input(), content).Select(m => m.Value).ToList();
-                    if (Attribute(tag, "method") is { } method && !method.Equals("get", StringComparison.OrdinalIgnoreCase)
-                        || inputs.Any(i => Attribute(i, "type")?.ToLowerInvariant() is "password" or "file"))
-                    {
-                        continue;
-                    }
-
-                    var query = inputs.Where(i => Attribute(i, "name") is { Length: > 0 })
-                        .Select(i => new KeyValuePair<string, string?>(Attribute(i, "name")!, Attribute(i, "value") ?? ""));
-                    if (Uri.TryCreate(Url, Attribute(tag, "action") ?? "", out var action))
-                    {
-                        yield return new Uri(QueryHelpers.AddQueryString(action.AbsoluteUri, query));
-                    }
-                }
-            }
-        }
-
-        /// <summary>A page that is built to make a regex slow gives fewer links. It doesn't stop the scan.</summary>
-        private static List<Match> Matches(Regex regex, string text)
-        {
-            var found = new List<Match>();
-            try
-            {
-                foreach (Match match in regex.Matches(text))
-                {
-                    found.Add(match);
-                }
-            }
-            catch (RegexMatchTimeoutException)
-            {
-            }
-            return found;
-        }
-
-        private static string? Attribute(string tag, string name)
-        {
-            var match = Regex.Match(tag, $@"\s{name}\s*=\s*(?:""([^""]*)""|'([^']*)'|([^\s>""']+))", RegexOptions.IgnoreCase, TimeSpan.FromSeconds(2));
-            return match.Success ? WebUtility.HtmlDecode(match.Groups[1].Value + match.Groups[2].Value + match.Groups[3].Value) : null;
-        }
-
-        public string Evidence(params string[] lines) =>
-            string.Join('\n', new[] { $"GET {Url.PathAndQuery} HTTP/1.1", $"Host: {Url.Host}", "", $"HTTP {Status}" }.Concat(lines));
-
-        public static async Task<Page> ReadAsync(Uri url, HttpResponseMessage response, CancellationToken ct)
-        {
-            var headers = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-            foreach (var (name, values) in response.Headers.Concat(response.Content.Headers))
-            {
-                headers[name] = string.Join(", ", values);
-            }
-            var cookies = response.Headers.TryGetValues("Set-Cookie", out var found) ? found.ToList() : [];
-
-            await using var stream = await response.Content.ReadAsStreamAsync(ct);
-            var buffer = new byte[MaxBodyBytes];
-            var length = await stream.ReadAtLeastAsync(buffer, buffer.Length, throwOnEndOfStream: false, ct);
-            return new Page(url, (int)response.StatusCode, headers, cookies, Encoding.UTF8.GetString(buffer, 0, length));
-        }
-    }
-
     // A crawler must not follow a link that does something.
     [GeneratedRegex(@"log-?out|sign-?out|delete|remove|unsubscribe|cancel", RegexOptions.IgnoreCase)]
     private static partial Regex ChangesState();
@@ -548,18 +465,9 @@ public sealed partial class WebScanEngine(IHttpClientFactory clients) : IScanEng
     [GeneratedRegex(@"(?<![a-z])(add|approve|book|buy|checkout|confirm|create|edit|order|pay|publish|save|send|submit|subscribe|update|vote)(?![a-z])", RegexOptions.IgnoreCase)]
     private static partial Regex MayWrite();
 
-    [GeneratedRegex(@"<form\b([^>]*)>(.*?)</form>", RegexOptions.IgnoreCase | RegexOptions.Singleline, matchTimeoutMilliseconds: 2000)]
-    private static partial Regex Form();
-
-    [GeneratedRegex(@"<(?:input|select|textarea)\b[^>]*>", RegexOptions.IgnoreCase, matchTimeoutMilliseconds: 2000)]
-    private static partial Regex Input();
-
     // the first words of the errors of MySQL, PostgreSQL, SQL Server, Oracle and SQLite
     [GeneratedRegex(@"You have an error in your SQL syntax|unterminated quoted string at or near|syntax error at or near|Unclosed quotation mark after the character string|Incorrect syntax near|ORA-01756|ORA-00933|SQLITE_ERROR|SQLSTATE\[\w+\]|unrecognized token: ", RegexOptions.IgnoreCase, matchTimeoutMilliseconds: 2000)]
     private static partial Regex SqlError();
-
-    [GeneratedRegex(@"<a\s[^>]*?href\s*=\s*[""']([^""'#][^""']*)[""']", RegexOptions.IgnoreCase, matchTimeoutMilliseconds: 2000)]
-    private static partial Regex Href();
 
     [GeneratedRegex(@"^([A-Z][A-Z0-9_]{2,60})=.+$", RegexOptions.Multiline, matchTimeoutMilliseconds: 2000)]
     private static partial Regex EnvLine();

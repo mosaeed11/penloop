@@ -58,7 +58,7 @@ public sealed class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
         {
             services.Replace(ServiceDescriptor.Singleton<IDnsTxtLookup>(Dns));
             services.Replace(ServiceDescriptor.Singleton<IEmailSender>(Mail));
-            services.AddHttpClient(WebScanEngine.HttpClientName).ConfigurePrimaryHttpMessageHandler(() => Web);
+            services.AddHttpClient(WebScanEngine.HttpClientName, http => http.Timeout = TimeSpan.FromSeconds(4)).ConfigurePrimaryHttpMessageHandler(() => Web);
         });
     }
 
@@ -135,6 +135,18 @@ public sealed class FakeWeb : HttpMessageHandler
             response.Headers.TryAddWithoutValidation(name, value);
         }
         return response;
+    }
+
+    /// <summary>Sends the headers at once and the page never.</summary>
+    public static HttpResponseMessage Stuck() => new(HttpStatusCode.OK) { Content = new StreamContent(new StuckStream()) };
+
+    private sealed class StuckStream : MemoryStream
+    {
+        public override async ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken ct = default)
+        {
+            await Task.Delay(TimeSpan.FromSeconds(30), ct);
+            return 0;
+        }
     }
 
     public static readonly (string, string)[] SafeHeaders =

@@ -127,6 +127,7 @@ public sealed class ScanProcessor(
             website.Domain,
             new ScopeRules(website.Domain, scope.Included, scope.Excluded),
             scope.TestLevel,
+            scope.AuthorizationExpiresAt,
             latest.Where(f => f.IsOpen).Select(f => f.AffectedAsset).ToHashSet());
 
         var output = await engine.RunAsync(target, percent => ReportProgressAsync(scan, percent, ct), ct);

@@ -50,17 +50,16 @@ public static class DependencyInjection
         services.AddSingleton<ReportExportService>();
 
         services.AddHttpClient(WebScanEngine.HttpClientName, client =>
-            {
-                client.Timeout = TimeSpan.FromSeconds(10);
-                client.DefaultRequestHeaders.UserAgent.ParseAdd("PenLoop-Scanner/1.0");
-            })
-            .ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler
-            {
-                AllowAutoRedirect = false, // a redirect could leave the scope
-                UseCookies = false,
-                UseProxy = false,
-                ConnectCallback = PublicNetwork.ConnectAsync
-            });
+        {
+            client.Timeout = TimeSpan.FromSeconds(10);
+            client.DefaultRequestHeaders.UserAgent.ParseAdd("PenLoop-Scanner/1.0");
+        }).ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler
+        {
+            AllowAutoRedirect = false, // a redirect could leave the scope
+            UseCookies = false,
+            UseProxy = false,
+            ConnectCallback = PublicNetwork.ConnectAsync
+        });
         services.AddSingleton<IScanEngine, WebScanEngine>();
         services.AddScoped<ScanQueue>();
         services.AddScoped<ScanProcessor>();

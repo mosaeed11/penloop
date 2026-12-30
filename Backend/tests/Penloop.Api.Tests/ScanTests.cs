@@ -237,6 +237,38 @@ public class ScanTests(ApiFactory api)
     }
 
     [Fact]
+    public async Task A_scan_stops_when_the_authorization_ends()
+    {
+        var domain = TestClient.NewDomain();
+        api.Web.Sites[domain] = _ => FakeWeb.Html(string.Concat(Enumerable.Range(0, 9).Select(i => $"<a href='/p{i}'>x</a>")));
+        var owner = await TestClient.OwnerAsync(api);
+        var website = await owner.ReadyWebsiteAsync(domain);
+        var scan = await owner.StartAsync(website);
+        await api.DbAsync(db => db.WebsiteScopes.Where(s => s.WebsiteId == website)
+            .ExecuteUpdateAsync(s => s.SetProperty(x => x.AuthorizationExpiresAt, DateTime.UtcNow.AddSeconds(2))));
+
+        await api.RunScansAsync();
+        var stopped = await owner.GetAsync($"scans/{scan}");
+        Assert.Equal("failed", stopped.GetProperty("status").GetString());
+        Assert.Contains("authorization ended", stopped.GetProperty("failureReason").GetString());
+        Assert.InRange(api.Web.PathsOf(domain).Count(), 1, 8);
+    }
+
+    [Fact]
+    public async Task A_page_that_never_ends_does_not_hold_the_scan()
+    {
+        var domain = TestClient.NewDomain();
+        api.Web.Sites[domain] = _ => FakeWeb.Stuck();
+        var owner = await TestClient.OwnerAsync(api);
+        var scan = await owner.StartAsync(await owner.ReadyWebsiteAsync(domain));
+
+        var started = DateTime.UtcNow;
+        await api.RunScansAsync();
+        Assert.InRange((DateTime.UtcNow - started).TotalSeconds, 0, 15);
+        Assert.Contains("could be opened", (await owner.GetAsync($"scans/{scan}")).GetProperty("failureReason").GetString());
+    }
+
+    [Fact]
     public async Task A_weekly_scan_repeats_until_it_is_stopped()
     {
         var domain = TestClient.NewDomain();
