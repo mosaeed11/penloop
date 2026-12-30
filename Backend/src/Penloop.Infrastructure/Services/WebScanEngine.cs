@@ -6,9 +6,12 @@ using Penloop.Domain.Rules;
 
 namespace Penloop.Infrastructure.Services;
 
-public sealed record ScanTarget(string Domain, ScopeRules Scope, TestLevel Level, DateTime AuthorizedUntil, IReadOnlyCollection<string> KnownAssets);
+/// <param name="Known">The open problems of the last scans, by title and asset.</param>
+public sealed record ScanTarget(
+    string Domain, ScopeRules Scope, TestLevel Level, DateTime AuthorizedUntil, IReadOnlyCollection<(string Title, string Asset)> Known);
 
-public sealed record ScanOutput(IReadOnlyList<Finding> Findings, IReadOnlySet<string> TestedAssets);
+/// <param name="CheckedAgain">The known problems this scan really looked for. One that is here and not in Findings is fixed.</param>
+public sealed record ScanOutput(IReadOnlyList<Finding> Findings, IReadOnlySet<(string Title, string Asset)> CheckedAgain);
 
 public interface IScanEngine
 {
@@ -32,12 +35,16 @@ public sealed partial class WebScanEngine(IHttpClientFactory clients, TimeProvid
     private const int MaxParameters = 40;
     private const int MaxAssetLength = 500;
 
+    private const string CorsTitle = "Any website can read signed-in responses (CORS)";
+    private const string GitFile = "/.git/HEAD";
+    private const string EnvFile = "/.env";
+
     public async Task<ScanOutput> RunAsync(ScanTarget target, Func<int, Task> reportProgress, CancellationToken ct)
     {
         using var http = clients.CreateClient(HttpClientName);
         var run = new Run(http, clock, target, reportProgress);
         await run.ExecuteAsync(ct);
-        return new ScanOutput(run.Findings, run.Tested);
+        return new ScanOutput(run.Findings, target.Known.Where(run.LookedFor).ToHashSet());
     }
 
     private sealed class Run(HttpClient http, TimeProvider clock, ScanTarget target, Func<int, Task> reportProgress)
@@ -53,10 +60,16 @@ public sealed partial class WebScanEngine(IHttpClientFactory clients, TimeProvid
         private readonly HashSet<string> _queued = new(StringComparer.Ordinal);
         private readonly Dictionary<string, Parameter> _parameters = new(StringComparer.Ordinal);
         private readonly HashSet<string> _hosts = new(StringComparer.OrdinalIgnoreCase);
+        private readonly HashSet<string> _corsHosts = [];
+        private readonly HashSet<(string Host, string Title)> _cookies = [];
+        private readonly HashSet<string> _tested = [];
         private int _serverErrors;
 
         public List<Finding> Findings { get; } = [];
-        public HashSet<string> Tested { get; } = [];
+
+        // CORS shares its asset with the header checks, but a passive scan doesn't look at it.
+        public bool LookedFor((string Title, string Asset) problem) =>
+            (problem.Title == CorsTitle ? _corsHosts : _tested).Contains(problem.Asset);
 
         public async Task ExecuteAsync(CancellationToken ct)
         {
@@ -64,7 +77,7 @@ public sealed partial class WebScanEngine(IHttpClientFactory clients, TimeProvid
             {
                 Enqueue(new Uri($"https://{pattern.Host}{Uri.EscapeDataString(pattern.Path).Replace("%2F", "/")}"));
             }
-            foreach (var asset in target.KnownAssets)
+            foreach (var (_, asset) in target.Known)
             {
                 // look again at the exact pages that had a problem last time
                 if (!asset.EndsWith('*') && Uri.TryCreate(asset, UriKind.Absolute, out var url) && url.Scheme == "https")
@@ -93,9 +106,10 @@ public sealed partial class WebScanEngine(IHttpClientFactory clients, TimeProvid
                     continue;
                 }
 
-                if (page.Status < 500)
+                // That a public file still opens is not the check of what is in it. CheckExposedFilesAsync does that one.
+                if (page.Status is 404 or 410 || (page.Status < 500 && url.AbsolutePath is not (GitFile or EnvFile)))
                 {
-                    Tested.Add(url.AbsoluteUri);
+                    _tested.Add(url.AbsoluteUri);
                 }
 
                 foreach (var link in page.Links)
@@ -114,7 +128,7 @@ public sealed partial class WebScanEngine(IHttpClientFactory clients, TimeProvid
                 if (page.Status is >= 200 and < 300 && _hosts.Add(url.Host))
                 {
                     CheckHeaders(page);
-                    Tested.Add(WholeHost(url));
+                    _tested.Add(WholeHost(url));
                     await CheckPlainHttpAsync(url, ct);
                     if (target.Level != TestLevel.Passive)
                     {
@@ -129,7 +143,7 @@ public sealed partial class WebScanEngine(IHttpClientFactory clients, TimeProvid
                 throw new ScanStoppedException("No page in the scope could be opened, so nothing was tested.");
             }
 
-            foreach (var asset in target.KnownAssets)
+            foreach (var (_, asset) in target.Known)
             {
                 // a parameter that had a problem last time, if no page links to it any more
                 if (asset.Contains('?') && Uri.TryCreate(asset, UriKind.Absolute, out var url))
@@ -241,26 +255,36 @@ public sealed partial class WebScanEngine(IHttpClientFactory clients, TimeProvid
                 var name = parts[0].Split('=')[0];
                 var attributes = parts.Skip(1).Select(p => p.Split('=')[0]).ToHashSet(StringComparer.OrdinalIgnoreCase);
                 var evidence = page.Evidence($"Set-Cookie: {string.Join("; ", parts.Skip(1).Prepend($"{name}=[hidden]"))}");
-                var asset = WholeHost(page.Url);
 
                 if (!attributes.Contains("Secure"))
                 {
-                    Add(Severity.Medium, $"Cookie \"{name}\" is missing the Secure attribute", asset, evidence,
+                    AddCookie(Severity.Medium, $"Cookie \"{name}\" is missing the Secure attribute", page, evidence,
                         "The browser also sends this cookie over plain HTTP, where it can be read on the network.",
                         "Add the Secure attribute to the cookie.");
                 }
                 if (!attributes.Contains("HttpOnly"))
                 {
-                    Add(Severity.Low, $"Cookie \"{name}\" is missing the HttpOnly attribute", asset, evidence,
+                    AddCookie(Severity.Low, $"Cookie \"{name}\" is missing the HttpOnly attribute", page, evidence,
                         "Any script on the page can read this cookie, including a script an attacker managed to add.",
                         "Add the HttpOnly attribute, unless your own JavaScript has to read the cookie.");
                 }
                 if (!attributes.Contains("SameSite"))
                 {
-                    Add(Severity.Low, $"Cookie \"{name}\" is missing the SameSite attribute", asset, evidence,
+                    AddCookie(Severity.Low, $"Cookie \"{name}\" is missing the SameSite attribute", page, evidence,
                         "Some browsers send this cookie with requests that start on another website, which helps cross-site request forgery.",
                         "Add \"SameSite=Lax\", or \"Strict\" if no other site links into a signed-in page.");
                 }
+            }
+        }
+
+        // Most pages send the same cookie, so one page per host is enough. A page that had the problem last time is
+        // always reported again: without it the problem would look fixed there.
+        private void AddCookie(Severity severity, string title, ScannedPage page, string evidence, string impact, string fix)
+        {
+            var asset = page.Url.AbsoluteUri;
+            if (_cookies.Add((page.Url.Host, title)) || target.Known.Contains((title, asset)))
+            {
+                Add(severity, title, asset, evidence, impact, fix);
             }
         }
 
@@ -273,7 +297,7 @@ public sealed partial class WebScanEngine(IHttpClientFactory clients, TimeProvid
             }
 
             var page = await GetAsync(plain, null, ct);
-            Tested.Add(plain.AbsoluteUri);
+            _tested.Add(plain.AbsoluteUri);
             if (page is { Status: >= 200 and < 300 })
             {
                 Add(Severity.Medium, "The site answers over plain HTTP", plain.AbsoluteUri,
@@ -287,10 +311,16 @@ public sealed partial class WebScanEngine(IHttpClientFactory clients, TimeProvid
         {
             const string origin = "https://cors-check.penloop.invalid";
             var page = await GetAsync(url, origin, ct);
-            if (page?.Header("Access-Control-Allow-Origin") == origin
+            if (page is null)
+            {
+                return;
+            }
+
+            _corsHosts.Add(WholeHost(url));
+            if (page.Header("Access-Control-Allow-Origin") == origin
                 && string.Equals(page.Header("Access-Control-Allow-Credentials"), "true", StringComparison.OrdinalIgnoreCase))
             {
-                Add(Severity.High, "Any website can read signed-in responses (CORS)", WholeHost(url),
+                Add(Severity.High, CorsTitle, WholeHost(url),
                     page.Evidence($"(sent) Origin: {origin}", $"Access-Control-Allow-Origin: {origin}", "Access-Control-Allow-Credentials: true"),
                     "A malicious page can call your site with the visitor's own session and read the answer.",
                     "Compare the Origin header with a fixed list of your own sites before sending it back.");
@@ -299,7 +329,7 @@ public sealed partial class WebScanEngine(IHttpClientFactory clients, TimeProvid
 
         private async Task CheckExposedFilesAsync(Uri url, CancellationToken ct)
         {
-            var git = new Uri(url, "/.git/HEAD");
+            var git = new Uri(url, GitFile);
             if (await GetFileAsync(git, ct) is { } head && head.Status == 200 && head.Body.StartsWith("ref: refs/", StringComparison.Ordinal))
             {
                 Add(Severity.High, "The Git folder is public", git.AbsoluteUri, head.Evidence(head.Body.Split('\n')[0]),
@@ -307,7 +337,7 @@ public sealed partial class WebScanEngine(IHttpClientFactory clients, TimeProvid
                     "Block /.git in the web server and deploy without it. Change any secret that was in the repository.");
             }
 
-            var env = new Uri(url, "/.env");
+            var env = new Uri(url, EnvFile);
             if (await GetFileAsync(env, ct) is { } file && file.Status == 200 && !file.IsHtml && EnvLine().Matches(file.Body) is { Count: > 0 } lines)
             {
                 // names only: the report must not become a second copy of the secrets
@@ -327,7 +357,7 @@ public sealed partial class WebScanEngine(IHttpClientFactory clients, TimeProvid
             var normal = await GetAsync(parameter.With(null), null, ct);
             if (normal is { Status: 404 or 410 })
             {
-                Tested.Add(asset); // the page is gone, and the problem with it
+                _tested.Add(asset); // the page is gone, and the problem with it
                 return;
             }
             if (normal is null or { Status: >= 400 })
@@ -360,7 +390,7 @@ public sealed partial class WebScanEngine(IHttpClientFactory clients, TimeProvid
 
             if (quoted is not null && marked is not null && parameter.FoundOnPage)
             {
-                Tested.Add(asset);
+                _tested.Add(asset);
             }
         }
 
@@ -374,7 +404,7 @@ public sealed partial class WebScanEngine(IHttpClientFactory clients, TimeProvid
             var page = await GetAsync(url, null, ct);
             if (page is { Status: < 500 })
             {
-                Tested.Add(url.AbsoluteUri);
+                _tested.Add(url.AbsoluteUri);
             }
             return page;
         }

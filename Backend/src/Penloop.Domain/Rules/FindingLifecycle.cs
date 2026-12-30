@@ -8,10 +8,10 @@ public static class FindingLifecycle
 {
     /// <param name="found">The findings of this scan, one per problem.</param>
     /// <param name="latest">The last known row of every problem seen before on this website.</param>
-    /// <param name="testedAssets">What this scan really reached. A problem somewhere else is not fixed, just not checked.</param>
+    /// <param name="checkedAgain">The known problems this scan really looked for. Any other one is not fixed, just not checked.</param>
     /// <returns>The rows to save for this scan.</returns>
     public static List<Finding> Apply(
-        SecurityScan scan, IEnumerable<Finding> found, IEnumerable<Finding> latest, IReadOnlySet<string> testedAssets, DateTime now)
+        SecurityScan scan, IEnumerable<Finding> found, IEnumerable<Finding> latest, IReadOnlySet<(string Title, string Asset)> checkedAgain, DateTime now)
     {
         var before = latest.ToDictionary(f => f.Key);
         var rows = new List<Finding>();
@@ -41,7 +41,7 @@ public static class FindingLifecycle
                 ImpactSummary = missing.ImpactSummary,
                 SuggestedFix = missing.SuggestedFix,
                 FirstSeenCycle = missing.FirstSeenCycle,
-                LifecycleState = testedAssets.Contains(missing.AffectedAsset)
+                LifecycleState = checkedAgain.Contains(missing.Key)
                     ? FindingLifecycleState.VerifiedClean
                     : FindingLifecycleState.StillOpen
             });

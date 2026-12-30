@@ -60,6 +60,46 @@ public class ScanTests(ApiFactory api)
         Assert.Empty(api.Web.PathsOf("other.example.org"));
     }
 
+    [Fact]
+    public async Task A_lighter_scan_does_not_call_a_problem_fixed_without_looking()
+    {
+        var domain = TestClient.NewDomain();
+        var isFixed = false;
+        api.Web.Sites[domain] = request => (request.RequestUri!.Scheme, request.RequestUri.AbsolutePath) switch
+        {
+            ("https", "/") => FakeWeb.Html(string.Concat(Enumerable.Range(1, 14).Select(i => $"<a href='/p{i}'>x</a>")),
+            [
+                .. FakeWeb.SafeHeaders,
+                .. !isFixed && request.Headers.TryGetValues("Origin", out var origin)
+                    ? new[] { ("Access-Control-Allow-Origin", origin.First()), ("Access-Control-Allow-Credentials", "true") }
+                    : []
+            ]),
+            ("https", "/p14") when !isFixed => FakeWeb.Html("last page", [("Set-Cookie", "sid=1; HttpOnly; SameSite=Lax")]),
+            ("https", "/.git/HEAD") when !isFixed => new HttpResponseMessage { Content = new StringContent("ref: refs/heads/main\n") },
+            ("https", "/.env") when !isFixed => new HttpResponseMessage { Content = new StringContent("DB_PASSWORD=hunter2\n") },
+            ("https", ['/', 'p', ..]) => FakeWeb.Html("page"),
+            _ => FakeWeb.Safe(request)
+        };
+
+        var owner = await TestClient.OwnerAsync(api);
+        var website = await owner.ReadyWebsiteAsync(domain, level: "standard");
+        async Task<Dictionary<string, string>> ScanAsync(string level)
+        {
+            await owner.SendAsync(HttpMethod.Put, $"websites/{website}/scope", TestClient.Scope(level: level));
+            return States(await owner.GetAsync($"scans/{await owner.ScanAsync(website)}/findings"));
+        }
+
+        Assert.Equal(4, (await ScanAsync("standard")).Count);
+
+        // Passive doesn't ask for these files or check CORS, and it reads fewer pages: it can't know what was fixed.
+        Assert.All(await ScanAsync("passive"), f => Assert.Equal("still_open", f.Value));
+
+        isFixed = true;
+        var after = await ScanAsync("standard");
+        Assert.Equal(4, after.Count);
+        Assert.All(after, f => Assert.Equal("verified_clean", f.Value));
+    }
+
     [Theory]
     [InlineData("aggressive", true)]
     [InlineData("standard", false)]

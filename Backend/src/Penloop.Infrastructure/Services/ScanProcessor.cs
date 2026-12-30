@@ -19,7 +19,7 @@ public sealed class ScanProcessor(
     public async Task QueueDueScansAsync(CancellationToken ct)
     {
         var now = Now;
-        var due = await db.Websites.Include(w => w.Scope).Where(w => w.NextScanAt <= now).OrderBy(w => w.NextScanAt).Take(50).ToListAsync(ct);
+        var due = await db.Websites.AsNoTracking().Include(w => w.Scope).Where(w => w.NextScanAt <= now).OrderBy(w => w.NextScanAt).Take(50).ToListAsync(ct);
 
         foreach (var website in due)
         {
@@ -128,10 +128,10 @@ public sealed class ScanProcessor(
             new ScopeRules(website.Domain, scope.Included, scope.Excluded),
             scope.TestLevel,
             scope.AuthorizationExpiresAt,
-            latest.Where(f => f.IsOpen).Select(f => f.AffectedAsset).ToHashSet());
+            latest.Where(f => f.IsOpen).Select(f => f.Key).ToHashSet());
 
         var output = await engine.RunAsync(target, percent => ReportProgressAsync(scan, percent, ct), ct);
-        var rows = FindingLifecycle.Apply(scan, output.Findings, latest, output.TestedAssets, Now);
+        var rows = FindingLifecycle.Apply(scan, output.Findings, latest, output.CheckedAgain, Now);
 
         await using var transaction = await db.Database.BeginTransactionAsync(ct);
         var finished = await Running(scan).ExecuteUpdateAsync(s => s

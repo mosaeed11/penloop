@@ -95,7 +95,7 @@ public class LifecycleTests
     };
 
     private static Dictionary<string, FindingLifecycleState> Run(IEnumerable<Finding> found, IEnumerable<Finding> latest, bool tested = true) =>
-        FindingLifecycle.Apply(new SecurityScan { CycleNumber = 5 }, found, latest, tested ? new HashSet<string> { Asset } : [], Now)
+        FindingLifecycle.Apply(new SecurityScan { CycleNumber = 5 }, found, latest, tested ? latest.Select(f => f.Key).ToHashSet() : [], Now)
             .ToDictionary(f => f.Title, f => f.LifecycleState);
 
     [Fact]
@@ -121,7 +121,7 @@ public class LifecycleTests
     [Fact]
     public void The_first_cycle_is_kept()
     {
-        var rows = FindingLifecycle.Apply(new SecurityScan { CycleNumber = 5 }, [Row("old", firstSeen: 0), Row("new")], [Row("old", firstSeen: 2)], new HashSet<string>(), Now);
+        var rows = FindingLifecycle.Apply(new SecurityScan { CycleNumber = 5 }, [Row("old", firstSeen: 0), Row("new")], [Row("old", firstSeen: 2)], new HashSet<(string, string)>(), Now);
         Assert.Equal(2, rows.Single(r => r.Title == "old").FirstSeenCycle);
         Assert.Equal(5, rows.Single(r => r.Title == "new").FirstSeenCycle);
     }

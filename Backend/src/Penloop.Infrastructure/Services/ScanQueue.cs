@@ -10,7 +10,7 @@ public enum QueueResult { Queued, NotVerified, NotAuthorized, AlreadyRunning }
 /// <summary>The only place that creates a scan: the start button, a re-test and the schedule all pass the same checks.</summary>
 public sealed class ScanQueue(PenloopDbContext db, TimeProvider clock)
 {
-    /// <param name="website">Loaded with its scope and tracked: anything changed on it is saved together with the scan.</param>
+    /// <param name="website">Loaded with its scope. When it is tracked, anything changed on it is saved together with the scan.</param>
     public async Task<(QueueResult Result, SecurityScan? Scan)> AddAsync(Website website, ScanCadence cadence, CancellationToken ct)
     {
         var now = clock.GetUtcNow().UtcDateTime;
