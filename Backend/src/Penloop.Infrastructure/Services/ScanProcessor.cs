@@ -43,7 +43,7 @@ public sealed class ScanProcessor(
         db.ChangeTracker.Clear();
     }
 
-    /// <returns>False when the queue is empty.</returns>
+    /// <returns>False when no scan can start now.</returns>
     public async Task<bool> RunNextAsync(CancellationToken ct)
     {
         await FailAbandonedAsync(ct);
@@ -94,14 +94,16 @@ public sealed class ScanProcessor(
             var scan = await db.SecurityScans.AsNoTracking()
                 .Include(s => s.Website!.Scope)
                 .Where(s => s.Status == ScanStatus.Queued)
-                .OrderBy(s => s.CreatedAt)
+                // Two organizations can own the same domain. Their scans take turns, so the site never gets double the requests.
+                .Where(s => !db.SecurityScans.Any(r => r.Status == ScanStatus.Running && r.Website!.Domain == s.Website!.Domain))
+                .OrderBy(s => s.CreatedAt).ThenBy(s => s.Id)
                 .FirstOrDefaultAsync(ct);
             if (scan is null)
             {
                 return null;
             }
 
-            // Two servers can read the same row. Only one of them changes it from queued to running.
+            // Two workers can read the same row. Only one of them changes it from queued to running.
             var claimed = await db.SecurityScans.Where(s => s.Id == scan.Id && s.Status == ScanStatus.Queued)
                 .ExecuteUpdateAsync(s => s.SetProperty(x => x.Status, ScanStatus.Running).SetProperty(x => x.StartedAt, Now), ct);
             if (claimed == 1)
@@ -174,13 +176,15 @@ public sealed class ScanProcessor(
         .SetProperty(x => x.CompletedAt, Now), CancellationToken.None);
 
     /// <summary>A server that crashed can't finish its scan, and an unfinished scan blocks the next one.</summary>
-    private Task FailAbandonedAsync(CancellationToken ct)
+    private async Task FailAbandonedAsync(CancellationToken ct)
     {
+        // Read first: an UPDATE by status would lock the scans that are running now, and one of them may be saving its result.
         var limit = Now - MaxDuration - TimeSpan.FromMinutes(10);
-        return db.SecurityScans.Where(s => s.Status == ScanStatus.Running && s.StartedAt < limit).ExecuteUpdateAsync(s => s
-            .SetProperty(x => x.Status, ScanStatus.Failed)
-            .SetProperty(x => x.FailureReason, "The scan stopped before it finished. Please start it again.")
-            .SetProperty(x => x.CompletedAt, Now), ct);
+        var abandoned = await db.SecurityScans.AsNoTracking().Where(s => s.Status == ScanStatus.Running && s.StartedAt < limit).ToListAsync(ct);
+        foreach (var scan in abandoned)
+        {
+            await FailAsync(scan, "The scan stopped before it finished. Please start it again.");
+        }
     }
 
     private IQueryable<SecurityScan> Running(SecurityScan scan) =>

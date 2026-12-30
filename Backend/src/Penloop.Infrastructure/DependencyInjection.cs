@@ -63,6 +63,9 @@ public static class DependencyInjection
         services.AddSingleton<IScanEngine, WebScanEngine>();
         services.AddScoped<ScanQueue>();
         services.AddScoped<ScanProcessor>();
+        services.AddOptions<ScanWorkerOptions>().BindConfiguration("ScanWorker")
+            .Validate(o => o.MaxParallelScans is >= 1 and <= 20, "ScanWorker:MaxParallelScans must be from 1 to 20.")
+            .ValidateOnStart();
         if (config.GetValue("ScanWorker:Enabled", true))
         {
             services.AddHostedService<ScanEngineWorker>();

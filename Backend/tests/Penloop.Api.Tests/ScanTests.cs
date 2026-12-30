@@ -3,6 +3,8 @@ using System.Text;
 using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
+using Penloop.Domain.Enums;
 using Penloop.Infrastructure.Services;
 
 namespace Penloop.Api.Tests;
@@ -224,6 +226,84 @@ public class ScanTests(ApiFactory api)
         await owner.SendAsync(HttpMethod.Post, $"scans/{scan}/cancel");
         await owner.RefusedAsync(HttpStatusCode.Conflict, HttpMethod.Post, $"scans/{scan}/cancel");
         await owner.ScanAsync(website);
+    }
+
+    [Fact]
+    public async Task Scans_of_different_websites_run_at_the_same_time()
+    {
+        await api.RunScansAsync(); // nothing left from other tests
+        using var allStarted = new ManualResetEventSlim();
+        HttpResponseMessage Slow(HttpRequestMessage request)
+        {
+            allStarted.Wait(TimeSpan.FromSeconds(3));
+            return request.RequestUri is { Scheme: "https", AbsolutePath: "/" }
+                ? FakeWeb.Html(string.Concat(Enumerable.Range(1, 8).Select(i => $"<a href='/p{i}'>x</a>")), FakeWeb.SafeHeaders)
+                : FakeWeb.Safe(request);
+        }
+
+        var owner = await TestClient.OwnerAsync(api, "advanced");
+        async Task WaitForAsync(Guid scan, string expected)
+        {
+            var status = "";
+            for (var i = 0; i < 100 && status != expected; i++)
+            {
+                await Task.Delay(200);
+                status = (await owner.GetAsync($"scans/{scan}")).GetProperty("status").GetString();
+            }
+            Assert.Equal(expected, status);
+        }
+
+        using var worker = ActivatorUtilities.CreateInstance<ScanEngineWorker>(api.Services, Options.Create(new ScanWorkerOptions { MaxParallelScans = 3 }));
+        await worker.StartAsync(CancellationToken.None);
+
+        // one client starts the second and the third scan while the ones before are still running
+        var scans = new List<Guid>();
+        for (var i = 0; i < 3; i++)
+        {
+            var domain = TestClient.NewDomain();
+            api.Web.Sites[domain] = Slow;
+            scans.Add(await owner.StartAsync(await owner.ReadyWebsiteAsync(domain)));
+            await WaitForAsync(scans[i], "running");
+        }
+        Assert.Equal(3, await api.DbAsync(db => db.SecurityScans.CountAsync(s => scans.Contains(s.Id) && s.Status == ScanStatus.Running)));
+
+        allStarted.Set();
+        foreach (var scan in scans)
+        {
+            await WaitForAsync(scan, "completed");
+        }
+        await worker.StopAsync(CancellationToken.None);
+    }
+
+    [Fact]
+    public async Task The_same_domain_waits_for_its_turn()
+    {
+        await api.RunScansAsync();
+        Task<bool> RunNextAsync() => Task.Run(() => api.InScopeAsync(services => services.GetRequiredService<ScanProcessor>().RunNextAsync(CancellationToken.None)));
+
+        var domain = TestClient.NewDomain();
+        var inside = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        using var gate = new ManualResetEventSlim();
+        api.Web.Sites[domain] = request =>
+        {
+            inside.TrySetResult();
+            gate.Wait(TimeSpan.FromSeconds(10));
+            return FakeWeb.Safe(request);
+        };
+        var first = await TestClient.OwnerAsync(api);
+        var second = await TestClient.OwnerAsync(api);
+        await first.StartAsync(await first.ReadyWebsiteAsync(domain));
+        await second.StartAsync(await second.ReadyWebsiteAsync(domain));
+
+        var running = RunNextAsync();
+        await inside.Task.WaitAsync(TimeSpan.FromSeconds(10));
+        var startedToo = await RunNextAsync();
+        gate.Set();
+        Assert.True(await running);
+        Assert.False(startedToo);
+
+        Assert.True(await RunNextAsync());
+        Assert.False(await RunNextAsync());
     }
 
     [Fact]
