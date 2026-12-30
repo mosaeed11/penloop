@@ -156,7 +156,7 @@ CREATE TABLE expert_review_messages (
     author_id       CHAR(36) NULL,              -- NULL لو صاحب الرسالة حسابه اتمسح
     is_from_expert  BOOLEAN NOT NULL,
     body            TEXT NOT NULL,
-    created_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    created_at      DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6), -- بأجزاء الثانية عشان ترتيب الرسايل
     INDEX (review_id, created_at),
     FOREIGN KEY (review_id) REFERENCES expert_reviews(id) ON DELETE CASCADE,
     FOREIGN KEY (author_id) REFERENCES users(id) ON DELETE SET NULL

@@ -134,6 +134,7 @@ UPDATE users SET is_expert = TRUE WHERE email = 'expert@example.com';
 | `websites` | `scan_cadence` و`next_scan_at` للفحص المتكرر، ومنع تكرار نفس الدومين في المؤسسة |
 | `security_scans` | `failure_reason`، ومنع فحصين مع بعض على نفس الموقع |
 | `expert_reviews` | `assigned_to` للخبير، و`requested_by` بيبقى NULL لما العضو يخرج، بدل ما الطلب يتمسح |
+| `expert_review_messages` | `created_at` بأجزاء الثانية (`DATETIME(6)`)، عشان رسالتين في نفس الثانية يفضلوا بترتيبهم |
 
 ## الفحص
 

@@ -68,6 +68,25 @@ public class ExpertTests(ApiFactory api)
     }
 
     [Fact]
+    public async Task Messages_sent_in_the_same_second_keep_their_order()
+    {
+        var domain = TestClient.NewDomain();
+        api.Web.Sites[domain] = FakeWeb.Safe;
+        var owner = await TestClient.OwnerAsync(api);
+        var scan = await owner.ScanAsync(await owner.ReadyWebsiteAsync(domain));
+        var review = await owner.SendAsync(HttpMethod.Post, $"scans/{scan}/expert-review", new { brief = "Please look at the login." }, HttpStatusCode.Created);
+        var path = $"expert-reviews/{review.GetProperty("id").GetGuid()}";
+
+        var sent = Enumerable.Range(1, 12).Select(i => $"Message {i}").ToList();
+        foreach (var body in sent)
+        {
+            await owner.SendAsync(HttpMethod.Post, $"{path}/messages", new { body }, HttpStatusCode.Created);
+        }
+
+        Assert.Equal(sent, (await owner.GetAsync(path)).GetProperty("messages").EnumerateArray().Select(m => m.GetProperty("body").GetString()));
+    }
+
+    [Fact]
     public async Task Only_the_expert_plan_has_expert_reviews()
     {
         var domain = TestClient.NewDomain();

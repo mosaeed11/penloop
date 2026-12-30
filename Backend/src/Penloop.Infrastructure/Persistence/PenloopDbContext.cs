@@ -58,7 +58,11 @@ public class PenloopDbContext(DbContextOptions<PenloopDbContext> options) : DbCo
             b.HasOne(r => r.AssignedToUser).WithMany().HasForeignKey(r => r.AssignedTo).OnDelete(DeleteBehavior.SetNull);
             b.HasMany(r => r.Messages).WithOne().HasForeignKey(m => m.ReviewId);
         });
-        model.Entity<ExpertReviewMessage>().HasOne(m => m.Author).WithMany().HasForeignKey(m => m.AuthorId).OnDelete(DeleteBehavior.SetNull);
+        model.Entity<ExpertReviewMessage>(b =>
+        {
+            b.Property(m => m.CreatedAt).HasColumnType("datetime(6)"); // two messages in one second keep their order
+            b.HasOne(m => m.Author).WithMany().HasForeignKey(m => m.AuthorId).OnDelete(DeleteBehavior.SetNull);
+        });
 
         // snake_case tables and columns, and enums stored as the snake_case values of the MySQL ENUMs
         foreach (var entity in model.Model.GetEntityTypes())
