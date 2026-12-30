@@ -17,5 +17,5 @@ public sealed class BillingController(BillingService billing) : ControllerBase
     [HttpPost("subscribe")]
     [Authorize(Roles = Roles.Owner)]
     public async Task<ActionResult<ApiResponse<SubscriptionResponse>>> Subscribe(SubscribeRequest request, CancellationToken ct) =>
-        Ok(ApiResponse.Ok(await billing.SubscribeAsync(request, ct), "The plan was changed."));
+        Ok(ApiResponse.Ok(await billing.SubscribeAsync(request.PlanTier!.Value, request.BillingCycle!.Value, ct), "The plan was changed."));
 }

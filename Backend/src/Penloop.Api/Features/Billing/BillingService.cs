@@ -9,17 +9,17 @@ namespace Penloop.Api.Features.Billing;
 public sealed class BillingService(PenloopDbContext db, CurrentUser user)
 {
     public static IReadOnlyList<PlanResponse> Plans { get; } = PlanCatalog.All
-        .Select(p => new PlanResponse(p.Tier, p.Name, p.MonthlyPrice, p.AnnualPrice, p.MaxWebsites, p.RetestsPerCycle, p.WeeklyScans, p.Features))
+        .Select(p => new PlanResponse(p.Tier, p.Name, p.MonthlyPrice, p.AnnualPrice, p.MaxWebsites, p.RetestsPerCycle, p.WeeklyScans, p.ExpertReviews, p.Features))
         .ToList();
 
     /// <summary>
     /// Changes the plan. No money is taken: there is no payment provider yet. When there is one, this has to
     /// move to its webhook, after the payment is confirmed.
     /// </summary>
-    public async Task<SubscriptionResponse> SubscribeAsync(SubscribeRequest request, CancellationToken ct)
+    public async Task<SubscriptionResponse> SubscribeAsync(PlanTier tier, BillingCycle cycle, CancellationToken ct)
     {
         var organizationId = user.OrganizationId;
-        var plan = PlanCatalog.Get(request.PlanTier);
+        var plan = PlanCatalog.Get(tier);
 
         await using var transaction = await db.Database.BeginTransactionAsync(ct);
         // the same lock as adding a website, so the count can't change in between
@@ -31,8 +31,8 @@ public sealed class BillingService(PenloopDbContext db, CurrentUser user)
             throw ApiException.Conflict($"The {plan.Name} plan includes {plan.MaxWebsites} and you have {websites} websites. Delete some first.");
         }
 
-        organization.PlanTier = request.PlanTier;
-        organization.BillingCycle = request.BillingCycle;
+        organization.PlanTier = tier;
+        organization.BillingCycle = cycle;
         await db.SaveChangesAsync(ct);
 
         if (!plan.WeeklyScans)
@@ -42,7 +42,7 @@ public sealed class BillingService(PenloopDbContext db, CurrentUser user)
         }
         await transaction.CommitAsync(ct);
 
-        return new SubscriptionResponse(plan.Tier, request.BillingCycle,
-            request.BillingCycle == BillingCycle.Annual ? plan.AnnualPrice : plan.MonthlyPrice);
+        return new SubscriptionResponse(plan.Tier, cycle,
+            cycle == BillingCycle.Annual ? plan.AnnualPrice : plan.MonthlyPrice);
     }
 }

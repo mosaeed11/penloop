@@ -111,6 +111,7 @@ public class AccountTests(ApiFactory api)
         await owner.StartAsync(website, "weekly");
         await owner.AddWebsiteAsync(TestClient.NewDomain());
         await owner.RefusedAsync(HttpStatusCode.Conflict, HttpMethod.Post, "billing/subscribe", new { planTier = "basic", billingCycle = "monthly" });
+        await owner.RefusedAsync(HttpStatusCode.BadRequest, HttpMethod.Post, "billing/subscribe", new { planTier = "advanced" }); // both are required
 
         var admin = await owner.InviteAsync("admin");
         await admin.RefusedAsync(HttpStatusCode.Forbidden, HttpMethod.Post, "billing/subscribe", new { planTier = "basic", billingCycle = "monthly" });

@@ -91,7 +91,7 @@ dotnet test
 |---|---|
 | `owner` | كل حاجة، ومنها الباقة وتعيين الـ admins |
 | `admin` | المواقع والنطاق والأعضاء، وكل اللي تحت |
-| `security_engineer` | يبدأ ويلغي الفحص، ويطلب re-test أو خبير |
+| `security_engineer` | يبدأ ويلغي الفحص، ويطلب re-test، أو خبير لو الباقة Expert / Hybrid |
 | `viewer` | قراءة بس |
 
 ### الخبير
@@ -129,6 +129,7 @@ UPDATE users SET is_expert = TRUE WHERE email = 'expert@example.com';
 | المكان | الإضافة |
 |---|---|
 | `users` | `two_factor_last_step` و`two_factor_recovery_codes` و`password_reset_token` و`password_reset_expires_at` و`is_expert` |
+| `email` في `users` و`organization_invitations` | مقارنة بالحرف (`utf8mb4_bin`)، عشان `a` و`ä` مايبقوش نفس الإيميل |
 | `user_sessions` و`organization_invitations` | العمود فيه SHA-256 للرمز، مش الرمز نفسه |
 | `websites` | `scan_cadence` و`next_scan_at` للفحص المتكرر، ومنع تكرار نفس الدومين في المؤسسة |
 | `security_scans` | `failure_reason`، ومنع فحصين مع بعض على نفس الموقع |

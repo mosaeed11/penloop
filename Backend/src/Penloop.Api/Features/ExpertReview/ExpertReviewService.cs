@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Penloop.Api.Common;
 using Penloop.Domain.Enums;
+using Penloop.Domain.Rules;
 using Penloop.Infrastructure.Persistence;
 
 namespace Penloop.Api.Features.ExpertReview;
@@ -17,6 +18,11 @@ public sealed class ExpertReviewService(PenloopDbContext db, CurrentUser user, T
         if (scan.Status != ScanStatus.Completed)
         {
             throw ApiException.Conflict("An expert can review a scan after it is completed.");
+        }
+        var tier = await db.Organizations.Where(o => o.Id == user.OrganizationId).Select(o => o.PlanTier).SingleAsync(ct);
+        if (!PlanCatalog.Get(tier).ExpertReviews)
+        {
+            throw ApiException.Forbidden("Expert reviews are part of the Expert / Hybrid plan.");
         }
         if (await db.ExpertReviews.AnyAsync(r => r.ScanId == scanId && r.Status != ExpertReviewStatus.Completed, ct))
         {

@@ -68,6 +68,20 @@ public class ExpertTests(ApiFactory api)
     }
 
     [Fact]
+    public async Task Only_the_expert_plan_has_expert_reviews()
+    {
+        var domain = TestClient.NewDomain();
+        api.Web.Sites[domain] = FakeWeb.Safe;
+        var owner = await TestClient.OwnerAsync(api, "advanced");
+        var scan = await owner.ScanAsync(await owner.ReadyWebsiteAsync(domain));
+        var brief = new { brief = "Please look at the login." };
+        Assert.Contains("Expert / Hybrid", await owner.RefusedAsync(HttpStatusCode.Forbidden, HttpMethod.Post, $"scans/{scan}/expert-review", brief));
+
+        await owner.SendAsync(HttpMethod.Post, "billing/subscribe", new { planTier = "expert_hybrid", billingCycle = "monthly" });
+        await owner.SendAsync(HttpMethod.Post, $"scans/{scan}/expert-review", brief, HttpStatusCode.Created);
+    }
+
+    [Fact]
     public async Task The_sign_in_answer_says_who_is_an_expert()
     {
         var expert = await ExpertAsync();
