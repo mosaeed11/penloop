@@ -24,11 +24,17 @@ CREATE TABLE users (
     id              CHAR(36) PRIMARY KEY,
     organization_id CHAR(36) NOT NULL,
     full_name       VARCHAR(150) NOT NULL,
-    email           VARCHAR(255) NOT NULL UNIQUE,
+    -- utf8mb4_bin: المقارنة العادية بتعتبر a و ä نفس الحرف، ودول إيميلين مختلفين
+    email           VARCHAR(255) COLLATE utf8mb4_bin NOT NULL UNIQUE,
     password_hash   VARCHAR(255) NOT NULL,
     role            ENUM('owner', 'admin', 'security_engineer', 'viewer') NOT NULL DEFAULT 'owner',
     two_factor_enabled BOOLEAN NOT NULL DEFAULT FALSE,
-    two_factor_secret  VARCHAR(255) NULL,
+    two_factor_secret  VARCHAR(255) NULL,       -- مشفّر (AES-GCM)
+    two_factor_last_step BIGINT NULL,           -- آخر كود اتقبل، عشان نفس الكود ما يتستخدمش مرتين
+    two_factor_recovery_codes TEXT NULL,        -- رموز الاسترداد (SHA-256) بصيغة JSON
+    password_reset_token VARCHAR(255) NULL UNIQUE, -- SHA-256 لرمز "نسيت كلمة السر"
+    password_reset_expires_at DATETIME NULL,
+    is_expert       BOOLEAN NOT NULL DEFAULT FALSE, -- خبير من PenLoop. بتتغير من الداتابيز بس
     created_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE CASCADE
 );
@@ -37,7 +43,7 @@ CREATE TABLE users (
 CREATE TABLE user_sessions (
     id              CHAR(36) PRIMARY KEY,
     user_id         CHAR(36) NOT NULL,
-    refresh_token   VARCHAR(512) NOT NULL,
+    refresh_token   VARCHAR(512) NOT NULL UNIQUE, -- SHA-256 للرمز، وليس الرمز نفسه
     device_info     VARCHAR(255) NULL,
     ip_address      VARCHAR(64) NULL,
     is_revoked      BOOLEAN NOT NULL DEFAULT FALSE,
@@ -50,9 +56,9 @@ CREATE TABLE user_sessions (
 CREATE TABLE organization_invitations (
     id              CHAR(36) PRIMARY KEY,
     organization_id CHAR(36) NOT NULL,
-    email           VARCHAR(255) NOT NULL,
+    email           VARCHAR(255) COLLATE utf8mb4_bin NOT NULL,
     role            ENUM('admin', 'security_engineer', 'viewer') NOT NULL DEFAULT 'viewer',
-    token           VARCHAR(255) NOT NULL UNIQUE,
+    token           VARCHAR(255) NOT NULL UNIQUE, -- SHA-256 للرمز، وليس الرمز نفسه
     status          ENUM('pending', 'accepted', 'expired') NOT NULL DEFAULT 'pending',
     expires_at      DATETIME NOT NULL,
     created_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -68,7 +74,11 @@ CREATE TABLE websites (
     dns_txt_token       VARCHAR(255) NOT NULL,
     verification_status ENUM('pending', 'verified', 'failed') NOT NULL DEFAULT 'pending',
     verified_at         DATETIME NULL,
+    scan_cadence        ENUM('one_time', 'weekly', 'monthly') NOT NULL DEFAULT 'one_time',
+    next_scan_at        DATETIME NULL,          -- ميعاد الفحص المتكرر الجاي، وNULL لو مفيش تكرار
     created_at          DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE (organization_id, domain),
+    INDEX (next_scan_at),
     FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE CASCADE
 );
 
@@ -76,7 +86,7 @@ CREATE TABLE websites (
 CREATE TABLE website_scopes (
     id                  CHAR(36) PRIMARY KEY,
     website_id          CHAR(36) NOT NULL UNIQUE,
-    included_paths      TEXT NOT NULL,          -- مسارات مسموح بفحصها (JSON أو أسطر)
+    included_paths      TEXT NOT NULL,          -- مسارات مسموح بفحصها (كل مسار في سطر)
     excluded_paths      TEXT NULL,              -- مسارات مستثناة (مثل /billing/*)
     test_level          ENUM('passive', 'standard', 'aggressive') NOT NULL DEFAULT 'standard',
     authorization_expires_at DATETIME NOT NULL,
@@ -93,9 +103,15 @@ CREATE TABLE security_scans (
     cadence         ENUM('one_time', 'weekly', 'monthly') NOT NULL DEFAULT 'one_time',
     status          ENUM('queued', 'running', 'completed', 'cancelled', 'failed') NOT NULL DEFAULT 'queued',
     progress_pct    INT NOT NULL DEFAULT 0,
+    failure_reason  VARCHAR(500) NULL,
     started_at      DATETIME NULL,
     completed_at    DATETIME NULL,
     created_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    -- قيمته موجودة طول ما الفحص شغال بس، فالـ UNIQUE يمنع فحصين مع بعض على نفس الموقع
+    active_website_id CHAR(36) GENERATED ALWAYS AS (CASE WHEN status IN ('queued', 'running') THEN website_id END) VIRTUAL,
+    UNIQUE (active_website_id),
+    UNIQUE (website_id, cycle_number),
+    INDEX (status, created_at),
     FOREIGN KEY (website_id) REFERENCES websites(id) ON DELETE CASCADE
 );
 
@@ -122,11 +138,26 @@ CREATE TABLE findings (
 CREATE TABLE expert_reviews (
     id              CHAR(36) PRIMARY KEY,
     scan_id         CHAR(36) NOT NULL,
-    requested_by    CHAR(36) NOT NULL,
+    requested_by    CHAR(36) NULL,              -- NULL لو العضو خرج من المؤسسة
+    assigned_to     CHAR(36) NULL,              -- الخبير اللي استلم الطلب
     brief           TEXT NOT NULL,
     status          ENUM('submitted', 'in_review', 'completed') NOT NULL DEFAULT 'submitted',
     final_notes     TEXT NULL,
     created_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (scan_id) REFERENCES security_scans(id) ON DELETE CASCADE,
-    FOREIGN KEY (requested_by) REFERENCES users(id) ON DELETE CASCADE
+    FOREIGN KEY (requested_by) REFERENCES users(id) ON DELETE SET NULL,
+    FOREIGN KEY (assigned_to) REFERENCES users(id) ON DELETE SET NULL
+);
+
+-- رسايل بين العميل والخبير على طلب المراجعة
+CREATE TABLE expert_review_messages (
+    id              CHAR(36) PRIMARY KEY,
+    review_id       CHAR(36) NOT NULL,
+    author_id       CHAR(36) NULL,              -- NULL لو صاحب الرسالة حسابه اتمسح
+    is_from_expert  BOOLEAN NOT NULL,
+    body            TEXT NOT NULL,
+    created_at      DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6), -- بأجزاء الثانية عشان ترتيب الرسايل
+    INDEX (review_id, created_at),
+    FOREIGN KEY (review_id) REFERENCES expert_reviews(id) ON DELETE CASCADE,
+    FOREIGN KEY (author_id) REFERENCES users(id) ON DELETE SET NULL
 );
