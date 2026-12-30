@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Penloop.Domain.Entities;
+using Penloop.Infrastructure.Email;
 using Penloop.Infrastructure.Persistence;
 using Penloop.Infrastructure.Security;
 using Penloop.Infrastructure.Services;
@@ -19,6 +20,10 @@ public static class DependencyInjection
             .ValidateOnStart();
         services.AddOptions<EncryptionOptions>().BindConfiguration("Encryption")
             .Validate(o => o.IsValid(), "Encryption:Key must be 32 random bytes in base64. See Backend/README.md.")
+            .ValidateOnStart();
+
+        services.AddOptions<EmailOptions>().BindConfiguration("Email")
+            .Validate(o => o.IsValid(), "Email needs WebsiteUrl, and Host with From (or Folder in development). See Backend/README.md.")
             .ValidateOnStart();
 
         services.AddDbContext<PenloopDbContext>(options =>
@@ -37,6 +42,10 @@ public static class DependencyInjection
         services.AddSingleton<JwtTokenService>();
         services.AddSingleton<TwoFactorService>();
         services.AddSingleton<IDnsTxtLookup, DnsTxtLookup>();
+        services.AddSingleton<EmailMessages>();
+        services.AddSingleton<EmailQueue>();
+        services.AddSingleton<IEmailSender>(provider => provider.GetRequiredService<EmailQueue>());
+        services.AddHostedService(provider => provider.GetRequiredService<EmailQueue>());
         services.AddSingleton<DnsVerificationService>();
         services.AddSingleton<ReportExportService>();
 

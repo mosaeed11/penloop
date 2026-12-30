@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using Penloop.Api.Common;
+using Penloop.Domain.Entities;
 using Penloop.Domain.Enums;
 using Penloop.Infrastructure.Persistence;
 using Penloop.Infrastructure.Services;
@@ -30,11 +31,18 @@ public sealed class ReportsService(PenloopDbContext db, ReportExportService expo
         return new ReportFile(JsonSerializer.SerializeToUtf8Bytes(report, options), "application/json", FileName(report, "json"));
     }
 
-    private async Task<ScanReport> BuildAsync(Guid scanId, CancellationToken ct)
+    /// <summary>For an expert, who belongs to another organization: only scans with a review request.</summary>
+    public Task<ScanReport> ForExpertAsync(Guid reviewId, CancellationToken ct) =>
+        BuildAsync(db.SecurityScans.Where(s => db.ExpertReviews.Any(r => r.Id == reviewId && r.ScanId == s.Id)), ct);
+
+    private Task<ScanReport> BuildAsync(Guid scanId, CancellationToken ct) =>
+        BuildAsync(db.SecurityScans.Where(s => s.Id == scanId && s.Website!.OrganizationId == user.OrganizationId), ct);
+
+    private static async Task<ScanReport> BuildAsync(IQueryable<SecurityScan> scans, CancellationToken ct)
     {
-        var scan = await db.SecurityScans.AsNoTracking()
+        var scan = await scans.AsNoTracking()
             .Include(s => s.Website!.Scope).Include(s => s.Website!.Organization).Include(s => s.Findings)
-            .FirstOrDefaultAsync(s => s.Id == scanId && s.Website!.OrganizationId == user.OrganizationId, ct)
+            .SingleOrDefaultAsync(ct)
             ?? throw ApiException.NotFound("The scan");
         if (scan.Status != ScanStatus.Completed)
         {

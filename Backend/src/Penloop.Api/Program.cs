@@ -26,6 +26,7 @@ builder.Services.AddScoped<ScansService>();
 builder.Services.AddScoped<FindingsService>();
 builder.Services.AddScoped<ReportsService>();
 builder.Services.AddScoped<ExpertReviewService>();
+builder.Services.AddScoped<ExpertDeskService>();
 builder.Services.AddScoped<AccountService>();
 builder.Services.AddScoped<OrganizationService>();
 builder.Services.AddScoped<BillingService>();

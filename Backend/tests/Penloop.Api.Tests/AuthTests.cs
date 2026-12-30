@@ -143,6 +143,40 @@ public class AuthTests(ApiFactory api)
         Assert.False((await owner.GetAsync("account/profile")).GetProperty("twoFactorEnabled").GetBoolean());
     }
 
+    [Fact]
+    public async Task A_forgotten_password_is_changed_with_the_link_in_the_email()
+    {
+        var owner = await TestClient.OwnerAsync(api);
+        var client = TestClient.Anonymous(api);
+        Task<string> ResetAsync(string token) => client.RefusedAsync(HttpStatusCode.BadRequest, HttpMethod.Post, "auth/reset-password", new { token, password = "a new long password" });
+
+        var unknown = TestClient.NewEmail();
+        var answers = new List<string>();
+        foreach (var email in new[] { owner.Email, unknown, owner.Email })
+        {
+            var response = await client.RawAsync(HttpMethod.Post, "auth/forgot-password", new { email });
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+            answers.Add(await response.Content.ReadAsStringAsync());
+        }
+        Assert.Single(answers.Distinct());
+        Assert.Empty(api.Mail.To(unknown));
+        Assert.Single(api.Mail.To(owner.Email)); // the second request came too soon
+
+        var token = api.Mail.Token(owner.Email);
+        Assert.DoesNotContain(token, await api.DbAsync(db => db.Users.Where(u => u.Email == owner.Email).Select(u => u.PasswordResetToken).SingleAsync()));
+        await ResetAsync("wrong");
+        await client.SendAsync(HttpMethod.Post, "auth/reset-password", new { token, password = "a new long password" });
+
+        await owner.RefusedAsync(HttpStatusCode.Unauthorized, HttpMethod.Get, "account/profile"); // signed out everywhere
+        await client.RefusedAsync(HttpStatusCode.Unauthorized, HttpMethod.Post, "auth/login", Login(owner.Email));
+        await client.SendAsync(HttpMethod.Post, "auth/login", Login(owner.Email, "a new long password"));
+        await ResetAsync(token); // works once
+
+        await client.SendAsync(HttpMethod.Post, "auth/forgot-password", new { email = owner.Email });
+        await api.DbAsync(db => db.Users.Where(u => u.Email == owner.Email).ExecuteUpdateAsync(s => s.SetProperty(u => u.PasswordResetExpiresAt, DateTime.UtcNow.AddMinutes(-1))));
+        await ResetAsync(api.Mail.Token(owner.Email));
+    }
+
     [Theory]
     [InlineData("account/profile")]
     [InlineData("websites")]

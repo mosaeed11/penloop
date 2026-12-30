@@ -25,6 +25,14 @@ public class User
     /// <summary>JSON list of SHA-256 hashes. A code is removed when it is used.</summary>
     public string? TwoFactorRecoveryCodes { get; set; }
 
+    /// <summary>SHA-256 of the token in the "forgot password" email. Null when there is none.</summary>
+    public string? PasswordResetToken { get; set; }
+
+    public DateTime? PasswordResetExpiresAt { get; set; }
+
+    /// <summary>A PenLoop expert, who answers the review requests of every client. No route can set it.</summary>
+    public bool IsExpert { get; set; }
+
     public DateTime CreatedAt { get; set; }
 
     public Organization? Organization { get; set; }

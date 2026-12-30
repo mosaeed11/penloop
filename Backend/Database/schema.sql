@@ -31,6 +31,9 @@ CREATE TABLE users (
     two_factor_secret  VARCHAR(255) NULL,       -- مشفّر (AES-GCM)
     two_factor_last_step BIGINT NULL,           -- آخر كود اتقبل، عشان نفس الكود ما يتستخدمش مرتين
     two_factor_recovery_codes TEXT NULL,        -- رموز الاسترداد (SHA-256) بصيغة JSON
+    password_reset_token VARCHAR(255) NULL UNIQUE, -- SHA-256 لرمز "نسيت كلمة السر"
+    password_reset_expires_at DATETIME NULL,
+    is_expert       BOOLEAN NOT NULL DEFAULT FALSE, -- خبير من PenLoop. بتتغير من الداتابيز بس
     created_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE CASCADE
 );
@@ -135,10 +138,25 @@ CREATE TABLE expert_reviews (
     id              CHAR(36) PRIMARY KEY,
     scan_id         CHAR(36) NOT NULL,
     requested_by    CHAR(36) NULL,              -- NULL لو العضو خرج من المؤسسة
+    assigned_to     CHAR(36) NULL,              -- الخبير اللي استلم الطلب
     brief           TEXT NOT NULL,
     status          ENUM('submitted', 'in_review', 'completed') NOT NULL DEFAULT 'submitted',
     final_notes     TEXT NULL,
     created_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (scan_id) REFERENCES security_scans(id) ON DELETE CASCADE,
-    FOREIGN KEY (requested_by) REFERENCES users(id) ON DELETE SET NULL
+    FOREIGN KEY (requested_by) REFERENCES users(id) ON DELETE SET NULL,
+    FOREIGN KEY (assigned_to) REFERENCES users(id) ON DELETE SET NULL
+);
+
+-- رسايل بين العميل والخبير على طلب المراجعة
+CREATE TABLE expert_review_messages (
+    id              CHAR(36) PRIMARY KEY,
+    review_id       CHAR(36) NOT NULL,
+    author_id       CHAR(36) NULL,              -- NULL لو صاحب الرسالة حسابه اتمسح
+    is_from_expert  BOOLEAN NOT NULL,
+    body            TEXT NOT NULL,
+    created_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    INDEX (review_id, created_at),
+    FOREIGN KEY (review_id) REFERENCES expert_reviews(id) ON DELETE CASCADE,
+    FOREIGN KEY (author_id) REFERENCES users(id) ON DELETE SET NULL
 );

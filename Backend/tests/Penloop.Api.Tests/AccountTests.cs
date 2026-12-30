@@ -74,8 +74,13 @@ public class AccountTests(ApiFactory api)
     {
         var owner = await TestClient.OwnerAsync(api);
         var email = TestClient.NewEmail();
-        async Task<string> InviteAsync() => (await owner.SendAsync(HttpMethod.Post, "organization/members/invite",
-            new { email, role = "security_engineer" }, HttpStatusCode.Created)).GetProperty("token").GetString()!;
+        async Task<string> InviteAsync()
+        {
+            var invitation = await owner.SendAsync(HttpMethod.Post, "organization/members/invite", new { email, role = "security_engineer" }, HttpStatusCode.Created);
+            var token = api.Mail.Token(email);
+            Assert.DoesNotContain(token, invitation.ToString()); // only the invited address gets it
+            return token;
+        }
         object Accept(string token) => new { token, fullName = "Karim Samy", password = TestClient.Password };
 
         var old = await InviteAsync();

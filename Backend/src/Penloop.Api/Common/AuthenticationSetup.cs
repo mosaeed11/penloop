@@ -52,7 +52,7 @@ public static class AuthenticationSetup
 
         var user = await db.UserSessions
             .Where(s => s.Id == sessionId && s.UserId == userId && !s.IsRevoked && s.ExpiresAt > now)
-            .Select(s => new { s.User!.Role, s.User.OrganizationId })
+            .Select(s => new { s.User!.Role, s.User.OrganizationId, s.User.IsExpert })
             .FirstOrDefaultAsync(context.HttpContext.RequestAborted);
         if (user is null)
         {
@@ -65,7 +65,8 @@ public static class AuthenticationSetup
             new Claim(PenloopClaims.UserId, userId.ToString()),
             new Claim(PenloopClaims.SessionId, sessionId.ToString()),
             new Claim(PenloopClaims.OrganizationId, user.OrganizationId.ToString()),
-            new Claim(PenloopClaims.Role, user.Role.ToString())
+            new Claim(PenloopClaims.Role, user.Role.ToString()),
+            .. user.IsExpert ? new[] { new Claim(PenloopClaims.Role, Roles.Expert) } : []
         ], JwtBearerDefaults.AuthenticationScheme, PenloopClaims.UserId, PenloopClaims.Role));
     }
 }

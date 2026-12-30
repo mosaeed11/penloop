@@ -20,6 +20,7 @@ public class PenloopDbContext(DbContextOptions<PenloopDbContext> options) : DbCo
     public DbSet<SecurityScan> SecurityScans => Set<SecurityScan>();
     public DbSet<Finding> Findings => Set<Finding>();
     public DbSet<ExpertReview> ExpertReviews => Set<ExpertReview>();
+    public DbSet<ExpertReviewMessage> ExpertReviewMessages => Set<ExpertReviewMessage>();
 
     protected override void ConfigureConventions(ModelConfigurationBuilder configuration)
     {
@@ -54,7 +55,10 @@ public class PenloopDbContext(DbContextOptions<PenloopDbContext> options) : DbCo
         {
             b.HasOne(r => r.Scan).WithMany().HasForeignKey(r => r.ScanId);
             b.HasOne(r => r.RequestedByUser).WithMany().HasForeignKey(r => r.RequestedBy).OnDelete(DeleteBehavior.SetNull);
+            b.HasOne(r => r.AssignedToUser).WithMany().HasForeignKey(r => r.AssignedTo).OnDelete(DeleteBehavior.SetNull);
+            b.HasMany(r => r.Messages).WithOne().HasForeignKey(m => m.ReviewId);
         });
+        model.Entity<ExpertReviewMessage>().HasOne(m => m.Author).WithMany().HasForeignKey(m => m.AuthorId).OnDelete(DeleteBehavior.SetNull);
 
         // snake_case tables and columns, and enums stored as the snake_case values of the MySQL ENUMs
         foreach (var entity in model.Model.GetEntityTypes())

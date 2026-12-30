@@ -34,14 +34,29 @@ public sealed class ExpertReviewService(PenloopDbContext db, CurrentUser user, T
         await db.SaveChangesAsync(ct);
         await transaction.CommitAsync(ct);
 
-        return (await ListAsync(ct)).First(r => r.Id == review.Id);
+        return await Mine.Where(r => r.Id == review.Id).ToResponses().SingleAsync(ct);
     }
 
-    public async Task<IReadOnlyList<ExpertReviewResponse>> ListAsync(CancellationToken ct) => await db.ExpertReviews
-        .Where(r => r.Scan!.Website!.OrganizationId == user.OrganizationId)
-        .OrderByDescending(r => r.CreatedAt)
-        .Select(r => new ExpertReviewResponse(
-            r.Id, r.ScanId, r.Scan!.CycleNumber, r.Scan.WebsiteId, r.Scan.Website!.Domain, r.RequestedByUser!.FullName, r.Brief, r.Status,
-            r.FinalNotes, r.CreatedAt))
-        .ToListAsync(ct);
+    public async Task<IReadOnlyList<ExpertReviewResponse>> ListAsync(CancellationToken ct) =>
+        await Mine.OrderByDescending(r => r.CreatedAt).ToResponses().ToListAsync(ct);
+
+    public async Task<ExpertReviewDetails> GetAsync(Guid id, CancellationToken ct)
+    {
+        var review = await Mine.Where(r => r.Id == id).ToResponses().SingleOrDefaultAsync(ct) ?? throw ApiException.NotFound("The review");
+        return new ExpertReviewDetails(review, await db.MessagesOfAsync(id, ct));
+    }
+
+    public async Task<ExpertReviewDetails> WriteAsync(Guid id, string body, CancellationToken ct)
+    {
+        var status = await Mine.Where(r => r.Id == id).Select(r => (ExpertReviewStatus?)r.Status).SingleOrDefaultAsync(ct)
+            ?? throw ApiException.NotFound("The review");
+        if (status == ExpertReviewStatus.Completed)
+        {
+            throw ApiException.Conflict("This review is completed.");
+        }
+        await db.AddMessageAsync(id, user.UserId, isFromExpert: false, body, clock.GetUtcNow().UtcDateTime, ct);
+        return await GetAsync(id, ct);
+    }
+
+    private IQueryable<Domain.Entities.ExpertReview> Mine => db.ExpertReviews.Where(r => r.Scan!.Website!.OrganizationId == user.OrganizationId);
 }

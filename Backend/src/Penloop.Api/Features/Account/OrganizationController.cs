@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Penloop.Api.Common;
 
 namespace Penloop.Api.Features.Account;
@@ -14,9 +15,10 @@ public sealed class OrganizationController(OrganizationService organization) : C
         Ok(ApiResponse.Ok(await organization.MembersAsync(ct)));
 
     [HttpPost("members/invite")]
+    [EnableRateLimiting(RateLimits.Invitations)]
     [Authorize(Roles = Roles.Managers)]
-    public async Task<ActionResult<ApiResponse<InvitationCreatedResponse>>> Invite(InviteMemberRequest request, CancellationToken ct) =>
-        StatusCode(StatusCodes.Status201Created, ApiResponse.Ok(await organization.InviteAsync(request, ct)));
+    public async Task<ActionResult<ApiResponse<InvitationResponse>>> Invite(InviteMemberRequest request, CancellationToken ct) =>
+        StatusCode(StatusCodes.Status201Created, ApiResponse.Ok(await organization.InviteAsync(request, ct), "The invitation was sent."));
 
     [HttpDelete("invitations/{id:guid}")]
     [Authorize(Roles = Roles.Managers)]

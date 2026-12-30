@@ -8,11 +8,14 @@ public static class RateLimits
 {
     public const string Auth = "auth";
     public const string Dns = "dns";
+    public const string Invitations = "invitations";
 
     public static IServiceCollection AddPenloopRateLimits(this IServiceCollection services, IConfiguration config)
     {
         var auth = config.GetValue("RateLimiting:AuthPerMinute", 20);
         var dns = config.GetValue("RateLimiting:DnsPerMinute", 10);
+
+        var invitations = config.GetValue("RateLimiting:InvitationsPerMinute", 10);
 
         services.AddMemoryCache();
         services.AddSingleton<LoginGuard>();
@@ -21,6 +24,7 @@ public static class RateLimits
             options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
             options.AddPolicy(Auth, http => PerMinute(http.Connection.RemoteIpAddress?.ToString(), auth));
             options.AddPolicy(Dns, http => PerMinute(http.User.FindFirst(PenloopClaims.UserId)?.Value, dns));
+            options.AddPolicy(Invitations, http => PerMinute(http.User.FindFirst(PenloopClaims.UserId)?.Value, invitations));
         });
     }
 

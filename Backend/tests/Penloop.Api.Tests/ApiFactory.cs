@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using MySqlConnector;
+using Penloop.Infrastructure.Email;
 using Penloop.Infrastructure.Persistence;
 using Penloop.Infrastructure.Services;
 using Testcontainers.MySql;
@@ -14,7 +15,7 @@ namespace Penloop.Api.Tests;
 
 /// <summary>
 /// The real API on a real MySQL 8.4 in Docker, with the tables of Database/schema.sql.
-/// Only the outside world is replaced: DNS and the websites that get scanned.
+/// Only the outside world is replaced: DNS, the mail server and the websites that get scanned.
 /// </summary>
 public sealed class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
 {
@@ -23,6 +24,8 @@ public sealed class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
         .Build();
 
     public FakeDns Dns { get; } = new();
+
+    public FakeMail Mail { get; } = new();
 
     public FakeWeb Web { get; } = new();
 
@@ -49,10 +52,12 @@ public sealed class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
         builder.UseSetting("Encryption:Key", Convert.ToBase64String(new byte[32]));
         builder.UseSetting("RateLimiting:AuthPerMinute", "100000");
         builder.UseSetting("RateLimiting:DnsPerMinute", "100000");
+        builder.UseSetting("RateLimiting:InvitationsPerMinute", "100000");
         builder.UseSetting("ScanWorker:Enabled", "false");
         builder.ConfigureTestServices(services =>
         {
             services.Replace(ServiceDescriptor.Singleton<IDnsTxtLookup>(Dns));
+            services.Replace(ServiceDescriptor.Singleton<IEmailSender>(Mail));
             services.AddHttpClient(WebScanEngine.HttpClientName).ConfigurePrimaryHttpMessageHandler(() => Web);
         });
     }
@@ -86,6 +91,18 @@ public sealed class FakeDns : IDnsTxtLookup
 
     public Task<IReadOnlyList<string>?> GetTxtAsync(string host, CancellationToken ct) => Task.FromResult<IReadOnlyList<string>?>(
         Down ? null : Records.TryGetValue(host, out var value) ? [value] : []);
+}
+
+public sealed class FakeMail : IEmailSender
+{
+    private readonly ConcurrentQueue<EmailMessage> _sent = new();
+
+    public void Send(EmailMessage message) => _sent.Enqueue(message);
+
+    public List<EmailMessage> To(string address) => _sent.Where(m => m.To == address).ToList();
+
+    /// <summary>The token in the link of the last email to this address.</summary>
+    public string Token(string address) => To(address)[^1].Text.Split("#token=")[1].Split('\n')[0].Trim();
 }
 
 /// <summary>Plays the scanned websites and remembers every request it got.</summary>

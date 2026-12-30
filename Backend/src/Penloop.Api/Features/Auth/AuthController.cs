@@ -32,6 +32,21 @@ public sealed class AuthController(AuthService auth, IWebHostEnvironment environ
     public async Task<ActionResult<ApiResponse<AuthResponse>>> Refresh(RefreshRequest? request, CancellationToken ct) =>
         Ok(Respond(await auth.RefreshAsync(request?.RefreshToken ?? Request.Cookies[RefreshCookie], ct)));
 
+    /// <summary>The answer is the same when the email has no account.</summary>
+    [HttpPost("forgot-password")]
+    public async Task<ActionResult<ApiResponse<object>>> ForgotPassword(ForgotPasswordRequest request, CancellationToken ct)
+    {
+        await auth.ForgotPasswordAsync(request.Email, ct);
+        return Ok(ApiResponse.Done("If this email has an account, a link to choose a new password is on its way."));
+    }
+
+    [HttpPost("reset-password")]
+    public async Task<ActionResult<ApiResponse<object>>> ResetPassword(ResetPasswordRequest request, CancellationToken ct)
+    {
+        await auth.ResetPasswordAsync(request, ct);
+        return Ok(ApiResponse.Done("Your password was changed. Sign in with the new one."));
+    }
+
     [HttpPost("logout")]
     public async Task<ActionResult<ApiResponse<object>>> Logout(RefreshRequest? request, CancellationToken ct)
     {
@@ -54,7 +69,7 @@ public sealed class AuthController(AuthService auth, IWebHostEnvironment environ
         var user = signedIn.User;
         return ApiResponse.Ok(new AuthResponse(
             false, signedIn.AccessToken, signedIn.AccessTokenExpiresAt, isMobile ? signedIn.RefreshToken : null,
-            new AuthUser(user.Id, user.FullName, user.Email, user.Role, user.OrganizationId, user.Organization!.Name)));
+            new AuthUser(user.Id, user.FullName, user.Email, user.Role, user.OrganizationId, user.Organization!.Name, user.IsExpert)));
     }
 
     private CookieOptions CookieOptions(DateTime? expires) => new()

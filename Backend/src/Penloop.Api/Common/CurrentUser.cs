@@ -25,4 +25,7 @@ public static class Roles
 
     /// <summary>Start and stop scans, ask for a re-test or an expert.</summary>
     public const string Testers = $"{Managers},{nameof(UserRole.SecurityEngineer)}";
+
+    /// <summary>PenLoop's own experts. Not a role in an organization: it comes from users.is_expert.</summary>
+    public const string Expert = "Expert";
 }

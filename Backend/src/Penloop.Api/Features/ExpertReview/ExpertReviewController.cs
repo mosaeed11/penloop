@@ -17,4 +17,13 @@ public sealed class ExpertReviewController(ExpertReviewService reviews) : Contro
     [HttpGet("expert-reviews")]
     public async Task<ActionResult<ApiResponse<IReadOnlyList<ExpertReviewResponse>>>> List(CancellationToken ct) =>
         Ok(ApiResponse.Ok(await reviews.ListAsync(ct)));
+
+    [HttpGet("expert-reviews/{id:guid}")]
+    public async Task<ActionResult<ApiResponse<ExpertReviewDetails>>> Get(Guid id, CancellationToken ct) =>
+        Ok(ApiResponse.Ok(await reviews.GetAsync(id, ct)));
+
+    [HttpPost("expert-reviews/{id:guid}/messages")]
+    [Authorize(Roles = Roles.Testers)]
+    public async Task<ActionResult<ApiResponse<ExpertReviewDetails>>> Write(Guid id, ReviewMessageRequest request, CancellationToken ct) =>
+        StatusCode(StatusCodes.Status201Created, ApiResponse.Ok(await reviews.WriteAsync(id, request.Body, ct)));
 }

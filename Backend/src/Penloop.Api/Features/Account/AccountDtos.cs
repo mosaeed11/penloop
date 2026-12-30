@@ -35,6 +35,3 @@ public sealed record MemberResponse(Guid Id, string FullName, string Email, User
 public sealed record InvitationResponse(Guid Id, string Email, UserRole Role, DateTime ExpiresAt);
 
 public sealed record MembersResponse(IReadOnlyList<MemberResponse> Members, IReadOnlyList<InvitationResponse> PendingInvitations);
-
-/// <param name="Token">Shown once. The API sends no email yet, so whoever invites passes on the link that carries it.</param>
-public sealed record InvitationCreatedResponse(InvitationResponse Invitation, string Token);

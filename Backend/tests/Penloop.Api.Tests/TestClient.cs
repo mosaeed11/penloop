@@ -37,11 +37,11 @@ public sealed class TestClient(ApiFactory api, HttpClient http)
     public async Task<TestClient> InviteAsync(string role)
     {
         var email = NewEmail();
-        var invited = await SendAsync(HttpMethod.Post, "organization/members/invite", new { email, role }, HttpStatusCode.Created);
+        await SendAsync(HttpMethod.Post, "organization/members/invite", new { email, role }, HttpStatusCode.Created);
         var member = Anonymous(Api);
         member.Email = email;
         member.UseToken(await member.SendAsync(HttpMethod.Post, "auth/accept-invitation",
-            new { token = invited.GetProperty("token").GetString(), fullName = "Karim Samy", password = Password }, HttpStatusCode.Created));
+            new { token = Api.Mail.Token(email), fullName = "Karim Samy", password = Password }, HttpStatusCode.Created));
         return member;
     }
 

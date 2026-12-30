@@ -3,12 +3,14 @@ using Penloop.Api.Common;
 using Penloop.Api.Features.Auth;
 using Penloop.Domain.Entities;
 using Penloop.Domain.Enums;
+using Penloop.Infrastructure.Email;
 using Penloop.Infrastructure.Persistence;
 using Penloop.Infrastructure.Security;
 
 namespace Penloop.Api.Features.Account;
 
-public sealed class OrganizationService(PenloopDbContext db, CurrentUser user, TimeProvider clock)
+public sealed class OrganizationService(
+    PenloopDbContext db, CurrentUser user, IEmailSender email, EmailMessages messages, TimeProvider clock)
 {
     private static readonly TimeSpan InvitationLifetime = TimeSpan.FromDays(7);
 
@@ -29,11 +31,12 @@ public sealed class OrganizationService(PenloopDbContext db, CurrentUser user, T
         return new MembersResponse(members, invitations);
     }
 
-    public async Task<InvitationCreatedResponse> InviteAsync(InviteMemberRequest request, CancellationToken ct)
+    /// <summary>The token goes only to the invited address, so accepting it proves who owns that address.</summary>
+    public async Task<InvitationResponse> InviteAsync(InviteMemberRequest request, CancellationToken ct)
     {
         EnsureCanGive(request.Role);
-        var email = AuthService.NormalizeEmail(request.Email);
-        if (await db.Users.AnyAsync(u => u.Email == email, ct))
+        var address = AuthService.NormalizeEmail(request.Email);
+        if (await db.Users.AnyAsync(u => u.Email == address, ct))
         {
             throw ApiException.Conflict("This email already has a PenLoop account.");
         }
@@ -41,14 +44,14 @@ public sealed class OrganizationService(PenloopDbContext db, CurrentUser user, T
         // A new invitation replaces the old one, so an old link stops working.
         var organizationId = user.OrganizationId;
         await db.OrganizationInvitations
-            .Where(i => i.OrganizationId == organizationId && i.Email == email && i.Status == InvitationStatus.Pending)
+            .Where(i => i.OrganizationId == organizationId && i.Email == address && i.Status == InvitationStatus.Pending)
             .ExecuteUpdateAsync(s => s.SetProperty(i => i.Status, InvitationStatus.Expired), ct);
 
         var token = SecretHasher.NewToken();
         var invitation = new OrganizationInvitation
         {
             OrganizationId = organizationId,
-            Email = email,
+            Email = address,
             Role = request.Role,
             Token = SecretHasher.Hash(token),
             ExpiresAt = Now + InvitationLifetime,
@@ -56,7 +59,10 @@ public sealed class OrganizationService(PenloopDbContext db, CurrentUser user, T
         };
         db.OrganizationInvitations.Add(invitation);
         await db.SaveChangesAsync(ct);
-        return new InvitationCreatedResponse(new InvitationResponse(invitation.Id, email, invitation.Role, invitation.ExpiresAt), token);
+
+        var organization = await db.Organizations.Where(o => o.Id == organizationId).Select(o => o.Name).SingleAsync(ct);
+        email.Send(messages.Invitation(address, organization, token));
+        return new InvitationResponse(invitation.Id, address, invitation.Role, invitation.ExpiresAt);
     }
 
     public async Task CancelInvitationAsync(Guid id, CancellationToken ct)

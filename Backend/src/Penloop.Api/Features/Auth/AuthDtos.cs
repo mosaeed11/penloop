@@ -23,6 +23,12 @@ public sealed record AcceptInvitationRequest(
     [Required, StringLength(150)] string FullName,
     [Required, StringLength(128, MinimumLength = 12, ErrorMessage = "Use a password of at least 12 characters.")] string Password);
 
+public sealed record ForgotPasswordRequest([Required, EmailAddress, StringLength(255)] string Email);
+
+public sealed record ResetPasswordRequest(
+    [Required, StringLength(200)] string Token,
+    [Required, StringLength(128, MinimumLength = 12, ErrorMessage = "Use a password of at least 12 characters.")] string Password);
+
 /// <summary>
 /// When TwoFactorRequired is true there are no tokens yet: send the same login again with TwoFactorCode.
 /// RefreshToken is filled only for the mobile app (header "X-Client: mobile"); a browser gets it as an HttpOnly cookie.
@@ -30,4 +36,4 @@ public sealed record AcceptInvitationRequest(
 public sealed record AuthResponse(
     bool TwoFactorRequired, string? AccessToken = null, DateTime? AccessTokenExpiresAt = null, string? RefreshToken = null, AuthUser? User = null);
 
-public sealed record AuthUser(Guid Id, string FullName, string Email, UserRole Role, Guid OrganizationId, string OrganizationName);
+public sealed record AuthUser(Guid Id, string FullName, string Email, UserRole Role, Guid OrganizationId, string OrganizationName, bool IsExpert);
