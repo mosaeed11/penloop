@@ -60,6 +60,61 @@ public class ScanTests(ApiFactory api)
         Assert.Empty(api.Web.PathsOf("other.example.org"));
     }
 
+    [Theory]
+    [InlineData("aggressive", true)]
+    [InlineData("standard", false)]
+    public async Task Parameters_are_tried_only_when_the_client_chose_it(string level, bool tried)
+    {
+        const string sql = "SQL injection in the \"id\" parameter";
+        const string xss = "Cross-site scripting (XSS) in the \"q\" parameter";
+        var domain = TestClient.NewDomain();
+        var isFixed = false;
+        var queries = new List<string>();
+        api.Web.Sites[domain] = request =>
+        {
+            var url = request.RequestUri!;
+            if (url.Query.Length > 0)
+            {
+                queries.Add(Uri.UnescapeDataString(url.PathAndQuery));
+            }
+            var query = Microsoft.AspNetCore.WebUtilities.QueryHelpers.ParseQuery(url.Query);
+            return (url.Scheme, url.AbsolutePath) switch
+            {
+                ("https", "/") => FakeWeb.Html("""
+                    <a href="/item?id=5&amp;lang=en">item</a> <a href="/cart?add=7">add</a> <a href="/billing?id=1">x</a> <a href="/news?delete=1">x</a>
+                    <form action="/search"><input name="q" value="shoes"><button>Go</button></form>
+                    <form action="/profile" method="post"><input name="name"></form>
+                    <form action="/enter"><input name="user"><input type="password" name="pass"></form>
+                    """, FakeWeb.SafeHeaders),
+                (_, "/item") when !isFixed && query.GetValueOrDefault("id").ToString().Contains('\'') => new HttpResponseMessage(HttpStatusCode.InternalServerError)
+                {
+                    Content = new StringContent("You have an error in your SQL syntax near 'secret_table'")
+                },
+                (_, "/item") => FakeWeb.Html("item"),
+                (_, "/search") => FakeWeb.Html("Results for " + (isFixed ? WebUtility.HtmlEncode(query.GetValueOrDefault("q")) : query.GetValueOrDefault("q"))),
+                _ => FakeWeb.Safe(request)
+            };
+        };
+
+        var owner = await TestClient.OwnerAsync(api);
+        var website = await owner.ReadyWebsiteAsync(domain, excluded: ["/billing/*"], level: level);
+        var found = await owner.GetAsync($"scans/{await owner.ScanAsync(website)}/findings");
+        if (!tried)
+        {
+            Assert.Empty(found.EnumerateArray());
+            Assert.Empty(queries);
+            return;
+        }
+
+        Assert.Equal([sql, xss], found.EnumerateArray().Select(f => f.GetProperty("title").GetString()));
+        Assert.Equal($"https://{domain}/item?id", found[0].GetProperty("affectedAsset").GetString());
+        Assert.DoesNotContain("secret_table", (await owner.GetAsync($"findings/{found[0].GetProperty("id").GetGuid()}")).ToString());
+        Assert.All(queries, q => Assert.True(q.StartsWith("/item?") || q.StartsWith("/search?"), q));
+
+        isFixed = true;
+        Assert.All(States(await owner.GetAsync($"scans/{await owner.ScanAsync(website)}/findings")).Values, state => Assert.Equal("verified_clean", state));
+    }
+
     [Fact]
     public async Task A_problem_is_fixed_comes_back_and_the_comparison_shows_it()
     {

@@ -1,6 +1,7 @@
 using System.Net;
 using System.Text;
 using System.Text.RegularExpressions;
+using Microsoft.AspNetCore.WebUtilities;
 using Penloop.Domain.Entities;
 using Penloop.Domain.Enums;
 using Penloop.Domain.Rules;
@@ -20,9 +21,10 @@ public interface IScanEngine
 public sealed class ScanStoppedException(string message) : Exception(message);
 
 /// <summary>
-/// Safe checks only: it sends plain GET requests, never a form, a login or an attack payload.
+/// It sends GET requests only, never a POST or a login, and nothing that changes data.
 /// Passive reads what the pages already answer. Standard also asks for files that should not be public and
-/// checks CORS. Aggressive does the same on more pages and faster.
+/// checks CORS. Aggressive reads more pages, faster, and tries the parameters it finds in links and search
+/// forms: one quote for SQL injection and one harmless marker for XSS.
 /// </summary>
 public sealed partial class WebScanEngine(IHttpClientFactory clients) : IScanEngine
 {
@@ -30,6 +32,8 @@ public sealed partial class WebScanEngine(IHttpClientFactory clients) : IScanEng
 
     private const int MaxBodyBytes = 512 * 1024;
     private const int MaxServerErrors = 5;
+    private const int MaxParameters = 40;
+    private const int MaxAssetLength = 500;
 
     public async Task<ScanOutput> RunAsync(ScanTarget target, Func<int, Task> reportProgress, CancellationToken ct)
     {
@@ -50,6 +54,7 @@ public sealed partial class WebScanEngine(IHttpClientFactory clients) : IScanEng
 
         private readonly Queue<Uri> _queue = new();
         private readonly HashSet<string> _queued = new(StringComparer.Ordinal);
+        private readonly Dictionary<string, Parameter> _parameters = new(StringComparer.Ordinal);
         private readonly HashSet<string> _hosts = new(StringComparer.OrdinalIgnoreCase);
         private int _serverErrors;
 
@@ -99,6 +104,11 @@ public sealed partial class WebScanEngine(IHttpClientFactory clients) : IScanEng
                 foreach (var link in page.Links)
                 {
                     Enqueue(link);
+                    CollectParameters(link, foundOnPage: true);
+                }
+                foreach (var form in page.SearchForms)
+                {
+                    CollectParameters(form, foundOnPage: true);
                 }
 
                 CheckCookies(page);
@@ -122,7 +132,48 @@ public sealed partial class WebScanEngine(IHttpClientFactory clients) : IScanEng
                 throw new ScanStoppedException("No page in the scope could be opened, so nothing was tested.");
             }
 
-            await reportProgress(90);
+            foreach (var asset in target.KnownAssets)
+            {
+                // a parameter that had a problem last time, if no page links to it any more
+                if (asset.Contains('?') && Uri.TryCreate(asset, UriKind.Absolute, out var url))
+                {
+                    CollectParameters(url, foundOnPage: false);
+                }
+            }
+            var done = 0;
+            foreach (var (asset, parameter) in _parameters)
+            {
+                await reportProgress(80 + 15 * done++ / _parameters.Count);
+                await CheckParameterAsync(asset, parameter, ct);
+            }
+
+            await reportProgress(95);
+        }
+
+        private void CollectParameters(Uri url, bool foundOnPage)
+        {
+            if (target.Level != TestLevel.Aggressive || url.Query.Length < 2)
+            {
+                return;
+            }
+
+            var page = new UriBuilder(url) { Query = "", Fragment = "" }.Uri;
+            var whole = Uri.UnescapeDataString(url.PathAndQuery);
+            if (page.Scheme != "https" || !target.Scope.Allows(page) || ChangesState().IsMatch(whole) || MayWrite().IsMatch(whole))
+            {
+                return;
+            }
+
+            var query = QueryHelpers.ParseQuery(url.Query).Select(p => new KeyValuePair<string, string>(p.Key, p.Value.ToString())).ToList();
+            foreach (var (name, _) in query)
+            {
+                // "https://app.acme.com/search?q" is the name of one parameter in the report, without its value
+                var asset = $"{page.AbsoluteUri}?{Uri.EscapeDataString(name)}";
+                if (name.Length > 0 && asset.Length <= MaxAssetLength && _parameters.Count < MaxParameters)
+                {
+                    _parameters.TryAdd(asset, new Parameter(page, name, query, foundOnPage));
+                }
+            }
         }
 
         private void Enqueue(Uri url)
@@ -270,6 +321,52 @@ public sealed partial class WebScanEngine(IHttpClientFactory clients) : IScanEng
             }
         }
 
+        /// <summary>
+        /// Compares the normal answer with the answer to a changed value. A database error or raw HTML that only
+        /// shows up in the second one comes from our value.
+        /// </summary>
+        private async Task CheckParameterAsync(string asset, Parameter parameter, CancellationToken ct)
+        {
+            var normal = await GetAsync(parameter.With(null), null, ct);
+            if (normal is { Status: 404 or 410 })
+            {
+                Tested.Add(asset); // the page is gone, and the problem with it
+                return;
+            }
+            if (normal is null or { Status: >= 400 })
+            {
+                return;
+            }
+
+            var value = parameter.Query.First(p => p.Key == parameter.Name).Value;
+            var request = $"GET {parameter.Page.AbsolutePath}?{Uri.EscapeDataString(parameter.Name)}=";
+
+            var quoted = await GetAsync(parameter.With(value + "'"), null, ct, isProbe: true);
+            var error = quoted is null || SqlError().IsMatch(normal.Body) ? null : SqlError().Match(quoted.Body);
+            if (error is { Success: true })
+            {
+                Add(Severity.Critical, $"SQL injection in the \"{parameter.Name}\" parameter", asset,
+                    $"{request}[value]' HTTP/1.1\nHost: {parameter.Page.Host}\n\nHTTP {quoted!.Status}\nDatabase error in the page: {error.Value}",
+                    "The value goes into a database query as it is. An attacker can read or change the data of the application.",
+                    "Send the value to the database as a query parameter (prepared statement), never by joining strings. Show a general error page instead of the database error.");
+            }
+
+            var marker = $"plp{Guid.NewGuid().ToString("N")[..8]}<\"'>";
+            var marked = await GetAsync(parameter.With(marker), null, ct, isProbe: true);
+            if (marked is { IsHtml: true } && marked.Body.Contains(marker, StringComparison.Ordinal))
+            {
+                Add(Severity.High, $"Cross-site scripting (XSS) in the \"{parameter.Name}\" parameter", asset,
+                    $"{request}{marker} HTTP/1.1\nHost: {parameter.Page.Host}\n\nHTTP {marked.Status}\nIn the page, not encoded: {marker}",
+                    "The page repeats the value as HTML. A link made by an attacker can run a script in the browser of a signed-in user.",
+                    "Encode the value for the place it is written to. Most template engines do it by default, so look for the spot that turns it off.");
+            }
+
+            if (quoted is not null && marked is not null && parameter.FoundOnPage)
+            {
+                Tested.Add(asset);
+            }
+        }
+
         private async Task<Page?> GetFileAsync(Uri url, CancellationToken ct)
         {
             if (!target.Scope.Allows(url))
@@ -288,7 +385,7 @@ public sealed partial class WebScanEngine(IHttpClientFactory clients) : IScanEng
         private void Add(Severity severity, string title, string asset, string evidence, string impact, string fix)
         {
             title = title.Length > 255 ? title[..255] : title;
-            asset = asset.Length > 500 ? asset[..500] : asset;
+            asset = asset.Length > MaxAssetLength ? asset[..MaxAssetLength] : asset;
             if (Findings.All(f => f.Key != (title, asset)))
             {
                 Findings.Add(new Finding
@@ -306,7 +403,8 @@ public sealed partial class WebScanEngine(IHttpClientFactory clients) : IScanEng
         // ---- requests ----
 
         /// <summary>Every request goes through here: the scope is checked again and the speed limit applied.</summary>
-        private async Task<Page?> GetAsync(Uri url, string? origin, CancellationToken ct)
+        /// <param name="isProbe">A server error is then an answer to our value, not a sign that the site is in trouble.</param>
+        private async Task<Page?> GetAsync(Uri url, string? origin, CancellationToken ct, bool isProbe = false)
         {
             if (!target.Scope.Allows(url))
             {
@@ -332,6 +430,10 @@ public sealed partial class WebScanEngine(IHttpClientFactory clients) : IScanEng
                 return null; // no answer from this page
             }
 
+            if (isProbe)
+            {
+                return page;
+            }
             _serverErrors = page.Status >= 500 ? _serverErrors + 1 : 0;
             if (_serverErrors >= MaxServerErrors)
             {
@@ -341,6 +443,13 @@ public sealed partial class WebScanEngine(IHttpClientFactory clients) : IScanEng
         }
 
         private static string WholeHost(Uri url) => $"https://{url.Host}/*";
+    }
+
+    private sealed record Parameter(Uri Page, string Name, IReadOnlyList<KeyValuePair<string, string>> Query, bool FoundOnPage)
+    {
+        /// <summary>The address with this parameter changed and the others as the page had them.</summary>
+        public Uri With(string? value) => new(QueryHelpers.AddQueryString(Page.AbsoluteUri, Query.Select(p =>
+            new KeyValuePair<string, string?>(p.Key, p.Key == Name && value is not null ? value : p.Value))));
     }
 
     private sealed record Page(Uri Url, int Status, Dictionary<string, string> Headers, IReadOnlyList<string> Cookies, string Body)
@@ -353,7 +462,7 @@ public sealed partial class WebScanEngine(IHttpClientFactory clients) : IScanEng
         {
             get
             {
-                var links = IsHtml ? Href().Matches(Body).Select(m => WebUtility.HtmlDecode(m.Groups[1].Value)) : [];
+                var links = IsHtml ? Matches(Href(), Body).Select(m => WebUtility.HtmlDecode(m.Groups[1].Value)) : [];
                 foreach (var link in Header("Location") is { } location ? links.Prepend(location) : links)
                 {
                     if (Uri.TryCreate(Url, link, out var url))
@@ -362,6 +471,54 @@ public sealed partial class WebScanEngine(IHttpClientFactory clients) : IScanEng
                     }
                 }
             }
+        }
+
+        /// <summary>GET forms as links, with the values they start with. A form with a password is a login and is left alone.</summary>
+        public IEnumerable<Uri> SearchForms
+        {
+            get
+            {
+                foreach (var form in IsHtml ? Matches(Form(), Body) : [])
+                {
+                    var (tag, content) = (form.Groups[1].Value, form.Groups[2].Value);
+                    var inputs = Matches(Input(), content).Select(m => m.Value).ToList();
+                    if (Attribute(tag, "method") is { } method && !method.Equals("get", StringComparison.OrdinalIgnoreCase)
+                        || inputs.Any(i => Attribute(i, "type")?.ToLowerInvariant() is "password" or "file"))
+                    {
+                        continue;
+                    }
+
+                    var query = inputs.Where(i => Attribute(i, "name") is { Length: > 0 })
+                        .Select(i => new KeyValuePair<string, string?>(Attribute(i, "name")!, Attribute(i, "value") ?? ""));
+                    if (Uri.TryCreate(Url, Attribute(tag, "action") ?? "", out var action))
+                    {
+                        yield return new Uri(QueryHelpers.AddQueryString(action.AbsoluteUri, query));
+                    }
+                }
+            }
+        }
+
+        /// <summary>A page that is built to make a regex slow gives fewer links. It doesn't stop the scan.</summary>
+        private static List<Match> Matches(Regex regex, string text)
+        {
+            var found = new List<Match>();
+            try
+            {
+                foreach (Match match in regex.Matches(text))
+                {
+                    found.Add(match);
+                }
+            }
+            catch (RegexMatchTimeoutException)
+            {
+            }
+            return found;
+        }
+
+        private static string? Attribute(string tag, string name)
+        {
+            var match = Regex.Match(tag, $@"\s{name}\s*=\s*(?:""([^""]*)""|'([^']*)'|([^\s>""']+))", RegexOptions.IgnoreCase, TimeSpan.FromSeconds(2));
+            return match.Success ? WebUtility.HtmlDecode(match.Groups[1].Value + match.Groups[2].Value + match.Groups[3].Value) : null;
         }
 
         public string Evidence(params string[] lines) =>
@@ -386,6 +543,20 @@ public sealed partial class WebScanEngine(IHttpClientFactory clients) : IScanEng
     // A crawler must not follow a link that does something.
     [GeneratedRegex(@"log-?out|sign-?out|delete|remove|unsubscribe|cancel", RegexOptions.IgnoreCase)]
     private static partial Regex ChangesState();
+
+    // And it must not try values on something that may save them, even with GET.
+    [GeneratedRegex(@"(?<![a-z])(add|approve|book|buy|checkout|confirm|create|edit|order|pay|publish|save|send|submit|subscribe|update|vote)(?![a-z])", RegexOptions.IgnoreCase)]
+    private static partial Regex MayWrite();
+
+    [GeneratedRegex(@"<form\b([^>]*)>(.*?)</form>", RegexOptions.IgnoreCase | RegexOptions.Singleline, matchTimeoutMilliseconds: 2000)]
+    private static partial Regex Form();
+
+    [GeneratedRegex(@"<(?:input|select|textarea)\b[^>]*>", RegexOptions.IgnoreCase, matchTimeoutMilliseconds: 2000)]
+    private static partial Regex Input();
+
+    // the first words of the errors of MySQL, PostgreSQL, SQL Server, Oracle and SQLite
+    [GeneratedRegex(@"You have an error in your SQL syntax|unterminated quoted string at or near|syntax error at or near|Unclosed quotation mark after the character string|Incorrect syntax near|ORA-01756|ORA-00933|SQLITE_ERROR|SQLSTATE\[\w+\]|unrecognized token: ", RegexOptions.IgnoreCase, matchTimeoutMilliseconds: 2000)]
+    private static partial Regex SqlError();
 
     [GeneratedRegex(@"<a\s[^>]*?href\s*=\s*[""']([^""'#][^""']*)[""']", RegexOptions.IgnoreCase, matchTimeoutMilliseconds: 2000)]
     private static partial Regex Href();
