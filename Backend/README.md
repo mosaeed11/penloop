@@ -11,7 +11,7 @@ Backend/
 │   │   ├── Common/              اللي كل الـ features بتستخدمه (ApiResponse والأخطاء والصلاحيات)
 │   │   └── Features/<Name>/     Controller + Service + DTOs
 │   ├── Penloop.Domain/          الكيانات والـ enums وقواعد الشغل، من غير داتابيز ولا HTTP
-│   └── Penloop.Infrastructure/  الداتابيز والـ JWT والـ 2FA والـ DNS والفحص والتقارير
+│   └── Penloop.Infrastructure/  الداتابيز والـ JWT والـ 2FA والإيميلات والـ DNS والفحص والتقارير
 └── tests/Penloop.Api.Tests/
 ```
 
@@ -41,6 +41,8 @@ Backend/
 
 3. افتح <http://localhost:5080/swagger>.
 
+الإيميلات وقت التطوير مش بتتبعت، كل إيميل بيتكتب ملف في `src/Penloop.Api/App_Data/mail`، ومنه تاخد لينك الدعوة أو تغيير كلمة السر.
+
 الاختبارات محتاجة Docker شغال، وبتعمل MySQL مؤقتة لوحدها:
 
 ```powershell
@@ -67,6 +69,22 @@ dotnet test
 - كل refresh token بيشتغل مرة واحدة، فاحفظ الجديد اللي بيرجع.
 - لو `twoFactorRequired` رجعت `true`، ابعت نفس طلب الـ login تاني ومعاه `twoFactorCode`.
 
+## الإيميلات
+
+على السيرفر لازم القيم دي، ومن غيرها الـ API مش هيشتغل:
+
+| القيمة | مثال |
+|---|---|
+| `Email:Host` و`Email:Port` | `smtp.example.com` و`587` |
+| `Email:User` و`Email:Password` | بيانات الـ SMTP (سرية) |
+| `Email:From` | `PenLoop <no-reply@example.com>` |
+| `Email:WebsiteUrl` | عنوان الـ Website |
+
+اللينكات اللي جوه الإيميلات محتاجة صفحتين في الـ Website. الرمز بييجي بعد `#token=`:
+
+- `/reset-password` تبعت `POST /auth/reset-password` بـ `{ token, password }`.
+- `/accept-invitation` تبعت `POST /auth/accept-invitation` بـ `{ token, fullName, password }`.
+
 ## الصلاحيات
 
 | الدور | يقدر يعمل إيه |
@@ -76,6 +94,16 @@ dotnet test
 | `security_engineer` | يبدأ ويلغي الفحص، ويطلب re-test أو خبير |
 | `viewer` | قراءة بس |
 
+### الخبير
+
+الخبير حساب عادي بيتعلّم عليه من الداتابيز، ومفيش مسار يقدر يعمل كده:
+
+```sql
+UPDATE users SET is_expert = TRUE WHERE email = 'expert@example.com';
+```
+
+بيشوف كل طلبات المراجعة وتقرير الفحص اللي عليه طلب بس. باقي بيانات العملاء مقفولة عليه. `isExpert` بترجع مع بيانات المستخدم في الـ login.
+
 ## مسارات زيادة عن `ARCHITECTURE.md`
 
 كل المسارات اللي في الاتفاق موجودة. دول اتضافوا عشان الشاشات محتاجاهم:
@@ -83,6 +111,10 @@ dotnet test
 | المسار | ليه |
 |---|---|
 | `POST /auth/accept-invitation` | اللي اتعزم يعمل حسابه |
+| `POST /auth/forgot-password` و`/auth/reset-password` | "Forgot password?" |
+| `GET /expert-reviews/{id}` و`POST /expert-reviews/{id}/messages` | متابعة الطلب والرسايل مع الخبير |
+| `GET /expert/reviews` و`GET /expert/reviews/{id}` | الطلبات عند الخبير، ومعاها التقرير والرسايل |
+| `POST /expert/reviews/{id}/take` و`/messages` و`/complete` | الخبير يستلم الطلب، ويرد، ويقفله بالنتيجة |
 | `DELETE /websites/{id}` | مسح موقع |
 | `DELETE /websites/{id}/schedule` | إيقاف الفحص المتكرر |
 | `POST /account/2fa/confirm` و`/disable` | تأكيد الـ 2FA وقفله |
@@ -92,30 +124,31 @@ dotnet test
 
 ## التعديلات على `schema.sql`
 
-الجداول التسعة زي ما هي، واتضاف عليها:
+الجداول التسعة موجودة زي ما هي، واتضاف عليها جدول `expert_review_messages` والأعمدة دي:
 
 | المكان | الإضافة |
 |---|---|
-| `users` | `two_factor_last_step` و`two_factor_recovery_codes` |
+| `users` | `two_factor_last_step` و`two_factor_recovery_codes` و`password_reset_token` و`password_reset_expires_at` و`is_expert` |
 | `user_sessions` و`organization_invitations` | العمود فيه SHA-256 للرمز، مش الرمز نفسه |
 | `websites` | `scan_cadence` و`next_scan_at` للفحص المتكرر، ومنع تكرار نفس الدومين في المؤسسة |
 | `security_scans` | `failure_reason`، ومنع فحصين مع بعض على نفس الموقع |
-| `expert_reviews` | `requested_by` بيبقى NULL لما العضو يخرج، بدل ما الطلب يتمسح |
+| `expert_reviews` | `assigned_to` للخبير، و`requested_by` بيبقى NULL لما العضو يخرج، بدل ما الطلب يتمسح |
 
 ## الفحص
 
 `ScanEngineWorker` بياخد الفحوصات من الداتابيز واحد واحد، و`WebScanEngine` بينفذها. قبل أي طلب بيتأكد إن الدومين متحقق منه، والتصريح ساري، والرابط جوه النطاق ومش في الاستثناءات.
 
-الفحص بيبعت طلبات GET عادية بس، وبيدور على:
+الفحص بيبعت طلبات GET بس، وبيدور على:
 
 - الـ security headers الناقصة، وخصائص الـ cookies، وظهور إصدار السيرفر.
 - الموقع اللي بيرد على http من غير تحويل.
 - في `standard` و`aggressive`: ملفات `/.env` و`/.git` المكشوفة، وإعدادات CORS.
+- في `aggressive` بس: SQL injection و XSS في الـ parameters اللي في اللينكات وفورمات البحث. بيبعت علامة `'` واحدة وعلامة نص مالهاش ضرر، ويقارن الرد بالرد العادي.
 
-`aggressive` بيعمل نفس فحوصات `standard` على صفحات أكتر وأسرع. مفيش فحص بـ payloads (زي SQL injection أو XSS) لسه.
+الفحص مش بيبعت POST، ومش بيدخل على صفحات تسجيل الدخول، وبيسيب أي لينك فيه كلمة زي delete أو checkout أو save. ولو الموقع رد بخمس أخطاء سيرفر ورا بعض، بيقف.
+
+اللي مش بيكشفه: SQL injection اللي مش بيظهر معاه خطأ، والـ XSS المتخزن، والصفحات اللي ورا تسجيل دخول.
 
 ## لسه ماتعملش
 
-- **الدفع:** `POST /billing/subscribe` بيغير الباقة من غير ما ياخد فلوس. لازم يتربط ببوابة دفع قبل الإطلاق.
-- **الإيميلات:** رمز الدعوة بيرجع في الرد للي عزم، ومفيش "نسيت كلمة السر".
-- **شاشة الخبير:** العميل بيبعت الطلب ويتابعه، ومفيش مسار للخبير نفسه يرد منه.
+- **الدفع:** `POST /billing/subscribe` بيغير الباقة من غير ما ياخد فلوس. محتاج حساب على بوابة دفع، ولازم يتعمل قبل الإطلاق.
