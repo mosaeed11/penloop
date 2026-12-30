@@ -110,6 +110,29 @@ public class AuthTests(ApiFactory api)
     }
 
     [Fact]
+    public async Task A_script_cannot_get_the_cookie_token_by_acting_as_the_mobile_app()
+    {
+        var owner = await TestClient.OwnerAsync(api);
+        owner.Http.DefaultRequestHeaders.Add("X-Client", "mobile");
+        var answer = await owner.SendAsync(HttpMethod.Post, "auth/refresh"); // no body, so the token came from the cookie
+        Assert.Equal(JsonValueKind.Null, answer.GetProperty("refreshToken").ValueKind);
+        await owner.SendAsync(HttpMethod.Post, "auth/refresh"); // and the cookie was renewed
+    }
+
+    [Fact]
+    public async Task An_email_that_only_looks_the_same_is_another_email()
+    {
+        var owner = await TestClient.OwnerAsync(api);
+        var lookalike = owner.Email.Replace("example", "exämple");
+        var client = TestClient.Anonymous(api);
+
+        await client.SendAsync(HttpMethod.Post, "auth/forgot-password", new { email = lookalike });
+        Assert.Empty(api.Mail.To(lookalike));
+        Assert.Empty(api.Mail.To(owner.Email));
+        await client.RefusedAsync(HttpStatusCode.Unauthorized, HttpMethod.Post, "auth/login", Login(lookalike));
+    }
+
+    [Fact]
     public async Task Two_factor_from_setup_to_off()
     {
         var owner = await TestClient.OwnerAsync(api);

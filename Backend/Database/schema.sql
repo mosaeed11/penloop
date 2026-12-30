@@ -24,7 +24,8 @@ CREATE TABLE users (
     id              CHAR(36) PRIMARY KEY,
     organization_id CHAR(36) NOT NULL,
     full_name       VARCHAR(150) NOT NULL,
-    email           VARCHAR(255) NOT NULL UNIQUE,
+    -- utf8mb4_bin: المقارنة العادية بتعتبر a و ä نفس الحرف، ودول إيميلين مختلفين
+    email           VARCHAR(255) COLLATE utf8mb4_bin NOT NULL UNIQUE,
     password_hash   VARCHAR(255) NOT NULL,
     role            ENUM('owner', 'admin', 'security_engineer', 'viewer') NOT NULL DEFAULT 'owner',
     two_factor_enabled BOOLEAN NOT NULL DEFAULT FALSE,
@@ -55,7 +56,7 @@ CREATE TABLE user_sessions (
 CREATE TABLE organization_invitations (
     id              CHAR(36) PRIMARY KEY,
     organization_id CHAR(36) NOT NULL,
-    email           VARCHAR(255) NOT NULL,
+    email           VARCHAR(255) COLLATE utf8mb4_bin NOT NULL,
     role            ENUM('admin', 'security_engineer', 'viewer') NOT NULL DEFAULT 'viewer',
     token           VARCHAR(255) NOT NULL UNIQUE, -- SHA-256 للرمز، وليس الرمز نفسه
     status          ENUM('pending', 'accepted', 'expired') NOT NULL DEFAULT 'pending',

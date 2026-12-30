@@ -10,7 +10,8 @@ using Penloop.Infrastructure.Security;
 namespace Penloop.Api.Features.Account;
 
 public sealed class OrganizationService(
-    PenloopDbContext db, CurrentUser user, IEmailSender email, EmailMessages messages, TimeProvider clock)
+    PenloopDbContext db, CurrentUser user, IEmailSender email, EmailMessages messages, TimeProvider clock,
+    ILogger<OrganizationService> logger)
 {
     private static readonly TimeSpan InvitationLifetime = TimeSpan.FromDays(7);
 
@@ -83,6 +84,7 @@ public sealed class OrganizationService(
         var member = await FindMemberAsync(memberId, ct);
         member.Role = role;
         await db.SaveChangesAsync(ct);
+        logger.LogInformation("User {UserId} changed the role of {MemberId} to {Role}", user.UserId, memberId, role);
     }
 
     /// <summary>Deletes the member's account and sessions. The scans and reviews of the organization stay.</summary>
@@ -90,6 +92,7 @@ public sealed class OrganizationService(
     {
         var member = await FindMemberAsync(memberId, ct);
         await db.Users.Where(u => u.Id == member.Id).ExecuteDeleteAsync(ct);
+        logger.LogInformation("User {UserId} removed member {MemberId}", user.UserId, memberId);
     }
 
     private async Task<User> FindMemberAsync(Guid id, CancellationToken ct)

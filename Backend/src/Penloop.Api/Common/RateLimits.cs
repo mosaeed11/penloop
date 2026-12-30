@@ -14,7 +14,6 @@ public static class RateLimits
     {
         var auth = config.GetValue("RateLimiting:AuthPerMinute", 20);
         var dns = config.GetValue("RateLimiting:DnsPerMinute", 10);
-
         var invitations = config.GetValue("RateLimiting:InvitationsPerMinute", 10);
 
         services.AddMemoryCache();

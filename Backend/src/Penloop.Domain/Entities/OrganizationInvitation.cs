@@ -9,7 +9,7 @@ public class OrganizationInvitation
     public required string Email { get; set; }
     public UserRole Role { get; set; } = UserRole.Viewer;
 
-    /// <summary>SHA-256 of the token. The token itself is shown once, to whoever sent the invitation.</summary>
+    /// <summary>SHA-256 of the token. The token itself is only in the email to the invited address.</summary>
     public required string Token { get; set; }
 
     public InvitationStatus Status { get; set; } = InvitationStatus.Pending;

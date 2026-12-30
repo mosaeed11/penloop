@@ -15,7 +15,7 @@ public sealed record Device(string? Name, string? IpAddress);
 
 public sealed class AuthService(
     PenloopDbContext db, JwtTokenService tokens, TwoFactorService twoFactor, IPasswordHasher<User> passwords, LoginGuard guard,
-    IEmailSender email, EmailMessages messages, TimeProvider clock)
+    IEmailSender email, EmailMessages messages, TimeProvider clock, ILogger<AuthService> logger)
 {
     private const string WrongLogin = "The email or password is not correct.";
 
@@ -41,9 +41,19 @@ public sealed class AuthService(
             .FirstOrDefaultAsync(i => i.Token == hash && i.Status == InvitationStatus.Pending && i.ExpiresAt > Now, ct)
             ?? throw ApiException.NotFound("This invitation");
 
-        invitation.Status = InvitationStatus.Accepted;
+        // It may be cancelled or used right now, so the status is checked again while changing it.
+        await using var transaction = await db.Database.BeginTransactionAsync(ct);
+        var accepted = await db.OrganizationInvitations.Where(i => i.Id == invitation.Id && i.Status == InvitationStatus.Pending)
+            .ExecuteUpdateAsync(s => s.SetProperty(i => i.Status, InvitationStatus.Accepted), ct);
+        if (accepted == 0)
+        {
+            throw ApiException.NotFound("This invitation");
+        }
+
         var user = NewUser(invitation.Organization!, request.FullName, invitation.Email, request.Password, invitation.Role);
-        return await SaveNewUserAsync(user, device, ct);
+        var signedIn = await SaveNewUserAsync(user, device, ct);
+        await transaction.CommitAsync(ct);
+        return signedIn;
     }
 
     /// <returns>Null when the password is right but a 2FA code is still needed.</returns>
@@ -57,6 +67,7 @@ public sealed class AuthService(
         if (user is null || check == PasswordVerificationResult.Failed)
         {
             guard.Failed(address);
+            logger.LogWarning("Failed sign-in for user {UserId} from {IpAddress}", user?.Id, device.IpAddress);
             throw ApiException.Unauthorized(WrongLogin);
         }
 
@@ -118,19 +129,25 @@ public sealed class AuthService(
     public async Task ForgotPasswordAsync(string emailAddress, CancellationToken ct)
     {
         var address = NormalizeEmail(emailAddress);
+        var user = await db.Users.AsNoTracking().FirstOrDefaultAsync(u => u.Email == address, ct);
+        if (user is null)
+        {
+            return;
+        }
+
         var token = SecretHasher.NewToken();
         var (hash, expiresAt) = (SecretHasher.Hash(token), Now + ResetLifetime);
 
         // At most one email every two minutes, so nobody can fill someone's inbox.
         var oldest = expiresAt.AddMinutes(-2);
         var changed = await db.Users
-            .Where(u => u.Email == address && (u.PasswordResetExpiresAt == null || u.PasswordResetExpiresAt < oldest))
+            .Where(u => u.Id == user.Id && (u.PasswordResetExpiresAt == null || u.PasswordResetExpiresAt < oldest))
             .ExecuteUpdateAsync(s => s
                 .SetProperty(u => u.PasswordResetToken, hash)
                 .SetProperty(u => u.PasswordResetExpiresAt, expiresAt), ct);
         if (changed == 1)
         {
-            email.Send(messages.ResetPassword(address, token));
+            email.Send(messages.ResetPassword(user.Email, token)); // the saved address, not the typed one
         }
     }
 
@@ -157,6 +174,7 @@ public sealed class AuthService(
         await db.UserSessions.Where(s => s.UserId == user.Id).ExecuteUpdateAsync(s => s.SetProperty(x => x.IsRevoked, true), ct);
         await transaction.CommitAsync(ct);
         guard.Succeeded(user.Email);
+        logger.LogInformation("Password of user {UserId} was reset", user.Id);
     }
 
     public static string NormalizeEmail(string email) => email.Trim().ToLowerInvariant();
@@ -179,6 +197,7 @@ public sealed class AuthService(
         }
 
         guard.Failed(user.Email);
+        logger.LogWarning("Wrong two-factor code for user {UserId}", user.Id);
         throw ApiException.Unauthorized("The code is not correct.");
     }
 

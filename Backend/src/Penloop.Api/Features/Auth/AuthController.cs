@@ -29,8 +29,16 @@ public sealed class AuthController(AuthService auth, IWebHostEnvironment environ
     }
 
     [HttpPost("refresh")]
-    public async Task<ActionResult<ApiResponse<AuthResponse>>> Refresh(RefreshRequest? request, CancellationToken ct) =>
-        Ok(Respond(await auth.RefreshAsync(request?.RefreshToken ?? Request.Cookies[RefreshCookie], ct)));
+    public async Task<ActionResult<ApiResponse<AuthResponse>>> Refresh(RefreshRequest? request, CancellationToken ct)
+    {
+        if (request?.RefreshToken is { } fromBody)
+        {
+            return Ok(Respond(await auth.RefreshAsync(fromBody, ct)));
+        }
+
+        // A token that came in the cookie goes back in the cookie, even if a script adds the mobile header.
+        return Ok(Respond(await auth.RefreshAsync(Request.Cookies[RefreshCookie], ct), cookieOnly: true));
+    }
 
     /// <summary>The answer is the same when the email has no account.</summary>
     [HttpPost("forgot-password")]
@@ -57,10 +65,10 @@ public sealed class AuthController(AuthService auth, IWebHostEnvironment environ
 
     private Device Device => new(Request.Headers.UserAgent.ToString(), HttpContext.Connection.RemoteIpAddress?.ToString());
 
-    private ApiResponse<AuthResponse> Respond(SignedIn signedIn)
+    private ApiResponse<AuthResponse> Respond(SignedIn signedIn, bool cookieOnly = false)
     {
         // A script in a browser must not be able to read the refresh token. The mobile app has no cookies, so it gets it in the body.
-        var isMobile = Request.Headers["X-Client"] == "mobile";
+        var isMobile = !cookieOnly && Request.Headers["X-Client"] == "mobile";
         if (!isMobile)
         {
             Response.Cookies.Append(RefreshCookie, signedIn.RefreshToken, CookieOptions(signedIn.RefreshTokenExpiresAt));

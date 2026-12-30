@@ -1,4 +1,7 @@
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Options;
 using Penloop.Infrastructure.Persistence;
+
 namespace Penloop.Api.Common;
 
 /// <summary>Turns every exception into an ApiResponse. Details of an unexpected one go to the log, never to the client.</summary>
@@ -37,7 +40,7 @@ public sealed class ExceptionMiddleware(RequestDelegate next, ILogger<ExceptionM
     public static Task WriteAsync(HttpContext http, int status, string message)
     {
         http.Response.StatusCode = status;
-        var json = http.RequestServices.GetRequiredService<Microsoft.Extensions.Options.IOptions<Microsoft.AspNetCore.Mvc.JsonOptions>>();
+        var json = http.RequestServices.GetRequiredService<IOptions<JsonOptions>>();
         return http.Response.WriteAsJsonAsync(ApiResponse.Fail(message), json.Value.JsonSerializerOptions);
     }
 
